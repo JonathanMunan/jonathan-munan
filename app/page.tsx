@@ -1,5 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  HeroReveal,
+  Reveal,
+  Stagger,
+  StaggerItem,
+} from "@/components/animation/reveal";
 import { Container } from "@/components/layout/container";
 import { siteConfig } from "@/config/site";
 
@@ -96,67 +102,83 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden pb-24 pt-14 sm:pb-32 lg:min-h-[900px] lg:pt-28">
-      <Container className="relative z-10 grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div className="max-w-2xl">
-          <p className="text-sm font-bold text-white">Buy smarter. Sell stronger.</p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-semibold uppercase leading-[0.95] sm:text-6xl lg:text-7xl">
-            Data-Driven Real Estate Advice
-          </h1>
-          <p className="mt-7 max-w-xl text-base leading-7 text-zinc-200 sm:text-lg">
-            Precise negotiation, deep market insight, and a clear strategy for
-            buyers, sellers, and investors.
-          </p>
+    <section className="relative overflow-hidden pb-24 pt-28 sm:pb-32 sm:pt-32 lg:min-h-[900px] lg:pt-36">
+      <Container className="relative z-10 grid gap-16 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
+        <div className="max-w-3xl">
+          <HeroReveal>
+            <p className="text-sm font-bold text-white">
+              Buy smarter. Sell stronger.
+            </p>
+            <h1 className="mt-6 max-w-4xl text-4xl font-semibold uppercase leading-[0.95] sm:text-6xl xl:text-8xl">
+              Data-Driven Real Estate Advice
+            </h1>
+          </HeroReveal>
 
-          <div className="mt-10 w-full max-w-lg border border-zinc-800 bg-white p-1 text-black">
-            <div className="grid grid-cols-[0.8fr_1fr]">
-              <div className="relative min-h-36 sm:min-h-48">
-                <Image
-                  src={images.headshot}
-                  alt="Jonathan Munan"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 40vw, 210px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-col justify-between p-5 sm:p-6">
-                <div>
-                  <h2 className="text-xl font-semibold sm:text-2xl">
-                    Jonathan Munan
-                  </h2>
-                  <p className="mt-1 text-sm text-zinc-600">Real Estate Advisor</p>
+          <HeroReveal delay={0.12}>
+            <p className="mt-7 max-w-xl text-base leading-7 text-zinc-200 sm:text-lg">
+              Precise negotiation, deep market insight, and a clear strategy for
+              buyers, sellers, and investors.
+            </p>
+          </HeroReveal>
+
+          <HeroReveal delay={0.22}>
+            <div className="mt-10 w-full max-w-lg border border-zinc-800 bg-white p-1 text-black">
+              <div className="grid grid-cols-[0.8fr_1fr]">
+                <div className="relative min-h-36 sm:min-h-48">
+                  <Image
+                    src={images.headshot}
+                    alt="Jonathan Munan"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 40vw, 210px"
+                    className="object-cover"
+                  />
                 </div>
-                <Link
-                  href="/contact"
-                  className="mt-6 w-fit bg-black px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
-                >
-                  Get in Touch
-                </Link>
+                <div className="flex flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <h2 className="text-xl font-semibold sm:text-2xl">
+                      Jonathan Munan
+                    </h2>
+                    <p className="mt-1 text-sm text-zinc-600">
+                      Real Estate Advisor
+                    </p>
+                  </div>
+                  <Link
+                    href="/contact"
+                    className="mt-6 w-fit bg-black px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+                  >
+                    Get in Touch
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          </HeroReveal>
 
-          <div className="relative mt-10 h-10 w-48">
-            <Image
-              src={images.cirLogo}
-              alt="CIR Realty"
-              fill
-              sizes="190px"
-              className="object-contain object-left"
-            />
-          </div>
+          <HeroReveal delay={0.3}>
+            <div className="relative mt-10 h-10 w-48">
+              <Image
+                src={images.cirLogo}
+                alt="CIR Realty"
+                fill
+                sizes="190px"
+                className="object-contain object-left"
+              />
+            </div>
+          </HeroReveal>
         </div>
 
-        <div className="hidden h-[650px] items-center justify-end gap-8 lg:flex">
+        <HeroReveal
+          delay={0.18}
+          className="hidden h-[650px] items-center justify-end gap-8 lg:flex"
+        >
           {[260, 360, 460, 560, 660].map((height) => (
             <div
               key={height}
-              className="w-32 bg-gradient-to-b from-transparent via-[#aeb7ad] to-transparent opacity-80"
+              className="w-36 bg-gradient-to-b from-transparent via-[#aeb7ad] to-transparent opacity-80"
               style={{ height }}
             />
           ))}
-        </div>
+        </HeroReveal>
       </Container>
     </section>
   );
@@ -166,22 +188,20 @@ function ServicesSection() {
   return (
     <section id="services" className="py-20 sm:py-28">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold text-zinc-500">Strategic Support</p>
           <h2 className="mt-3 text-3xl font-semibold uppercase sm:text-5xl">
             Real Estate Services
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="mt-14 grid gap-4">
+        <Stagger className="mt-14 grid gap-4">
           {services.map((service, index) => (
-            <ServiceFeature
-              key={service.title}
-              service={service}
-              reverse={index === 1}
-            />
+            <StaggerItem key={service.title}>
+              <ServiceFeature service={service} reverse={index === 1} />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Container>
     </section>
   );
@@ -195,9 +215,9 @@ function ServiceFeature({
   reverse?: boolean;
 }) {
   return (
-    <article className="grid gap-4 lg:grid-cols-[0.58fr_1fr]">
+    <article className="grid gap-4 lg:grid-cols-[0.52fr_1fr]">
       <div
-        className={`relative min-h-72 overflow-hidden sm:min-h-[380px] ${
+        className={`relative min-h-72 overflow-hidden sm:min-h-[420px] ${
           reverse ? "lg:order-2" : ""
         }`}
       >
@@ -205,7 +225,7 @@ function ServiceFeature({
           src={service.image}
           alt={service.alt}
           fill
-          sizes="(max-width: 1024px) 100vw, 500px"
+          sizes="(max-width: 1024px) 100vw, 640px"
           className="object-cover"
         />
       </div>
@@ -229,27 +249,39 @@ function AboutSection() {
   return (
     <section id="about" className="py-20 sm:py-28">
       <Container>
-        <div className="max-w-lg">
+        <Reveal className="max-w-lg">
           <p className="text-sm font-semibold">About Me</p>
           <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">
             Real Estate Strategy With Purpose
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="mt-14 grid gap-4 lg:grid-cols-3">
+        <Stagger className="mt-14 grid gap-4 lg:grid-cols-3">
           {values.slice(0, 2).map((item) => (
-            <ValueCard key={item.title} {...item} />
+            <StaggerItem key={item.title}>
+              <ValueCard {...item} />
+            </StaggerItem>
           ))}
-          <ImageTile src={images.kitchen} alt="Modern kitchen" />
-          <ImageTile src={images.bath} alt="Luxury bathroom" />
+          <StaggerItem>
+            <ImageTile src={images.kitchen} alt="Modern kitchen" />
+          </StaggerItem>
+          <StaggerItem>
+            <ImageTile src={images.bath} alt="Luxury bathroom" />
+          </StaggerItem>
           {values.slice(2, 4).map((item) => (
-            <ValueCard key={item.title} {...item} />
+            <StaggerItem key={item.title}>
+              <ValueCard {...item} />
+            </StaggerItem>
           ))}
           {values.slice(4).map((item) => (
-            <ValueCard key={item.title} {...item} />
+            <StaggerItem key={item.title}>
+              <ValueCard {...item} />
+            </StaggerItem>
           ))}
-          <ImageTile src={images.patio} alt="Modern home patio" />
-        </div>
+          <StaggerItem>
+            <ImageTile src={images.patio} alt="Modern home patio" />
+          </StaggerItem>
+        </Stagger>
       </Container>
     </section>
   );
@@ -259,7 +291,7 @@ function ValueCard({ title, body }: { title: string; body: string }) {
   return (
     <article className="min-h-52 border border-zinc-800 bg-black p-8">
       <h3 className="text-lg font-semibold">{title}</h3>
-      <p className="mt-16 text-base leading-6 text-zinc-400">{body}</p>
+      <p className="mt-16 max-w-md text-base leading-6 text-zinc-400">{body}</p>
     </article>
   );
 }
@@ -267,7 +299,13 @@ function ValueCard({ title, body }: { title: string; body: string }) {
 function ImageTile({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="relative min-h-52 overflow-hidden bg-zinc-900">
-      <Image src={src} alt={alt} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 1024px) 100vw, 33vw"
+        className="object-cover"
+      />
     </div>
   );
 }
@@ -275,61 +313,87 @@ function ImageTile({ src, alt }: { src: string; alt: string }) {
 function ReviewsSection() {
   return (
     <section id="reviews" className="py-20 sm:py-28">
-      <Container className="grid gap-6 lg:grid-cols-[0.55fr_1fr]">
-        <div className="bg-zinc-900 p-8 sm:p-10">
-          <h2 className="text-3xl font-semibold sm:text-4xl">What Clients Say</h2>
-          <p className="mt-5 max-w-md text-base leading-7 text-zinc-300">
-            We have had the privilege of partnering with ambitious clients
-            across Calgary. Here is how we helped them succeed.
-          </p>
-          <div className="mt-24 flex flex-wrap items-center gap-5">
-            <div className="flex -space-x-3">
-              {[images.reviewer, images.headshot, images.reviewer].map((src, index) => (
-                <div
-                  key={`${src}-${index}`}
-                  className="relative h-12 w-12 overflow-hidden border-2 border-zinc-900 bg-white"
-                >
-                  <Image src={src} alt="" fill sizes="48px" className="object-cover" />
+      <Container>
+        <Stagger className="grid gap-6 lg:grid-cols-[0.55fr_1fr]">
+          <StaggerItem className="bg-zinc-900 p-8 sm:p-10">
+            <h2 className="text-3xl font-semibold sm:text-4xl">
+              What Clients Say
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-7 text-zinc-300">
+              We have had the privilege of partnering with ambitious clients
+              across Calgary. Here is how we helped them succeed.
+            </p>
+            <div className="mt-24 flex flex-wrap items-center gap-5">
+              <div className="flex -space-x-3">
+                {[images.reviewer, images.headshot, images.reviewer].map(
+                  (src, index) => (
+                    <div
+                      key={`${src}-${index}`}
+                      className="relative h-12 w-12 overflow-hidden border-2 border-zinc-900 bg-white"
+                    >
+                      <Image
+                        src={src}
+                        alt=""
+                        fill
+                        sizes="48px"
+                        className="object-cover"
+                      />
+                    </div>
+                  ),
+                )}
+                <div className="flex h-12 w-14 items-center justify-center bg-white text-sm font-semibold text-black">
+                  30+
                 </div>
-              ))}
-              <div className="flex h-12 w-14 items-center justify-center bg-white text-sm font-semibold text-black">
-                30+
-              </div>
-            </div>
-            <div>
-              <p className="text-xl tracking-[0.12em]">*****</p>
-              <p className="text-sm font-semibold">Trusted by our partners</p>
-            </div>
-          </div>
-        </div>
-
-        <figure className="bg-[#aeb7ad] p-8 text-black sm:p-10 lg:p-12">
-          <blockquote className="max-w-5xl text-3xl font-medium leading-tight sm:text-5xl">
-            Jonathan is super knowledgeable, thorough, and hardworking, but also
-            genuinely kind and easy to work with. He made the whole process
-            smooth and enjoyable. If you want a professional who also makes it a
-            great experience, he is your guy.
-          </blockquote>
-          <figcaption className="mt-14 flex items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 overflow-hidden">
-                <Image src={images.reviewer} alt="Renee Lemieux" fill sizes="56px" className="object-cover" />
               </div>
               <div>
-                <p className="text-xl font-semibold">Renee Lemieux</p>
-                <p className="text-sm text-black/60">Investor</p>
+                <p className="text-xl tracking-[0.12em]">*****</p>
+                <p className="text-sm font-semibold">Trusted by our partners</p>
               </div>
             </div>
-            <div className="hidden gap-2 sm:flex">
-              <button className="h-10 w-10 bg-white text-xl" aria-label="Previous review">
-                ←
-              </button>
-              <button className="h-10 w-10 bg-white text-xl" aria-label="Next review">
-                →
-              </button>
-            </div>
-          </figcaption>
-        </figure>
+          </StaggerItem>
+
+          <StaggerItem>
+            <figure className="h-full bg-[#aeb7ad] p-8 text-black sm:p-10 lg:p-12">
+              <blockquote className="max-w-5xl text-3xl font-medium leading-tight sm:text-5xl">
+                Jonathan is super knowledgeable, thorough, and hardworking, but
+                also genuinely kind and easy to work with. He made the whole
+                process smooth and enjoyable. If you want a professional who
+                also makes it a great experience, he is your guy.
+              </blockquote>
+              <figcaption className="mt-14 flex items-center justify-between gap-6">
+                <div className="flex items-center gap-4">
+                  <div className="relative h-14 w-14 overflow-hidden">
+                    <Image
+                      src={images.reviewer}
+                      alt="Renee Lemieux"
+                      fill
+                      sizes="56px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xl font-semibold">Renee Lemieux</p>
+                    <p className="text-sm text-black/60">Investor</p>
+                  </div>
+                </div>
+                <div className="hidden gap-2 sm:flex">
+                  <button
+                    className="h-10 w-10 bg-white text-xl"
+                    aria-label="Previous review"
+                  >
+                    &larr;
+                  </button>
+                  <button
+                    className="h-10 w-10 bg-white text-xl"
+                    aria-label="Next review"
+                  >
+                    &rarr;
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </StaggerItem>
+        </Stagger>
       </Container>
     </section>
   );
@@ -338,39 +402,41 @@ function ReviewsSection() {
 function FaqSection() {
   return (
     <section className="py-20 sm:py-28">
-      <Container className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
-        <div>
-          <h2 className="text-4xl font-semibold uppercase leading-tight sm:text-6xl">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-8 max-w-xs text-base leading-7 text-zinc-400">
-            Clear answers about buying, selling, and investing in Calgary real
-            estate.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
-          >
-            Get in Touch
-          </Link>
-        </div>
-        <div className="divide-y divide-zinc-800 border-y border-zinc-800">
-          {faqs.map((question) => (
-            <details key={question} className="group py-8">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-semibold sm:text-2xl">
-                {question}
-                <span className="text-3xl font-light transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-400">
-                We will review your goals, timeline, financing, and property
-                fit, then build a practical next step based on current Calgary
-                market data.
-              </p>
-            </details>
-          ))}
-        </div>
+      <Container>
+        <Reveal className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <h2 className="text-4xl font-semibold uppercase leading-tight sm:text-6xl">
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-8 max-w-xs text-base leading-7 text-zinc-400">
+              Clear answers about buying, selling, and investing in Calgary real
+              estate.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
+            >
+              Get in Touch
+            </Link>
+          </div>
+          <div className="divide-y divide-zinc-800 border-y border-zinc-800">
+            {faqs.map((question) => (
+              <details key={question} className="group py-8">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-semibold sm:text-2xl">
+                  {question}
+                  <span className="text-3xl font-light transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-400">
+                  We will review your goals, timeline, financing, and property
+                  fit, then build a practical next step based on current Calgary
+                  market data.
+                </p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
@@ -380,60 +446,66 @@ function ContactCta() {
   return (
     <section className="pb-20 pt-12 sm:pb-28">
       <Container>
-        <h2 className="text-5xl font-semibold leading-none sm:text-7xl lg:text-9xl">
-          Let&apos;s Work Together.
-        </h2>
+        <Reveal>
+          <h2 className="text-5xl font-semibold leading-none sm:text-7xl lg:text-9xl">
+            Let&apos;s Work Together.
+          </h2>
+        </Reveal>
         <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_0.95fr] lg:items-start">
-          <div>
-            <p className="max-w-lg text-base font-semibold leading-6 text-zinc-300">
-              Get expert guidance for buying, selling, or investing in Calgary
-              real estate. Let&apos;s build a strategy around your goals.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
-            >
-              {siteConfig.consultationLabel}
-            </Link>
-            <div className="mt-12 border-y border-zinc-800 py-8">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="block text-3xl font-semibold sm:text-5xl"
+          <Reveal>
+            <div>
+              <p className="max-w-lg text-base font-semibold leading-6 text-zinc-300">
+                Get expert guidance for buying, selling, or investing in Calgary
+                real estate. Let&apos;s build a strategy around your goals.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
               >
-                {siteConfig.email}
-              </a>
-              <a
-                href={siteConfig.phoneHref}
-                className="mt-3 block text-lg font-semibold text-zinc-400"
-              >
-                {siteConfig.phone}
-              </a>
-            </div>
-            <div className="mt-8 flex gap-8">
-              {siteConfig.socialLinks.map((item) => (
+                {siteConfig.consultationLabel}
+              </Link>
+              <div className="mt-12 border-y border-zinc-800 py-8">
                 <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm font-semibold uppercase text-zinc-300 hover:text-white"
+                  href={`mailto:${siteConfig.email}`}
+                  className="block text-3xl font-semibold sm:text-5xl"
                 >
-                  {item.label}
+                  {siteConfig.email}
                 </a>
-              ))}
+                <a
+                  href={siteConfig.phoneHref}
+                  className="mt-3 block text-lg font-semibold text-zinc-400"
+                >
+                  {siteConfig.phone}
+                </a>
+              </div>
+              <div className="mt-8 flex gap-8">
+                {siteConfig.socialLinks.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm font-semibold uppercase text-zinc-300 hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-          <div className="flex min-h-80 items-center justify-center bg-zinc-900">
-            <span className="flex h-16 w-20 items-end gap-2" aria-hidden="true">
-              {[28, 44, 60, 44, 28].map((height, index) => (
-                <span
-                  key={`${height}-${index}`}
-                  className="w-2 bg-[#aeb7ad]"
-                  style={{ height }}
-                />
-              ))}
-            </span>
-          </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="flex min-h-80 items-center justify-center bg-zinc-900">
+              <span className="flex h-16 w-20 items-end gap-2" aria-hidden="true">
+                {[28, 44, 60, 44, 28].map((height, index) => (
+                  <span
+                    key={`${height}-${index}`}
+                    className="w-2 bg-[#aeb7ad]"
+                    style={{ height }}
+                  />
+                ))}
+              </span>
+            </div>
+          </Reveal>
         </div>
       </Container>
     </section>

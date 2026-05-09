@@ -4,11 +4,11 @@ import { Container } from "./container";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 bg-black/95 text-white backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 bg-transparent text-white">
       <Container className="flex h-20 items-center justify-between">
         <Link
           href="/"
-          className="flex items-center gap-4 text-lg font-semibold tracking-[0.04em] uppercase"
+          className="flex items-center gap-4 text-lg font-semibold tracking-[0.04em] uppercase mix-blend-difference"
           aria-label={`${siteConfig.name} home`}
         >
           <LogoMark />
@@ -20,7 +20,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-white/85 transition-colors hover:text-white"
+              className="text-sm font-semibold text-white/85 mix-blend-difference transition-colors hover:text-white"
             >
               {item.label}
             </Link>
@@ -29,14 +29,14 @@ export function Header() {
 
         <Link
           href="/contact"
-          className="hidden bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 md:inline-flex"
+          className="hidden border border-white/70 bg-white px-5 py-3 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-zinc-200 md:inline-flex"
         >
           Get in Touch
         </Link>
 
         <details className="group relative md:hidden">
           <summary
-            className="flex h-11 w-11 cursor-pointer list-none items-center justify-center"
+            className="flex h-11 w-11 cursor-pointer list-none items-center justify-center mix-blend-difference"
             aria-label="Toggle navigation menu"
           >
             <span className="sr-only">Menu</span>
@@ -46,7 +46,7 @@ export function Header() {
               <span className="absolute bottom-0 left-0 h-0.5 w-5 bg-white transition-transform group-open:-translate-y-[7px] group-open:-rotate-45" />
             </span>
           </summary>
-          <div className="absolute right-0 mt-4 w-[calc(100vw-2.5rem)] max-w-sm border border-white/10 bg-zinc-950 p-4 shadow-xl">
+          <div className="absolute right-0 mt-4 w-[calc(100vw-2.5rem)] max-w-sm border border-white/10 bg-black/90 p-4 shadow-xl backdrop-blur-md">
             <nav className="flex flex-col" aria-label="Mobile primary">
               {siteConfig.nav.map((item) => (
                 <Link
