@@ -260,30 +260,53 @@ function AboutSection() {
           </h2>
         </Reveal>
 
-        <Stagger className="mt-12 grid gap-3 lg:grid-cols-3 xl:grid-cols-[1.18fr_1fr_1.18fr]">
-          {values.slice(0, 2).map((item) => (
-            <StaggerItem key={item.title}>
-              <ValueCard {...item} />
-            </StaggerItem>
-          ))}
+        <Stagger className="mt-12 grid gap-3 lg:grid-cols-7 lg:auto-rows-[190px] xl:auto-rows-[220px]">
+          <StaggerItem className="lg:col-span-2">
+            <ValueCard {...values[0]} />
+          </StaggerItem>
+          <StaggerItem className="hidden lg:block">
+            <FillerBlock />
+          </StaggerItem>
           <StaggerItem>
             <ImageTile src={images.kitchen} alt="Modern kitchen" />
+          </StaggerItem>
+          <StaggerItem className="lg:col-span-2">
+            <ValueCard {...values[1]} />
+          </StaggerItem>
+          <StaggerItem className="hidden lg:block">
+            <FillerBlock />
+          </StaggerItem>
+
+          <StaggerItem className="hidden lg:block">
+            <FillerBlock />
           </StaggerItem>
           <StaggerItem>
             <ImageTile src={images.bath} alt="Luxury bathroom" />
           </StaggerItem>
-          {values.slice(2, 4).map((item) => (
-            <StaggerItem key={item.title}>
-              <ValueCard {...item} />
-            </StaggerItem>
-          ))}
-          {values.slice(4).map((item) => (
-            <StaggerItem key={item.title}>
-              <ValueCard {...item} />
-            </StaggerItem>
-          ))}
+          <StaggerItem className="lg:col-span-2">
+            <ValueCard {...values[2]} />
+          </StaggerItem>
+          <StaggerItem className="hidden lg:block">
+            <FillerBlock />
+          </StaggerItem>
+          <StaggerItem className="lg:col-span-2">
+            <ValueCard {...values[3]} />
+          </StaggerItem>
+
+          <StaggerItem className="lg:col-span-2">
+            <ValueCard {...values[4]} />
+          </StaggerItem>
+          <StaggerItem className="hidden lg:block">
+            <FillerBlock />
+          </StaggerItem>
+          <StaggerItem className="lg:col-span-2">
+            <ValueCard {...values[5]} />
+          </StaggerItem>
           <StaggerItem>
             <ImageTile src={images.patio} alt="Modern home patio" />
+          </StaggerItem>
+          <StaggerItem className="hidden lg:block">
+            <FillerBlock />
           </StaggerItem>
         </Stagger>
       </Container>
@@ -293,16 +316,18 @@ function AboutSection() {
 
 function ValueCard({ title, body }: { title: string; body: string }) {
   return (
-    <article className="min-h-44 border border-zinc-800 bg-black p-7 lg:min-h-48">
+    <article className="flex h-full min-h-44 flex-col justify-between border border-zinc-800 bg-black p-7 lg:min-h-0 lg:p-8">
       <h3 className="text-lg font-semibold">{title}</h3>
-      <p className="mt-12 max-w-md text-sm leading-6 text-zinc-400">{body}</p>
+      <p className="mt-12 max-w-md text-sm leading-6 text-zinc-400 lg:mt-0">
+        {body}
+      </p>
     </article>
   );
 }
 
 function ImageTile({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative min-h-44 overflow-hidden bg-zinc-900 lg:min-h-48">
+    <div className="relative h-full min-h-44 overflow-hidden bg-zinc-900 lg:min-h-0">
       <Image
         src={src}
         alt={alt}
@@ -312,6 +337,10 @@ function ImageTile({ src, alt }: { src: string; alt: string }) {
       />
     </div>
   );
+}
+
+function FillerBlock() {
+  return <div className="h-full bg-zinc-900" aria-hidden="true" />;
 }
 
 function ReviewsSection() {
