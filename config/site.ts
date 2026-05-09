@@ -9,10 +9,9 @@ export const siteConfig = {
   phoneHref: "tel:+14038210289",
   consultationLabel: "Book a Consultation",
   nav: [
-    { label: "Home", href: "/" },
-    { label: "Buying", href: "/buying" },
-    { label: "Selling", href: "/selling" },
-    { label: "Contact", href: "/contact" },
+    { label: "About", href: "/#about" },
+    { label: "Services", href: "/#services" },
+    { label: "Reviews", href: "/#reviews" },
   ],
   socialLinks: [
     {
