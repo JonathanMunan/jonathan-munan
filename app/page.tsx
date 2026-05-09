@@ -102,14 +102,14 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden pb-24 pt-28 sm:pb-32 sm:pt-32 lg:min-h-[900px] lg:pt-36">
-      <Container className="relative z-10 grid gap-16 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
-        <div className="max-w-3xl">
+    <section className="relative overflow-hidden pb-24 pt-28 sm:pb-32 sm:pt-32 lg:min-h-[860px] lg:pt-36">
+      <Container className="relative z-10 grid gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+        <div className="max-w-[720px]">
           <HeroReveal>
             <p className="text-sm font-bold text-white">
               Buy smarter. Sell stronger.
             </p>
-            <h1 className="mt-6 max-w-4xl text-4xl font-semibold uppercase leading-[0.95] sm:text-6xl xl:text-8xl">
+            <h1 className="mt-6 max-w-[760px] text-4xl font-semibold uppercase leading-[0.96] sm:text-6xl xl:text-7xl">
               Data-Driven Real Estate Advice
             </h1>
           </HeroReveal>
@@ -169,12 +169,12 @@ function Hero() {
 
         <HeroReveal
           delay={0.18}
-          className="hidden h-[650px] items-center justify-end gap-8 lg:flex"
+          className="hidden h-[620px] items-center justify-end gap-8 lg:flex"
         >
           {[260, 360, 460, 560, 660].map((height) => (
             <div
               key={height}
-              className="w-36 bg-gradient-to-b from-transparent via-[#aeb7ad] to-transparent opacity-80"
+              className="w-28 bg-gradient-to-b from-transparent via-[#aeb7ad] to-transparent opacity-80 xl:w-32"
               style={{ height }}
             />
           ))}
@@ -186,7 +186,7 @@ function Hero() {
 
 function ServicesSection() {
   return (
-    <section id="services" className="py-20 sm:py-28">
+    <section id="services" className="py-18 sm:py-24">
       <Container>
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold text-zinc-500">Strategic Support</p>
@@ -215,9 +215,13 @@ function ServiceFeature({
   reverse?: boolean;
 }) {
   return (
-    <article className="grid gap-4 lg:grid-cols-[0.52fr_1fr]">
+    <article
+      className={`grid gap-4 ${
+        reverse ? "lg:grid-cols-[1fr_0.54fr]" : "lg:grid-cols-[0.54fr_1fr]"
+      }`}
+    >
       <div
-        className={`relative min-h-72 overflow-hidden sm:min-h-[420px] ${
+        className={`relative min-h-72 overflow-hidden sm:min-h-[350px] lg:min-h-[330px] xl:min-h-[360px] ${
           reverse ? "lg:order-2" : ""
         }`}
       >
@@ -229,14 +233,14 @@ function ServiceFeature({
           className="object-cover"
         />
       </div>
-      <div className="flex flex-col justify-center bg-zinc-900 p-8 sm:p-12 lg:p-16">
+      <div className="flex min-h-72 flex-col justify-center bg-zinc-900 p-8 sm:min-h-[350px] sm:p-10 lg:min-h-[330px] lg:p-12 xl:min-h-[360px]">
         <h3 className="text-3xl font-semibold sm:text-4xl">{service.title}</h3>
-        <p className="mt-8 max-w-5xl text-base leading-8 text-zinc-400">
+        <p className="mt-7 max-w-5xl text-sm leading-6 text-zinc-400 xl:text-base xl:leading-7">
           {service.body}
         </p>
         <Link
           href={service.href}
-          className="mt-9 w-fit bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
+          className="mt-8 w-fit bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
         >
           Get More Info
         </Link>
@@ -247,7 +251,7 @@ function ServiceFeature({
 
 function AboutSection() {
   return (
-    <section id="about" className="py-20 sm:py-28">
+    <section id="about" className="py-20 sm:py-24">
       <Container>
         <Reveal className="max-w-lg">
           <p className="text-sm font-semibold">About Me</p>
@@ -256,7 +260,7 @@ function AboutSection() {
           </h2>
         </Reveal>
 
-        <Stagger className="mt-14 grid gap-4 lg:grid-cols-3">
+        <Stagger className="mt-12 grid gap-3 lg:grid-cols-3 xl:grid-cols-[1.18fr_1fr_1.18fr]">
           {values.slice(0, 2).map((item) => (
             <StaggerItem key={item.title}>
               <ValueCard {...item} />
@@ -289,16 +293,16 @@ function AboutSection() {
 
 function ValueCard({ title, body }: { title: string; body: string }) {
   return (
-    <article className="min-h-52 border border-zinc-800 bg-black p-8">
+    <article className="min-h-44 border border-zinc-800 bg-black p-7 lg:min-h-48">
       <h3 className="text-lg font-semibold">{title}</h3>
-      <p className="mt-16 max-w-md text-base leading-6 text-zinc-400">{body}</p>
+      <p className="mt-12 max-w-md text-sm leading-6 text-zinc-400">{body}</p>
     </article>
   );
 }
 
 function ImageTile({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative min-h-52 overflow-hidden bg-zinc-900">
+    <div className="relative min-h-44 overflow-hidden bg-zinc-900 lg:min-h-48">
       <Image
         src={src}
         alt={alt}
@@ -312,10 +316,10 @@ function ImageTile({ src, alt }: { src: string; alt: string }) {
 
 function ReviewsSection() {
   return (
-    <section id="reviews" className="py-20 sm:py-28">
+    <section id="reviews" className="py-18 sm:py-24">
       <Container>
-        <Stagger className="grid gap-6 lg:grid-cols-[0.55fr_1fr]">
-          <StaggerItem className="bg-zinc-900 p-8 sm:p-10">
+        <Stagger className="grid gap-6 lg:grid-cols-[0.47fr_1fr]">
+          <StaggerItem className="bg-zinc-900 p-8 sm:p-10 lg:min-h-[320px]">
             <h2 className="text-3xl font-semibold sm:text-4xl">
               What Clients Say
             </h2>
@@ -323,7 +327,7 @@ function ReviewsSection() {
               We have had the privilege of partnering with ambitious clients
               across Calgary. Here is how we helped them succeed.
             </p>
-            <div className="mt-24 flex flex-wrap items-center gap-5">
+            <div className="mt-20 flex flex-wrap items-center gap-5">
               <div className="flex -space-x-3">
                 {[images.reviewer, images.headshot, images.reviewer].map(
                   (src, index) => (
@@ -353,8 +357,8 @@ function ReviewsSection() {
           </StaggerItem>
 
           <StaggerItem>
-            <figure className="h-full bg-[#aeb7ad] p-8 text-black sm:p-10 lg:p-12">
-              <blockquote className="max-w-5xl text-3xl font-medium leading-tight sm:text-5xl">
+            <figure className="flex h-full min-h-[320px] flex-col justify-between bg-[#aeb7ad] p-8 text-black sm:p-10 lg:p-12">
+              <blockquote className="max-w-6xl text-3xl font-medium leading-tight sm:text-4xl xl:text-5xl">
                 Jonathan is super knowledgeable, thorough, and hardworking, but
                 also genuinely kind and easy to work with. He made the whole
                 process smooth and enjoyable. If you want a professional who
@@ -401,9 +405,9 @@ function ReviewsSection() {
 
 function FaqSection() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-18 sm:py-24">
       <Container>
-        <Reveal className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
+        <Reveal className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr]">
           <div>
             <h2 className="text-4xl font-semibold uppercase leading-tight sm:text-6xl">
               Frequently Asked Questions
@@ -421,8 +425,8 @@ function FaqSection() {
           </div>
           <div className="divide-y divide-zinc-800 border-y border-zinc-800">
             {faqs.map((question) => (
-              <details key={question} className="group py-8">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-semibold sm:text-2xl">
+              <details key={question} className="group py-7">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold sm:text-xl">
                   {question}
                   <span className="text-3xl font-light transition-transform group-open:rotate-45">
                     +
@@ -444,14 +448,14 @@ function FaqSection() {
 
 function ContactCta() {
   return (
-    <section className="pb-20 pt-12 sm:pb-28">
+    <section className="pb-20 pt-10 sm:pb-24">
       <Container>
         <Reveal>
-          <h2 className="text-5xl font-semibold leading-none sm:text-7xl lg:text-9xl">
+          <h2 className="text-5xl font-semibold leading-none sm:text-7xl lg:text-[8.5rem]">
             Let&apos;s Work Together.
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_0.95fr] lg:items-start">
+        <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_0.95fr] lg:items-start">
           <Reveal>
             <div>
               <p className="max-w-lg text-base font-semibold leading-6 text-zinc-300">
@@ -494,20 +498,35 @@ function ContactCta() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="flex min-h-80 items-center justify-center bg-zinc-900">
-              <span className="flex h-16 w-20 items-end gap-2" aria-hidden="true">
-                {[28, 44, 60, 44, 28].map((height, index) => (
-                  <span
-                    key={`${height}-${index}`}
-                    className="w-2 bg-[#aeb7ad]"
-                    style={{ height }}
-                  />
-                ))}
-              </span>
+            <div className="flex min-h-80 flex-col items-center justify-center gap-7 bg-zinc-900">
+              <LogoBars className="h-16 w-20 gap-2" barClassName="w-2" />
+              <p className="text-3xl font-semibold uppercase tracking-[0.04em] text-white sm:text-4xl">
+                {siteConfig.name}
+              </p>
             </div>
           </Reveal>
         </div>
       </Container>
     </section>
+  );
+}
+
+function LogoBars({
+  className = "",
+  barClassName = "",
+}: {
+  className?: string;
+  barClassName?: string;
+}) {
+  return (
+    <span className={`flex items-end ${className}`} aria-hidden="true">
+      {[28, 44, 60, 44, 28].map((height, index) => (
+        <span
+          key={`${height}-${index}`}
+          className={`bg-[#aeb7ad] ${barClassName}`}
+          style={{ height }}
+        />
+      ))}
+    </span>
   );
 }
