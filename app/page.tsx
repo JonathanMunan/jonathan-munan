@@ -7,6 +7,7 @@ import {
   StaggerItem,
 } from "@/components/animation/reveal";
 import { Container } from "@/components/layout/container";
+import { ReviewsCarousel, type Review } from "@/components/reviews-carousel";
 import { siteConfig } from "@/config/site";
 
 const images = {
@@ -85,6 +86,30 @@ const faqs = [
   "What marketing is included when selling with you?",
   "Do you work with real estate investors?",
   "What is it like to work with you during the process?",
+];
+
+const reviews: Review[] = [
+  {
+    quote:
+      "Jonathan is super knowledgeable, thorough, and hardworking, but also genuinely kind and easy to work with. He made the whole process smooth and enjoyable. If you want a professional who also makes it a great experience, he is your guy.",
+    name: "Renee Lemieux",
+    role: "Investor",
+    image: images.reviewer,
+  },
+  {
+    quote:
+      "Jonathan Munin was outstanding to work with. He's knowledgeable, strategic, and communicates clearly throughout the entire process. I always felt informed and confident in the decisions we made. His professionalism and strong negotiation skills truly set him apart. Highly recommend",
+    name: "Allan Sinclair",
+    role: "Investor",
+    initial: "A",
+  },
+];
+
+const partnerAvatars = [
+  images.reviewer,
+  images.headshot,
+  images.reviewer,
+  images.reviewer,
 ];
 
 export default function Home() {
@@ -345,88 +370,11 @@ function FillerBlock() {
 
 function ReviewsSection() {
   return (
-    <section id="reviews" className="py-18 sm:py-24">
+    <section id="reviews" className="py-16 sm:py-20">
       <Container>
-        <Stagger className="grid gap-6 lg:grid-cols-[0.47fr_1fr]">
-          <StaggerItem className="bg-zinc-900 p-8 sm:p-10 lg:min-h-[320px]">
-            <h2 className="text-3xl font-semibold sm:text-4xl">
-              What Clients Say
-            </h2>
-            <p className="mt-5 max-w-md text-base leading-7 text-zinc-300">
-              We have had the privilege of partnering with ambitious clients
-              across Calgary. Here is how we helped them succeed.
-            </p>
-            <div className="mt-20 flex flex-wrap items-center gap-5">
-              <div className="flex -space-x-3">
-                {[images.reviewer, images.headshot, images.reviewer].map(
-                  (src, index) => (
-                    <div
-                      key={`${src}-${index}`}
-                      className="relative h-12 w-12 overflow-hidden border-2 border-zinc-900 bg-white"
-                    >
-                      <Image
-                        src={src}
-                        alt=""
-                        fill
-                        sizes="48px"
-                        className="object-cover"
-                      />
-                    </div>
-                  ),
-                )}
-                <div className="flex h-12 w-14 items-center justify-center bg-white text-sm font-semibold text-black">
-                  30+
-                </div>
-              </div>
-              <div>
-                <p className="text-xl tracking-[0.12em]">*****</p>
-                <p className="text-sm font-semibold">Trusted by our partners</p>
-              </div>
-            </div>
-          </StaggerItem>
-
-          <StaggerItem>
-            <figure className="flex h-full min-h-[320px] flex-col justify-between bg-[#aeb7ad] p-8 text-black sm:p-10 lg:p-12">
-              <blockquote className="max-w-6xl text-3xl font-medium leading-tight sm:text-4xl xl:text-5xl">
-                Jonathan is super knowledgeable, thorough, and hardworking, but
-                also genuinely kind and easy to work with. He made the whole
-                process smooth and enjoyable. If you want a professional who
-                also makes it a great experience, he is your guy.
-              </blockquote>
-              <figcaption className="mt-14 flex items-center justify-between gap-6">
-                <div className="flex items-center gap-4">
-                  <div className="relative h-14 w-14 overflow-hidden">
-                    <Image
-                      src={images.reviewer}
-                      alt="Renee Lemieux"
-                      fill
-                      sizes="56px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p className="text-xl font-semibold">Renee Lemieux</p>
-                    <p className="text-sm text-black/60">Investor</p>
-                  </div>
-                </div>
-                <div className="hidden gap-2 sm:flex">
-                  <button
-                    className="h-10 w-10 bg-white text-xl"
-                    aria-label="Previous review"
-                  >
-                    &larr;
-                  </button>
-                  <button
-                    className="h-10 w-10 bg-white text-xl"
-                    aria-label="Next review"
-                  >
-                    &rarr;
-                  </button>
-                </div>
-              </figcaption>
-            </figure>
-          </StaggerItem>
-        </Stagger>
+        <Reveal>
+          <ReviewsCarousel reviews={reviews} partnerAvatars={partnerAvatars} />
+        </Reveal>
       </Container>
     </section>
   );

@@ -1,0 +1,179 @@
+"use client";
+
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useMemo, useState } from "react";
+
+export type Review = {
+  quote: string;
+  name: string;
+  role: string;
+  image?: string;
+  initial?: string;
+};
+
+type ReviewsCarouselProps = {
+  reviews: Review[];
+  partnerAvatars: string[];
+};
+
+const transition = {
+  duration: 0.45,
+  ease: [0.22, 1, 0.36, 1],
+} as const;
+
+export function ReviewsCarousel({
+  reviews,
+  partnerAvatars,
+}: ReviewsCarouselProps) {
+  const reduceMotion = useReducedMotion();
+  const [[activeIndex, direction], setActive] = useState([0, 1]);
+  const activeReview = reviews[activeIndex];
+
+  const goTo = (nextIndex: number, nextDirection: number) => {
+    setActive([
+      (nextIndex + reviews.length) % reviews.length,
+      nextDirection,
+    ]);
+  };
+
+  useEffect(() => {
+    if (reviews.length <= 1) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActive(([index]) => [(index + 1) % reviews.length, 1]);
+    }, 7000);
+
+    return () => window.clearInterval(timer);
+  }, [reviews.length]);
+
+  const variants = useMemo(
+    () => ({
+      enter: (swipeDirection: number) => ({
+        opacity: 0,
+        x: reduceMotion ? 0 : swipeDirection * 70,
+      }),
+      center: {
+        opacity: 1,
+        x: 0,
+      },
+      exit: (swipeDirection: number) => ({
+        opacity: 0,
+        x: reduceMotion ? 0 : swipeDirection * -70,
+      }),
+    }),
+    [reduceMotion],
+  );
+
+  return (
+    <div className="grid items-stretch gap-5 lg:grid-cols-[0.47fr_1fr]">
+      <div className="flex h-[440px] flex-col justify-between bg-zinc-900 p-7 sm:p-8 lg:h-[410px] xl:h-[400px]">
+        <div>
+          <h2 className="text-3xl font-semibold sm:text-4xl">
+            What Clients Say
+          </h2>
+          <p className="mt-4 max-w-md text-sm leading-6 text-zinc-300 sm:text-base">
+            We have had the privilege of partnering with ambitious clients
+            across Calgary. Here is how we helped them succeed.
+          </p>
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-center gap-5">
+          <div className="flex -space-x-3">
+            {partnerAvatars.map((src, index) => (
+              <div
+                key={`${src}-${index}`}
+                className="relative h-11 w-11 overflow-hidden border-2 border-zinc-900 bg-white"
+              >
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+            <div className="flex h-11 w-14 items-center justify-center rounded-sm bg-white text-sm font-semibold text-black">
+              30+
+            </div>
+          </div>
+          <div>
+            <p className="text-xl tracking-[0.12em]">*****</p>
+            <p className="text-sm font-semibold">Trusted by our partners</p>
+          </div>
+        </div>
+      </div>
+
+      <figure className="relative h-[440px] overflow-hidden bg-[#aeb7ad] text-black lg:h-[410px] xl:h-[400px]">
+        <AnimatePresence custom={direction} initial={false}>
+          <motion.div
+            key={activeReview.name}
+            custom={direction}
+            variants={variants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={transition}
+            className="absolute inset-0 h-full w-full p-7 pb-24 sm:p-8 sm:pb-24 lg:p-10 lg:pb-28"
+          >
+            <blockquote className="max-w-6xl text-2xl font-medium leading-tight sm:text-[1.75rem] xl:text-[2rem]">
+              {activeReview.quote}
+            </blockquote>
+            <figcaption className="absolute bottom-7 left-7 right-7 z-10 flex items-center justify-between gap-6 sm:bottom-8 sm:left-8 sm:right-8 lg:bottom-10 lg:left-10 lg:right-10">
+              <div className="flex items-center gap-4">
+                <ReviewerAvatar review={activeReview} />
+                <div>
+                  <p className="text-lg font-semibold">{activeReview.name}</p>
+                  <p className="text-sm text-black/60">{activeReview.role}</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
+                  aria-label="Previous review"
+                  onClick={() => goTo(activeIndex - 1, -1)}
+                >
+                  &larr;
+                </button>
+                <button
+                  type="button"
+                  className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
+                  aria-label="Next review"
+                  onClick={() => goTo(activeIndex + 1, 1)}
+                >
+                  &rarr;
+                </button>
+              </div>
+            </figcaption>
+          </motion.div>
+        </AnimatePresence>
+      </figure>
+    </div>
+  );
+}
+
+function ReviewerAvatar({ review }: { review: Review }) {
+  if (review.image) {
+    return (
+      <div className="relative h-12 w-12 overflow-hidden">
+        <Image
+          src={review.image}
+          alt={review.name}
+          fill
+          sizes="48px"
+          className="object-cover"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-12 w-12 items-center justify-center bg-slate-600 text-2xl font-medium text-white">
+      {review.initial}
+    </div>
+  );
+}
