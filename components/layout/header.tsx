@@ -5,34 +5,36 @@ import { Container } from "./container";
 export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-transparent text-white">
-      <Container className="flex h-20 items-center justify-between">
+      <Container className="flex h-14 items-center justify-between lg:h-22">
         <Link
           href="/"
-          className="flex items-center gap-4 text-lg font-semibold tracking-[0.04em] uppercase mix-blend-difference"
+          className="flex items-center gap-3 text-base font-semibold tracking-[0.04em] uppercase mix-blend-difference lg:text-xl"
           aria-label={`${siteConfig.name} home`}
         >
           <LogoMark />
           <span className="hidden sm:inline">{siteConfig.name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {siteConfig.nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-semibold text-white/85 mix-blend-difference transition-colors hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="ml-auto hidden items-center gap-8 md:flex">
+          <nav className="flex items-center gap-7" aria-label="Primary">
+            {siteConfig.nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-sm font-bold uppercase text-white/90 mix-blend-difference transition-colors hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
-        <Link
-          href="/contact"
-          className="hidden border border-white/70 bg-white px-5 py-3 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-zinc-200 md:inline-flex"
-        >
-          Get in Touch
-        </Link>
+          <Link
+            href="/contact"
+            className="inline-flex border border-white/70 bg-white px-3 py-1.5 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-zinc-200"
+          >
+            Get in Touch
+          </Link>
+        </div>
 
         <details className="group relative md:hidden">
           <summary
@@ -52,7 +54,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="border-b border-white/10 px-2 py-4 text-base font-medium text-white last:border-b-0"
+                  className="border-b border-white/10 px-2 py-4 text-base font-medium uppercase text-white last:border-b-0"
                 >
                   {item.label}
                 </Link>
@@ -73,14 +75,16 @@ export function Header() {
 
 function LogoMark() {
   return (
-    <span className="flex h-8 w-10 items-end gap-1" aria-hidden="true">
-      {[18, 28, 38, 28, 18].map((height, index) => (
-        <span
-          key={`${height}-${index}`}
-          className="w-1.5 bg-[#aeb7ad]"
-          style={{ height }}
-        />
-      ))}
-    </span>
+    <svg
+      className="h-8 w-8 lg:h-9 lg:w-9"
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        fill="#a7b1a6"
+        d="M7 34h7v24H7V34Zm13-13h7v37h-7V21Zm13-12h7v49h-7V9Zm13 12h7v37h-7V21Zm13 13h7v24h-7V34Z"
+      />
+    </svg>
   );
 }
