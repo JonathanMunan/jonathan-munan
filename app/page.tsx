@@ -176,14 +176,14 @@ function Hero() {
           </HeroReveal>
 
           <HeroReveal delay={0.22}>
-            <div className="mt-10 grid w-full max-w-[620px] grid-cols-[0.9fr_1fr] gap-3 text-black">
+            <div className="mt-10 grid w-fit grid-cols-[140px_260px] gap-3 text-black sm:grid-cols-[170px_320px]">
               <div className="relative aspect-[408/477] min-h-0">
                 <Image
                   src={images.headshot}
                   alt="Jonathan Munan"
                   fill
                   priority
-                  sizes="(max-width: 640px) 45vw, 280px"
+                  sizes="(max-width: 640px) 140px, 170px"
                   className="object-cover"
                 />
               </div>
