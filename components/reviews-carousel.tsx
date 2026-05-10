@@ -80,29 +80,31 @@ export function ReviewsCarousel({
           </p>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center gap-5">
-          <div className="flex -space-x-3">
+        <div className="mt-12 flex flex-wrap items-center gap-6">
+          <div className="flex -space-x-3.5">
             {partnerAvatars.map((src, index) => (
               <div
                 key={`${src}-${index}`}
-                className="relative h-11 w-11 overflow-hidden border-2 border-zinc-900 bg-white"
+                className="relative h-14 w-12 overflow-hidden rounded-sm border border-zinc-700 bg-white shadow-sm"
               >
                 <Image
                   src={src}
                   alt=""
                   fill
-                  sizes="44px"
+                  sizes="48px"
                   className="object-cover"
                 />
               </div>
             ))}
-            <div className="flex h-11 w-14 items-center justify-center rounded-sm bg-white text-sm font-semibold text-black">
+            <div className="z-10 flex h-14 w-16 items-center justify-center rounded-sm border-2 border-black bg-white text-base font-semibold text-black shadow-sm">
               30+
             </div>
           </div>
           <div>
-            <p className="text-xl tracking-[0.12em]">*****</p>
-            <p className="text-sm font-semibold">Trusted by our partners</p>
+            <p className="text-2xl leading-none tracking-[0.08em]">*****</p>
+            <p className="mt-2 text-base font-semibold leading-none">
+              Trusted by our partners
+            </p>
           </div>
         </div>
       </div>

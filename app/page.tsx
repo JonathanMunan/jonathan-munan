@@ -27,6 +27,14 @@ const images = {
     "https://framerusercontent.com/images/GSlXu2RNtFqthjksDjrfpAkUnoA.jpg?width=640&height=640",
   reviewer:
     "https://framerusercontent.com/images/EEghIZIuI8srOI3i9ieMdcvcUs.jpg?width=100&height=100",
+  partnerOne:
+    "https://framerusercontent.com/images/7NhP9kVqYrgGw8wb9mBKZvTfvs.png?width=128&height=128",
+  partnerTwo:
+    "https://framerusercontent.com/images/5VVYL6VHiyN4hMAsVwSFFxx9Y.png?width=200&height=200",
+  partnerThree:
+    "https://framerusercontent.com/images/PBQNdP8AWp9l82ckJ4lcWR30GCc.png?width=128&height=128",
+  partnerFour:
+    "https://framerusercontent.com/images/DnpLieXFuzhgypZFSAxKZ6wIa0U.png?width=126&height=126",
 };
 
 const services = [
@@ -106,10 +114,10 @@ const reviews: Review[] = [
 ];
 
 const partnerAvatars = [
-  images.reviewer,
-  images.headshot,
-  images.reviewer,
-  images.reviewer,
+  images.partnerOne,
+  images.partnerTwo,
+  images.partnerThree,
+  images.partnerFour,
 ];
 
 export default function Home() {
