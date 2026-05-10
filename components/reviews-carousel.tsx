@@ -100,8 +100,19 @@ export function ReviewsCarousel({
               30+
             </div>
           </div>
-          <div>
-            <p className="text-2xl leading-none tracking-[0.08em]">*****</p>
+          <div className="shrink-0">
+            <div className="flex gap-1" aria-label="5 star rating">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <svg
+                  key={index}
+                  className="h-5 w-5 fill-white"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                >
+                  <path d="m10 1.5 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.5Z" />
+                </svg>
+              ))}
+            </div>
             <p className="mt-2 text-base font-semibold leading-none">
               Trusted by our partners
             </p>
