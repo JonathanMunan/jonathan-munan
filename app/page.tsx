@@ -145,7 +145,7 @@ function Hero() {
                   </div>
                   <Link
                     href="/contact"
-                    className="mt-6 w-fit bg-black px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+                    className="mt-6 w-fit bg-black px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
                   >
                     Get in Touch
                   </Link>
@@ -221,7 +221,7 @@ function ServiceFeature({
       }`}
     >
       <div
-        className={`relative min-h-72 overflow-hidden sm:min-h-[350px] lg:min-h-[330px] xl:min-h-[360px] ${
+        className={`relative min-h-64 overflow-hidden sm:min-h-[300px] lg:min-h-[280px] xl:min-h-[310px] ${
           reverse ? "lg:order-2" : ""
         }`}
       >
@@ -233,14 +233,14 @@ function ServiceFeature({
           className="object-cover"
         />
       </div>
-      <div className="flex min-h-72 flex-col justify-center bg-zinc-900 p-8 sm:min-h-[350px] sm:p-10 lg:min-h-[330px] lg:p-12 xl:min-h-[360px]">
-        <h3 className="text-3xl font-semibold sm:text-4xl">{service.title}</h3>
-        <p className="mt-7 max-w-5xl text-sm leading-6 text-zinc-400 xl:text-base xl:leading-7">
+      <div className="flex min-h-64 flex-col justify-center bg-[#121212] px-9 py-8 sm:min-h-[300px] sm:px-12 lg:min-h-[280px] lg:px-16 lg:py-10 xl:min-h-[310px]">
+        <h3 className="text-2xl font-semibold sm:text-3xl">{service.title}</h3>
+        <p className="mt-6 max-w-5xl text-xs leading-5 text-[#828282] xl:text-sm xl:leading-6">
           {service.body}
         </p>
         <Link
           href={service.href}
-          className="mt-8 w-fit bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
+          className="mt-7 w-fit bg-[#aeb7ad] px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-white"
         >
           Get More Info
         </Link>
@@ -447,7 +447,7 @@ function FaqSection() {
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
+              className="mt-8 inline-flex bg-[#aeb7ad] px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-white"
             >
               Get in Touch
             </Link>
@@ -493,7 +493,7 @@ function ContactCta() {
               </p>
               <Link
                 href="/contact"
-                className="mt-6 inline-flex bg-[#aeb7ad] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white"
+                className="mt-6 inline-flex bg-[#aeb7ad] px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-white"
               >
                 {siteConfig.consultationLabel}
               </Link>
