@@ -6,7 +6,7 @@ import {
   Stagger,
   StaggerItem,
 } from "@/components/animation/reveal";
-import { AnimatedFaqItem } from "@/components/animated-faq-item";
+import { FaqList } from "@/components/faq-list";
 import { Container } from "@/components/layout/container";
 import { ReviewsCarousel, type Review } from "@/components/reviews-carousel";
 import { siteConfig } from "@/config/site";
@@ -429,15 +429,7 @@ function FaqSection() {
               Get in Touch
             </Link>
           </div>
-          <div className="divide-y divide-zinc-800 border-y border-zinc-800">
-            {faqs.map((item) => (
-              <AnimatedFaqItem
-                key={item.question}
-                question={item.question}
-                answer={item.answer}
-              />
-            ))}
-          </div>
+          <FaqList items={faqs} />
         </Reveal>
       </Container>
     </section>

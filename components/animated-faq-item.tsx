@@ -1,15 +1,20 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
 
 type AnimatedFaqItemProps = {
   question: string;
   answer: string;
+  isOpen: boolean;
+  onToggle: () => void;
 };
 
-export function AnimatedFaqItem({ question, answer }: AnimatedFaqItemProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function AnimatedFaqItem({
+  question,
+  answer,
+  isOpen,
+  onToggle,
+}: AnimatedFaqItemProps) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -18,7 +23,7 @@ export function AnimatedFaqItem({ question, answer }: AnimatedFaqItemProps) {
         type="button"
         className="flex w-full cursor-pointer items-center justify-between gap-6 text-left text-lg font-semibold sm:text-xl"
         aria-expanded={isOpen}
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={onToggle}
       >
         <span>{question}</span>
         <span
