@@ -176,34 +176,32 @@ function Hero() {
           </HeroReveal>
 
           <HeroReveal delay={0.22}>
-            <div className="mt-10 w-full max-w-lg border border-zinc-800 bg-white p-1 text-black">
-              <div className="grid grid-cols-[0.8fr_1fr]">
-                <div className="relative min-h-36 sm:min-h-48">
-                  <Image
-                    src={images.headshot}
-                    alt="Jonathan Munan"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 40vw, 210px"
-                    className="object-cover"
-                  />
+            <div className="mt-10 grid w-full max-w-[620px] grid-cols-[0.9fr_1fr] gap-3 text-black">
+              <div className="relative aspect-[408/477] min-h-0">
+                <Image
+                  src={images.headshot}
+                  alt="Jonathan Munan"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 45vw, 280px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-between bg-white px-6 py-7 sm:px-8">
+                <div>
+                  <h2 className="text-xl font-semibold sm:text-2xl">
+                    Jonathan Munan
+                  </h2>
+                  <p className="mt-1 text-sm text-zinc-600">
+                    Real Estate Advisor
+                  </p>
                 </div>
-                <div className="flex flex-col justify-between p-5 sm:p-6">
-                  <div>
-                    <h2 className="text-xl font-semibold sm:text-2xl">
-                      Jonathan Munan
-                    </h2>
-                    <p className="mt-1 text-sm text-zinc-600">
-                      Real Estate Advisor
-                    </p>
-                  </div>
-                  <Link
-                    href="/contact"
-                    className="mt-6 w-fit bg-black px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
-                  >
-                    Get in Touch
-                  </Link>
-                </div>
+                <Link
+                  href="/contact"
+                  className="mt-6 w-fit bg-black px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
+                >
+                  Get in Touch
+                </Link>
               </div>
             </div>
           </HeroReveal>
