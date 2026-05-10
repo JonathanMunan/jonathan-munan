@@ -6,6 +6,7 @@ import {
   Stagger,
   StaggerItem,
 } from "@/components/animation/reveal";
+import { AnimatedFaqItem } from "@/components/animated-faq-item";
 import { Container } from "@/components/layout/container";
 import { ReviewsCarousel, type Review } from "@/components/reviews-carousel";
 import { siteConfig } from "@/config/site";
@@ -89,11 +90,31 @@ const values = [
 ];
 
 const faqs = [
-  "Do I need mortgage pre-approval before starting a home search?",
-  "How do you determine the right listing price for a property?",
-  "What marketing is included when selling with you?",
-  "Do you work with real estate investors?",
-  "What is it like to work with you during the process?",
+  {
+    question: "Do I need mortgage pre-approval before starting a home search?",
+    answer:
+      "Pre-approval is strongly recommended before viewing properties. It defines your true budget, strengthens your offer, and helps move quickly when the right home appears. I can guide you through the pre-approval step before we begin active showings.",
+  },
+  {
+    question: "How do you determine the right listing price for a property?",
+    answer:
+      "Pricing is based on current market data, comparable sales, property condition, and neighborhood trends. I prepare a detailed pricing analysis so your property is positioned to attract demand while protecting your value.",
+  },
+  {
+    question: "What marketing is included when selling with you?",
+    answer:
+      "My marketing strategy includes professional photography, strong listing copy, digital exposure, targeted online promotion, and positioning strategy. The goal is maximum visibility and standout presentation to attract qualified buyers.",
+  },
+  {
+    question: "Do you work with real estate investors?",
+    answer:
+      "Yes. I support investors with rental and ROI analysis, cash-flow projections, market trend insight, and property sourcing. Every investment decision is evaluated with a numbers-first approach and long-term strategy.",
+  },
+  {
+    question: "What is it like to work with you during the process?",
+    answer:
+      "You can expect clear communication, step-by-step guidance, and strategic advice from start to finish. I keep you informed, explain every decision, and negotiate in your best interest so you can move forward with confidence.",
+  },
 ];
 
 const reviews: Review[] = [
@@ -394,7 +415,7 @@ function FaqSection() {
       <Container>
         <Reveal className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr]">
           <div>
-            <h2 className="text-4xl font-semibold uppercase leading-tight sm:text-6xl">
+            <h2 className="text-3xl font-semibold uppercase leading-tight sm:text-5xl">
               Frequently Asked Questions
             </h2>
             <p className="mt-8 max-w-xs text-base leading-7 text-zinc-400">
@@ -409,20 +430,12 @@ function FaqSection() {
             </Link>
           </div>
           <div className="divide-y divide-zinc-800 border-y border-zinc-800">
-            {faqs.map((question) => (
-              <details key={question} className="group py-7">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold sm:text-xl">
-                  {question}
-                  <span className="text-3xl font-light transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-400">
-                  We will review your goals, timeline, financing, and property
-                  fit, then build a practical next step based on current Calgary
-                  market data.
-                </p>
-              </details>
+            {faqs.map((item) => (
+              <AnimatedFaqItem
+                key={item.question}
+                question={item.question}
+                answer={item.answer}
+              />
             ))}
           </div>
         </Reveal>
