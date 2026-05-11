@@ -8,7 +8,7 @@ export function Header() {
       <Container className="flex h-14 items-center justify-between lg:h-22">
         <Link
           href="/"
-          className="flex items-center gap-3 text-base font-semibold tracking-[0.04em] uppercase mix-blend-difference lg:text-xl"
+          className="relative z-20 flex items-center gap-3 text-base font-semibold tracking-[0.04em] uppercase mix-blend-difference lg:text-xl"
           aria-label={`${siteConfig.name} home`}
         >
           <LogoMark />
@@ -36,9 +36,9 @@ export function Header() {
           </Link>
         </div>
 
-        <details className="group relative md:hidden">
+        <details className="group md:hidden">
           <summary
-            className="flex h-11 w-11 cursor-pointer list-none items-center justify-center mix-blend-difference"
+            className="relative z-20 flex h-11 w-11 cursor-pointer list-none items-center justify-center mix-blend-difference"
             aria-label="Toggle navigation menu"
           >
             <span className="sr-only">Menu</span>
@@ -48,20 +48,20 @@ export function Header() {
               <span className="absolute bottom-0 left-0 h-0.5 w-5 bg-white transition-transform group-open:-translate-y-[7px] group-open:-rotate-45" />
             </span>
           </summary>
-          <div className="absolute right-0 mt-4 w-[calc(100vw-2.5rem)] max-w-sm border border-white/10 bg-black/90 p-4 shadow-xl backdrop-blur-md">
+          <div className="fixed inset-x-0 top-0 z-10 bg-black px-6 pb-6 pt-20 shadow-xl">
             <nav className="flex flex-col" aria-label="Mobile primary">
               {siteConfig.nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="border-b border-white/10 px-2 py-4 text-base font-medium uppercase text-white last:border-b-0"
+                  className="py-1.5 text-lg font-bold uppercase leading-6 text-white"
                 >
                   {item.label}
                 </Link>
               ))}
               <Link
                 href="/contact"
-                className="mt-4 bg-white px-5 py-3 text-center text-sm font-semibold text-black"
+                className="mt-4 w-full bg-white px-5 py-2.5 text-center text-base font-semibold leading-5 text-black"
               >
                 Get in Touch
               </Link>
