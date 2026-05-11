@@ -1,8 +1,28 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { Container } from "./container";
 
 export function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const router = useRouter();
+  const reduceMotion = useReducedMotion();
+
+  function navigateFromMobileMenu(href: string) {
+    setIsMenuOpen(false);
+
+    window.setTimeout(
+      () => {
+        router.push(href);
+      },
+      reduceMotion ? 0 : 180,
+    );
+  }
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-transparent text-white">
       <Container className="flex h-14 items-center justify-between lg:h-22">
@@ -36,38 +56,72 @@ export function Header() {
           </Link>
         </div>
 
-        <details className="group md:hidden">
-          <summary
-            className="relative z-20 flex h-11 w-11 cursor-pointer list-none items-center justify-center mix-blend-difference"
+        <div className="md:hidden">
+          <button
+            type="button"
+            className="relative z-20 flex h-11 w-11 cursor-pointer items-center justify-center mix-blend-difference"
             aria-label="Toggle navigation menu"
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((open) => !open)}
           >
             <span className="sr-only">Menu</span>
             <span className="relative h-4 w-5">
-              <span className="absolute left-0 top-0 h-0.5 w-5 bg-white transition-transform group-open:translate-y-[7px] group-open:rotate-45" />
-              <span className="absolute left-0 top-[7px] h-0.5 w-5 bg-white transition-opacity group-open:opacity-0" />
-              <span className="absolute bottom-0 left-0 h-0.5 w-5 bg-white transition-transform group-open:-translate-y-[7px] group-open:-rotate-45" />
+              <span
+                className={`absolute left-0 top-0 h-0.5 w-5 bg-white transition-transform ${
+                  isMenuOpen ? "translate-y-[7px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[7px] h-0.5 w-5 bg-white transition-opacity ${
+                  isMenuOpen ? "opacity-0" : ""
+                }`}
+              />
+              <span
+                className={`absolute bottom-0 left-0 h-0.5 w-5 bg-white transition-transform ${
+                  isMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
+                }`}
+              />
             </span>
-          </summary>
-          <div className="fixed inset-x-0 top-0 z-10 bg-black px-6 pb-6 pt-20 shadow-xl">
-            <nav className="flex flex-col" aria-label="Mobile primary">
-              {siteConfig.nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="py-1.5 text-lg font-bold uppercase leading-6 text-white"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <Link
-                href="/contact"
-                className="mt-4 w-full bg-white px-5 py-2.5 text-center text-base font-semibold leading-5 text-black"
+          </button>
+
+          <AnimatePresence>
+            {isMenuOpen ? (
+              <motion.div
+                className="fixed inset-x-0 top-0 z-10 bg-black px-6 pb-5 pt-20 shadow-xl"
+                initial={reduceMotion ? false : { opacity: 0, y: -12 }}
+                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               >
-                Get in Touch
-              </Link>
-            </nav>
-          </div>
-        </details>
+                <nav className="flex flex-col" aria-label="Mobile primary">
+                  {siteConfig.nav.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        navigateFromMobileMenu(item.href);
+                      }}
+                      className="py-1 text-base font-normal uppercase leading-5 text-white"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                  <Link
+                    href="/contact"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateFromMobileMenu("/contact");
+                    }}
+                    className="mt-4 w-full bg-white px-5 py-1.5 text-center text-sm font-semibold leading-5 text-black"
+                  >
+                    Get in Touch
+                  </Link>
+                </nav>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </div>
       </Container>
     </header>
   );
