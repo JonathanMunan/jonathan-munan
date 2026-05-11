@@ -1,16 +1,29 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/layout/page-intro";
+import {
+  ServiceInquiryPage,
+  type InquiryField,
+} from "@/components/service-inquiry-page";
 
 export const metadata: Metadata = {
   title: "Contact",
+  description:
+    "Contact Jonathan Munan for Calgary real estate buying, selling, and investment guidance.",
 };
+
+const fields: InquiryField[] = [
+  { label: "First Name", name: "firstName", type: "text" },
+  { label: "Last Name", name: "lastName", type: "text" },
+  { label: "Email", name: "email", type: "email" },
+  { label: "Phone", name: "phone", type: "tel" },
+  { label: "Message", name: "message", kind: "textarea", fullWidth: true },
+];
 
 export default function ContactPage() {
   return (
-    <PageIntro
+    <ServiceInquiryPage
       eyebrow="Contact"
-      title="Placeholder contact page"
-      description="Future content will include a simple contact form, direct contact details, and consultation-focused calls to action."
+      title="Speak With A Real Estate Expert"
+      fields={fields}
     />
   );
 }

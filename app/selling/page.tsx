@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/layout/page-intro";
+import {
+  ServiceInquiryPage,
+  type InquiryField,
+} from "@/components/service-inquiry-page";
 
 export const metadata: Metadata = {
   title: "Selling",
+  description:
+    "Request a Calgary home evaluation and get strategic selling guidance from Jonathan Munan.",
 };
+
+const fields: InquiryField[] = [
+  { label: "First Name", name: "firstName", type: "text" },
+  { label: "Last Name", name: "lastName", type: "text" },
+  { label: "Email", name: "email", type: "email" },
+  { label: "Phone", name: "phone", type: "tel" },
+  { label: "Address", name: "address", type: "text", fullWidth: true },
+];
 
 export default function SellingPage() {
   return (
-    <PageIntro
+    <ServiceInquiryPage
       eyebrow="Selling"
-      title="Placeholder selling page"
-      description="Future content will cover listing strategy, preparation, marketing, and next steps for Calgary homeowners."
+      title="Request A Home Evaluation"
+      fields={fields}
+      submitLabel="Thank you!"
     />
   );
 }
