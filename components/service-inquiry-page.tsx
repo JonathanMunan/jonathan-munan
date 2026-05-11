@@ -299,13 +299,13 @@ function ContactCta() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="lg:order-2">
+          <Reveal delay={0.08} className="order-first lg:order-2">
             <div className="flex min-h-56 flex-col items-center justify-center gap-7 bg-[#151819] sm:min-h-80 lg:min-h-[350px]">
               <LogoBars
                 className="h-12 w-16 gap-1.5 sm:h-16 sm:w-20 sm:gap-2"
                 barClassName="w-2"
               />
-              <p className="hidden text-3xl font-semibold uppercase tracking-[0.04em] text-white sm:block sm:text-4xl">
+              <p className="text-3xl font-semibold uppercase tracking-[0.04em] text-white sm:text-4xl">
                 {siteConfig.name}
               </p>
             </div>
