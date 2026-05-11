@@ -24,6 +24,7 @@ export function AnimatedFaqItem({
         className="flex w-full cursor-pointer items-center justify-between gap-6 text-left text-lg font-semibold sm:text-xl"
         aria-expanded={isOpen}
         onClick={onToggle}
+        suppressHydrationWarning
       >
         <span>{question}</span>
         <span

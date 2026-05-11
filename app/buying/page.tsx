@@ -131,7 +131,10 @@ function ContactDetail({
         {label}
       </h2>
       {href ? (
-        <a href={href} className={`${valueClassName} transition-colors hover:text-white`}>
+        <a
+          href={href}
+          className={`${valueClassName} transition-colors hover:text-white`}
+        >
           {value}
         </a>
       ) : (
@@ -153,12 +156,14 @@ function BuyerForm() {
             type={field.type}
             name={field.name}
             autoComplete={field.name === "email" ? "email" : "off"}
+            suppressHydrationWarning
             className="mt-3 h-15 w-full rounded bg-[#1d1d1d] px-4 text-base text-white outline-none transition-colors focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad] sm:h-[58px]"
           />
         </label>
       ))}
       <button
         type="submit"
+        suppressHydrationWarning
         className="col-span-2 mt-1 h-13 bg-[#aeb7ad] text-base font-medium text-black transition-colors hover:bg-white sm:h-[52px] sm:text-lg"
       >
         Submit form
@@ -248,7 +253,10 @@ function ContactCta() {
 
           <Reveal delay={0.08} className="lg:order-2">
             <div className="flex min-h-56 flex-col items-center justify-center gap-7 bg-[#151819] sm:min-h-80 lg:min-h-[350px]">
-              <LogoBars className="h-12 w-16 gap-1.5 sm:h-16 sm:w-20 sm:gap-2" barClassName="w-2" />
+              <LogoBars
+                className="h-12 w-16 gap-1.5 sm:h-16 sm:w-20 sm:gap-2"
+                barClassName="w-2"
+              />
               <p className="hidden text-3xl font-semibold uppercase tracking-[0.04em] text-white sm:block sm:text-4xl">
                 {siteConfig.name}
               </p>
