@@ -445,7 +445,7 @@ function ContactCta() {
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_0.95fr] lg:items-start">
-          <Reveal>
+          <Reveal className="lg:order-1">
             <div>
               <p className="max-w-lg text-base font-semibold leading-6 text-zinc-300">
                 Get expert guidance for buying, selling, or investing in Calgary
@@ -486,7 +486,7 @@ function ContactCta() {
               </div>
             </div>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal className="order-first lg:order-2" delay={0.08}>
             <div className="flex min-h-80 flex-col items-center justify-center gap-7 bg-zinc-900">
               <LogoBars className="h-16 w-20 gap-2" barClassName="w-2" />
               <p className="text-3xl font-semibold uppercase tracking-[0.04em] text-white sm:text-4xl">
