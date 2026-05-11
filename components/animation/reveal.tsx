@@ -7,17 +7,23 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
+  offset?: number;
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+  offset = 18,
+}: RevealProps) {
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={reduceMotion ? false : { opacity: 0, y: offset }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
       transition={{ duration: 0.55, ease, delay }}
@@ -31,13 +37,14 @@ export function HeroReveal({
   children,
   className = "",
   delay = 0,
+  offset = 16,
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      initial={reduceMotion ? false : { opacity: 0, y: offset }}
       animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease, delay }}
     >
@@ -78,15 +85,17 @@ export function Stagger({
 export function StaggerItem({
   children,
   className = "",
+  offset = 18,
 }: {
   children: ReactNode;
   className?: string;
+  offset?: number;
 }) {
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 18 },
+        hidden: { opacity: 0, y: offset },
         show: {
           opacity: 1,
           y: 0,

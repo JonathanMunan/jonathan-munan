@@ -7,6 +7,7 @@ import {
 } from "@/components/animation/reveal";
 import { FaqList } from "@/components/faq-list";
 import { Container } from "@/components/layout/container";
+import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 import { siteConfig } from "@/config/site";
 
 export type InquiryField = {
@@ -78,6 +79,7 @@ export function ServiceInquiryPage({
 }: ServiceInquiryPageProps) {
   return (
     <div className="bg-black text-white">
+      <ScrollTopOnMount />
       <InquirySection
         eyebrow={eyebrow}
         title={title}
@@ -101,7 +103,7 @@ function InquirySection({
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.98fr_1fr] lg:gap-20">
           <div>
-            <HeroReveal>
+            <HeroReveal offset={0}>
               <p className="text-xs font-bold text-white sm:text-sm">
                 {eyebrow}
               </p>
@@ -112,14 +114,14 @@ function InquirySection({
 
             <Stagger className="mt-8 grid gap-8 sm:mt-9 sm:gap-11 lg:max-w-md">
               {contactDetails.map((detail) => (
-                <StaggerItem key={detail.label}>
+                <StaggerItem key={detail.label} offset={0}>
                   <ContactDetail {...detail} />
                 </StaggerItem>
               ))}
             </Stagger>
           </div>
 
-          <HeroReveal delay={0.12} className="lg:pt-1">
+          <HeroReveal delay={0.12} offset={0} className="lg:pt-1">
             <InquiryForm fields={fields} submitLabel={submitLabel} />
           </HeroReveal>
         </div>
@@ -222,7 +224,10 @@ function FaqSection() {
   return (
     <section className="pb-36 pt-0 sm:pb-44 lg:pb-60">
       <Container>
-        <Reveal className="grid gap-14 lg:grid-cols-[0.9fr_1.15fr] lg:gap-20">
+        <Reveal
+          offset={0}
+          className="grid gap-14 lg:grid-cols-[0.9fr_1.15fr] lg:gap-20"
+        >
           <div className="max-w-md text-center sm:mx-auto lg:mx-0 lg:text-left">
             <h2 className="text-3xl font-semibold uppercase leading-tight sm:text-5xl">
               Frequently Asked Questions
@@ -249,13 +254,13 @@ function ContactCta() {
   return (
     <section className="pb-16 sm:pb-20">
       <Container>
-        <Reveal>
+        <Reveal offset={0}>
           <h2 className="text-5xl font-semibold leading-none sm:text-7xl lg:text-[8.5rem]">
             Let&apos;s Work Together.
           </h2>
         </Reveal>
         <div className="mt-10 grid gap-8 lg:mt-16 lg:grid-cols-[1fr_0.95fr] lg:items-start">
-          <Reveal className="lg:order-1">
+          <Reveal offset={0} className="lg:order-1">
             <div>
               <p className="max-w-lg text-base font-semibold leading-6 text-zinc-300">
                 Get expert guidance for buying, selling, or investing in Calgary
@@ -297,7 +302,7 @@ function ContactCta() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="lg:order-2">
+          <Reveal delay={0.08} offset={0} className="lg:order-2">
             <div className="flex min-h-56 flex-col items-center justify-center gap-7 bg-[#151819] sm:min-h-80 lg:min-h-[350px]">
               <LogoBars
                 className="h-12 w-16 gap-1.5 sm:h-16 sm:w-20 sm:gap-2"

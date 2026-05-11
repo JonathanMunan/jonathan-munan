@@ -292,6 +292,7 @@ function ServiceFeature({
         </p>
         <Link
           href={service.href}
+          scroll={false}
           className="mt-7 w-fit bg-[#aeb7ad] px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-white"
         >
           Get More Info
