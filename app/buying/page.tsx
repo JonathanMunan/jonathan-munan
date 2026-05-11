@@ -30,6 +30,7 @@ const contactDetails = [
   {
     label: "Address",
     value: "2225 15 St SE, Calgary AB",
+    href: "https://maps.app.goo.gl/HbhRp2oLqnwb2xdMA",
   },
 ];
 
@@ -82,20 +83,20 @@ export default function BuyingPage() {
 
 function BuyingInquiry() {
   return (
-    <section className="pb-56 pt-52 sm:pt-56 lg:pb-64 lg:pt-56">
+    <section className="pb-44 pt-32 sm:pt-36 lg:pb-56 lg:pt-40">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.98fr_1fr] lg:gap-20">
           <div>
             <HeroReveal>
-              <p className="text-sm font-bold text-white sm:text-base">
+              <p className="text-xs font-bold text-white sm:text-sm">
                 Buying
               </p>
-              <h1 className="mt-5 max-w-3xl text-3xl font-semibold uppercase leading-none sm:text-5xl lg:text-[3.35rem]">
+              <h1 className="mt-4 max-w-3xl text-2xl font-semibold uppercase leading-none sm:text-4xl lg:text-[2.85rem]">
                 Find Your Next Property
               </h1>
             </HeroReveal>
 
-            <Stagger className="mt-9 grid gap-10 sm:mt-10 sm:gap-14 lg:mt-10 lg:max-w-md">
+            <Stagger className="mt-8 grid gap-8 sm:mt-9 sm:gap-11 lg:max-w-md">
               {contactDetails.map((detail) => (
                 <StaggerItem key={detail.label}>
                   <ContactDetail {...detail} />
@@ -123,11 +124,11 @@ function ContactDetail({
   href?: string;
 }) {
   const valueClassName =
-    "mt-2 block text-base font-semibold leading-6 text-zinc-400 sm:text-lg";
+    "mt-2 block text-sm font-semibold leading-5 text-zinc-400 sm:text-base";
 
   return (
     <div>
-      <h2 className="text-base font-bold uppercase text-white sm:text-lg">
+      <h2 className="text-sm font-bold uppercase text-white sm:text-base">
         {label}
       </h2>
       {href ? (
@@ -149,7 +150,7 @@ function BuyerForm() {
     <form className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-8 sm:gap-y-8">
       {formFields.map((field) => (
         <label key={field.name} className="block">
-          <span className="text-base font-bold uppercase text-white sm:text-lg">
+          <span className="text-sm font-bold uppercase text-white sm:text-base">
             {field.label}
           </span>
           <input
@@ -157,14 +158,14 @@ function BuyerForm() {
             name={field.name}
             autoComplete={field.name === "email" ? "email" : "off"}
             suppressHydrationWarning
-            className="mt-3 h-15 w-full rounded bg-[#1d1d1d] px-4 text-base text-white outline-none transition-colors focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad] sm:h-[58px]"
+            className="mt-3 h-12 w-full rounded bg-[#1d1d1d] px-4 text-sm text-white outline-none transition-colors focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad] sm:h-[48px]"
           />
         </label>
       ))}
       <button
         type="submit"
         suppressHydrationWarning
-        className="col-span-2 mt-1 h-13 bg-[#aeb7ad] text-base font-medium text-black transition-colors hover:bg-white sm:h-[52px] sm:text-lg"
+        className="col-span-2 mt-1 h-11 bg-[#aeb7ad] text-sm font-medium text-black transition-colors hover:bg-white sm:h-[46px] sm:text-base"
       >
         Submit form
       </button>
