@@ -287,7 +287,7 @@ function ServiceFeature({
       </div>
       <div className="flex min-h-64 flex-col justify-center bg-[#121212] px-9 py-8 sm:min-h-[300px] sm:px-12 lg:min-h-[280px] lg:px-16 lg:py-10 xl:min-h-[310px]">
         <h3 className="text-2xl font-semibold sm:text-3xl">{service.title}</h3>
-        <p className="mt-6 max-w-5xl text-xs leading-5 text-[#828282] xl:text-sm xl:leading-6">
+        <p className="mt-6 max-w-5xl text-sm leading-6 text-[#828282] xl:leading-6">
           {service.body}
         </p>
         <Link
@@ -413,11 +413,11 @@ function FaqSection() {
     <section className="py-18 sm:py-24">
       <Container>
         <Reveal className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-          <div>
+          <div className="text-center lg:text-left">
             <h2 className="text-3xl font-semibold uppercase leading-tight sm:text-5xl">
               Frequently Asked Questions
             </h2>
-            <p className="mt-8 max-w-xs text-base leading-7 text-zinc-400">
+            <p className="mx-auto mt-8 max-w-xs text-base leading-7 text-zinc-400 lg:mx-0">
               Clear answers about buying, selling, and investing in Calgary real
               estate.
             </p>
