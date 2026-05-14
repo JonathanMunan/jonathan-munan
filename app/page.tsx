@@ -221,12 +221,12 @@ function Hero() {
 
         <HeroReveal
           delay={0.18}
-          className="hidden h-[620px] items-center justify-end gap-8 lg:flex"
+          className="hidden h-[620px] max-w-[760px] items-center justify-end gap-5 justify-self-end px-8 lg:flex xl:gap-6"
         >
-          {[260, 360, 460, 560, 660].map((height) => (
+          {[320, 440, 560, 680, 800, 920].map((height) => (
             <div
               key={height}
-              className="w-28 bg-gradient-to-b from-transparent via-[#aeb7ad] to-transparent opacity-80 xl:w-32"
+              className="w-20 bg-gradient-to-b from-transparent via-[#aeb7ad] to-transparent opacity-80 xl:w-24"
               style={{ height }}
             />
           ))}
