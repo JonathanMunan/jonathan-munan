@@ -24,7 +24,6 @@ export default function SellingPage() {
       eyebrow="Selling"
       title="Request A Home Evaluation"
       fields={fields}
-      submitLabel="Thank you!"
     />
   );
 }

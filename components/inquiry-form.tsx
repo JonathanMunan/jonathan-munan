@@ -110,7 +110,7 @@ export function InquiryForm({
         type="submit"
         disabled={isSubmitting}
         suppressHydrationWarning
-        className="col-span-2 mt-1 h-11 bg-[#aeb7ad] text-sm font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70 sm:h-[46px] sm:text-base"
+        className="col-span-2 mt-1 h-11 cursor-pointer bg-[#aeb7ad] text-sm font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70 sm:h-[46px] sm:text-base"
       >
         {isSubmitting ? "Sending..." : submitLabel}
       </button>
