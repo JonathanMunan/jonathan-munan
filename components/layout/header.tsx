@@ -63,6 +63,14 @@ export function Header() {
           href="/"
           className="relative z-20 flex items-center mix-blend-difference"
           aria-label={`${siteConfig.name} home`}
+          onClick={(event) => {
+            if (!isMenuOpen) {
+              return;
+            }
+
+            event.preventDefault();
+            navigateFromMobileMenu("/");
+          }}
         >
           <Image
             src="/logo-navbar.png"
