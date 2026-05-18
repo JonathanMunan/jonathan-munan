@@ -487,35 +487,21 @@ function ContactCta() {
             </div>
           </Reveal>
           <Reveal className="order-first lg:order-2" delay={0.08}>
-            <div className="flex min-h-80 flex-col items-center justify-center gap-7 bg-zinc-900">
-              <LogoBars className="h-16 w-20 gap-2" barClassName="w-2" />
-              <p className="text-3xl font-semibold uppercase tracking-[0.04em] text-white sm:text-4xl">
-                {siteConfig.name}
-              </p>
+            <div className="flex min-h-80 items-center justify-center overflow-hidden bg-zinc-900">
+              <video
+                className="h-full min-h-80 w-full object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label={siteConfig.name}
+              >
+                <source src="/logo-video.mp4" type="video/mp4" />
+              </video>
             </div>
           </Reveal>
         </div>
       </Container>
     </section>
-  );
-}
-
-function LogoBars({
-  className = "",
-  barClassName = "",
-}: {
-  className?: string;
-  barClassName?: string;
-}) {
-  return (
-    <span className={`flex items-end ${className}`} aria-hidden="true">
-      {[28, 44, 60, 44, 28].map((height, index) => (
-        <span
-          key={`${height}-${index}`}
-          className={`bg-[#aeb7ad] ${barClassName}`}
-          style={{ height }}
-        />
-      ))}
-    </span>
   );
 }

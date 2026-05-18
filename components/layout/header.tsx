@@ -33,7 +33,7 @@ export function Header() {
           aria-label={`${siteConfig.name} home`}
         >
           <Image
-            src="/logo-with-name.png"
+            src="/logo-navbar.png"
             alt=""
             width={1300}
             height={159}
