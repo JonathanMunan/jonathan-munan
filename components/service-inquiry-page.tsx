@@ -6,6 +6,7 @@ import {
   StaggerItem,
 } from "@/components/animation/reveal";
 import { FaqList } from "@/components/faq-list";
+import { InquiryForm } from "@/components/inquiry-form";
 import { Container } from "@/components/layout/container";
 import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 import { siteConfig } from "@/config/site";
@@ -122,7 +123,11 @@ function InquirySection({
           </div>
 
           <HeroReveal delay={0.12} className="lg:pt-1">
-            <InquiryForm fields={fields} submitLabel={submitLabel} />
+            <InquiryForm
+              fields={fields}
+              submitLabel={submitLabel}
+              inquiryType={eyebrow}
+            />
           </HeroReveal>
         </div>
       </Container>
@@ -160,63 +165,6 @@ function ContactDetail({
         <p className={valueClassName}>{value}</p>
       )}
     </div>
-  );
-}
-
-function InquiryForm({
-  fields,
-  submitLabel,
-}: {
-  fields: InquiryField[];
-  submitLabel: string;
-}) {
-  return (
-    <form className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-8 sm:gap-y-8">
-      {fields.map((field) => (
-        <label
-          key={field.name}
-          className={field.fullWidth ? "col-span-2 block" : "block"}
-        >
-          <span className="text-sm font-bold uppercase text-white sm:text-base">
-            {field.label}
-          </span>
-          <FieldControl field={field} />
-        </label>
-      ))}
-      <button
-        type="submit"
-        suppressHydrationWarning
-        className="col-span-2 mt-1 h-11 bg-[#aeb7ad] text-sm font-medium text-black transition-colors hover:bg-white sm:h-[46px] sm:text-base"
-      >
-        {submitLabel}
-      </button>
-    </form>
-  );
-}
-
-function FieldControl({ field }: { field: InquiryField }) {
-  const className =
-    "mt-3 w-full rounded bg-[#1d1d1d] px-4 text-sm text-white outline-none transition-colors focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad]";
-
-  if (field.kind === "textarea") {
-    return (
-      <textarea
-        name={field.name}
-        rows={4}
-        suppressHydrationWarning
-        className={`${className} min-h-30 resize-y py-3`}
-      />
-    );
-  }
-
-  return (
-    <input
-      type={field.type ?? "text"}
-      name={field.name}
-      autoComplete={field.name === "email" ? "email" : "off"}
-      suppressHydrationWarning
-      className={`${className} h-12 sm:h-[48px]`}
-    />
   );
 }
 
