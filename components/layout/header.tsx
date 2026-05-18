@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -28,11 +29,17 @@ export function Header() {
       <Container className="flex h-14 items-center justify-between lg:h-22">
         <Link
           href="/"
-          className="relative z-20 flex items-center gap-3 text-base font-semibold tracking-[0.04em] uppercase mix-blend-difference lg:text-xl"
+          className="relative z-20 flex items-center mix-blend-difference"
           aria-label={`${siteConfig.name} home`}
         >
-          <LogoMark />
-          <span className="hidden sm:inline">{siteConfig.name}</span>
+          <Image
+            src="/logo-with-name.png"
+            alt=""
+            width={1300}
+            height={159}
+            priority
+            className="h-7 w-auto sm:h-8 lg:h-10"
+          />
         </Link>
 
         <div className="ml-auto hidden items-center gap-8 md:flex">
@@ -124,21 +131,5 @@ export function Header() {
         </div>
       </Container>
     </header>
-  );
-}
-
-function LogoMark() {
-  return (
-    <svg
-      className="h-8 w-8 lg:h-9 lg:w-9"
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        fill="#a7b1a6"
-        d="M7 34h7v24H7V34Zm13-13h7v37h-7V21Zm13-12h7v49h-7V9Zm13 12h7v37h-7V21Zm13 13h7v24h-7V34Z"
-      />
-    </svg>
   );
 }
