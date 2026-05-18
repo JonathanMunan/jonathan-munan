@@ -13,12 +13,44 @@ export function Header() {
   const router = useRouter();
   const reduceMotion = useReducedMotion();
 
+  function navigateToHref(href: string) {
+    if (!href.startsWith("/#")) {
+      router.push(href);
+      return;
+    }
+
+    if (window.location.pathname !== "/") {
+      router.push(href);
+      return;
+    }
+
+    const sectionId = href.slice(2);
+    const section = document.getElementById(sectionId);
+
+    if (!section) {
+      router.push(href);
+      return;
+    }
+
+    const header = document.querySelector("header");
+    const headerOffset =
+      header instanceof HTMLElement ? header.offsetHeight + 16 : 0;
+    const top =
+      section.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+    window.scrollTo({
+      top,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+    window.history.pushState(null, "", href);
+  }
+
   function navigateFromMobileMenu(href: string) {
     setIsMenuOpen(false);
 
     window.setTimeout(
       () => {
-        router.push(href);
+        navigateToHref(href);
       },
       reduceMotion ? 0 : 180,
     );
@@ -48,6 +80,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateToHref(item.href);
+                }}
                 className="text-sm font-bold uppercase text-white/90 mix-blend-difference transition-colors hover:text-white"
               >
                 {item.label}
