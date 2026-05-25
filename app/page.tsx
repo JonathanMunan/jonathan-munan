@@ -178,28 +178,28 @@ function Hero() {
 
           <HeroReveal delay={0.22}>
             <div className="mt-10 grid w-full max-w-[505px] grid-cols-[minmax(112px,0.45fr)_minmax(0,1fr)] gap-3 text-black sm:grid-cols-[170px_minmax(0,1fr)]">
-              <div className="relative aspect-[408/477] min-h-0">
+              <div className="relative h-[136px] sm:h-[176px]">
                 <Image
                   src={images.headshot}
                   alt="Jonathan Munan"
                   fill
                   priority
-                  sizes="(max-width: 640px) 112px, 170px"
+                  sizes="(max-width: 640px) 40vw, 170px"
                   className="object-cover"
                 />
               </div>
-              <div className="flex min-w-0 flex-col justify-between bg-white px-5 py-6 sm:px-8 sm:py-7">
+              <div className="flex h-[136px] min-w-0 flex-col justify-between bg-white px-4 py-4 sm:h-[176px] sm:px-7 sm:py-6">
                 <div>
-                  <h2 className="text-xl font-semibold sm:text-2xl">
+                  <h2 className="text-lg font-semibold leading-tight sm:text-2xl">
                     Jonathan Munan
                   </h2>
-                  <p className="mt-1 text-sm text-zinc-600">
+                  <p className="mt-1 text-xs text-zinc-600 sm:text-sm">
                     Real Estate Advisor
                   </p>
                 </div>
                 <Link
                   href="/contact"
-                  className="mt-6 w-fit bg-black px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
+                  className="mt-3 w-fit bg-black px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-zinc-800 sm:mt-5 sm:px-4 sm:py-2 sm:text-xs"
                 >
                   Get in Touch
                 </Link>
