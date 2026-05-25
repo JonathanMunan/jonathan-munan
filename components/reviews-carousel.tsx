@@ -148,22 +148,26 @@ export function ReviewsCarousel({
         </AnimatePresence>
         <div className="pointer-events-none absolute bottom-6 right-6 z-20 sm:bottom-8 sm:right-8 lg:bottom-10 lg:right-10">
           <div className="pointer-events-auto flex gap-2">
-            <button
+            <motion.button
               type="button"
               className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
               aria-label="Previous review"
               onClick={() => goTo(activeIndex - 1, -1)}
+              whileTap={reduceMotion ? undefined : { scale: 0.86 }}
+              transition={{ duration: 0.14 }}
             >
               &larr;
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
               className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
               aria-label="Next review"
               onClick={() => goTo(activeIndex + 1, 1)}
+              whileTap={reduceMotion ? undefined : { scale: 0.86 }}
+              transition={{ duration: 0.14 }}
             >
               &rarr;
-            </button>
+            </motion.button>
           </div>
         </div>
       </figure>
