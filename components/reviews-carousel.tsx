@@ -150,7 +150,7 @@ export function ReviewsCarousel({
           <div className="pointer-events-auto flex gap-2">
             <motion.button
               type="button"
-              className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
+              className="h-9 w-9 cursor-pointer bg-white/65 text-lg transition-colors hover:bg-white"
               aria-label="Previous review"
               onClick={() => goTo(activeIndex - 1, -1)}
               whileTap={reduceMotion ? undefined : { scale: 0.86 }}
@@ -160,7 +160,7 @@ export function ReviewsCarousel({
             </motion.button>
             <motion.button
               type="button"
-              className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
+              className="h-9 w-9 cursor-pointer bg-white/80 text-lg transition-colors hover:bg-white"
               aria-label="Next review"
               onClick={() => goTo(activeIndex + 1, 1)}
               whileTap={reduceMotion ? undefined : { scale: 0.86 }}
