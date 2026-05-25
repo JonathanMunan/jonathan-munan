@@ -69,7 +69,7 @@ export function ReviewsCarousel({
 
   return (
     <div className="grid items-stretch gap-5 lg:grid-cols-[0.47fr_1fr]">
-      <div className="flex h-[440px] flex-col justify-between bg-zinc-900 p-7 sm:p-8 lg:h-[410px] xl:h-[400px]">
+      <div className="flex min-h-[430px] flex-col justify-between bg-zinc-900 p-7 sm:min-h-[440px] sm:p-8 lg:min-h-[410px] xl:min-h-[400px]">
         <div>
           <h2 className="text-3xl font-semibold sm:text-4xl">
             What Clients Say
@@ -120,8 +120,8 @@ export function ReviewsCarousel({
         </div>
       </div>
 
-      <figure className="relative h-[440px] overflow-hidden bg-[#aeb7ad] text-black lg:h-[410px] xl:h-[400px]">
-        <AnimatePresence custom={direction} initial={false}>
+      <figure className="relative min-h-[430px] overflow-hidden bg-[#aeb7ad] text-black sm:min-h-[440px] lg:min-h-[410px] xl:min-h-[400px]">
+        <AnimatePresence custom={direction} initial={false} mode="wait">
           <motion.div
             key={activeReview.name}
             custom={direction}
@@ -130,12 +130,12 @@ export function ReviewsCarousel({
             animate="center"
             exit="exit"
             transition={transition}
-            className="absolute inset-0 h-full w-full p-7 pb-24 sm:p-8 sm:pb-24 lg:p-10 lg:pb-28"
+            className="relative flex min-h-full flex-col p-6 sm:p-8 lg:p-10"
           >
-            <blockquote className="max-w-6xl text-2xl font-medium leading-tight sm:text-[1.75rem] xl:text-[2rem]">
+            <blockquote className="max-w-6xl text-xl font-medium leading-snug sm:text-2xl xl:text-[1.75rem]">
               {activeReview.quote}
             </blockquote>
-            <figcaption className="absolute bottom-7 left-7 right-7 z-10 flex items-center justify-between gap-6 sm:bottom-8 sm:left-8 sm:right-8 lg:bottom-10 lg:left-10 lg:right-10">
+            <figcaption className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8 sm:flex-nowrap sm:gap-6 sm:pt-10 lg:pt-12">
               <div className="flex items-center gap-4">
                 <ReviewerAvatar review={activeReview} />
                 <div>
