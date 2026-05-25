@@ -177,18 +177,18 @@ function Hero() {
           </HeroReveal>
 
           <HeroReveal delay={0.22}>
-            <div className="mt-10 grid w-fit grid-cols-[140px_260px] gap-3 text-black sm:grid-cols-[170px_320px]">
+            <div className="mt-10 grid w-full max-w-[505px] grid-cols-[minmax(112px,0.45fr)_minmax(0,1fr)] gap-3 text-black sm:grid-cols-[170px_minmax(0,1fr)]">
               <div className="relative aspect-[408/477] min-h-0">
                 <Image
                   src={images.headshot}
                   alt="Jonathan Munan"
                   fill
                   priority
-                  sizes="(max-width: 640px) 140px, 170px"
+                  sizes="(max-width: 640px) 112px, 170px"
                   className="object-cover"
                 />
               </div>
-              <div className="flex flex-col justify-between bg-white px-6 py-7 sm:px-8">
+              <div className="flex min-w-0 flex-col justify-between bg-white px-5 py-6 sm:px-8 sm:py-7">
                 <div>
                   <h2 className="text-xl font-semibold sm:text-2xl">
                     Jonathan Munan
@@ -461,7 +461,7 @@ function ContactCta() {
               <div className="mt-12 border-y border-zinc-800 py-8">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="block text-3xl font-semibold sm:text-5xl"
+                  className="block break-words text-3xl font-semibold sm:text-5xl"
                 >
                   {siteConfig.email}
                 </a>

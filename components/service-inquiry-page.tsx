@@ -145,7 +145,7 @@ function ContactDetail({
   href?: string;
 }) {
   const valueClassName =
-    "mt-2 block text-sm font-semibold leading-5 text-zinc-400 sm:text-base";
+    "mt-2 block break-words text-sm font-semibold leading-5 text-zinc-400 sm:text-base";
 
   return (
     <div>

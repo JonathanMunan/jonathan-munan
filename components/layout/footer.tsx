@@ -42,7 +42,10 @@ export function Footer() {
               Contact
             </h2>
             <div className="mt-5 flex flex-col gap-3 text-sm text-zinc-300">
-              <a className="hover:text-white" href={`mailto:${siteConfig.email}`}>
+              <a
+                className="break-words hover:text-white"
+                href={`mailto:${siteConfig.email}`}
+              >
                 {siteConfig.email}
               </a>
               <a className="hover:text-white" href={siteConfig.phoneHref}>
@@ -66,7 +69,8 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-6 text-xs text-zinc-500">
-          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
+          reserved.
         </div>
       </Container>
     </footer>
