@@ -157,8 +157,8 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden pb-24 pt-28 sm:pb-32 sm:pt-32 lg:min-h-[860px] lg:pt-36">
-      <Container className="relative z-10 grid gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+    <section className="relative overflow-hidden pb-24 pt-28 sm:pb-32 sm:pt-32 xl:min-h-[860px] xl:pt-36">
+      <Container className="relative z-10 grid gap-14 xl:grid-cols-[1.02fr_0.98fr] xl:items-center">
         <div className="max-w-[720px]">
           <HeroReveal>
             <p className="text-sm font-bold text-white">
@@ -222,7 +222,7 @@ function Hero() {
 
         <HeroReveal
           delay={0.18}
-          className="hidden h-[620px] max-w-[760px] items-center justify-end gap-5 justify-self-end pl-8 pr-2 lg:flex xl:gap-6 xl:pr-0"
+          className="hidden h-[620px] max-w-[760px] items-center justify-end gap-5 justify-self-end pl-8 pr-2 xl:flex xl:gap-6 xl:pr-0"
         >
           {[280, 380, 480, 580, 680, 780].map((height) => (
             <div
