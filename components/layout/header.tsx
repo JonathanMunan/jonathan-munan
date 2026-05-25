@@ -73,12 +73,20 @@ export function Header() {
           }}
         >
           <Image
+            src="/logo-navbar-mobile.png"
+            alt=""
+            width={207}
+            height={158}
+            priority
+            className="h-7 w-auto sm:h-8 md:hidden"
+          />
+          <Image
             src="/logo-navbar.png"
             alt=""
             width={1300}
             height={159}
             priority
-            className="h-7 w-auto sm:h-8 lg:h-10"
+            className="hidden h-7 w-auto sm:h-8 md:block lg:h-10"
           />
         </Link>
 
