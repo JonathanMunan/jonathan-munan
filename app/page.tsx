@@ -6,6 +6,7 @@ import {
   Stagger,
   StaggerItem,
 } from "@/components/animation/reveal";
+import { ContactCtaVideo } from "@/components/contact-cta-video";
 import { FaqList } from "@/components/faq-list";
 import { Container } from "@/components/layout/container";
 import { ReviewsCarousel, type Review } from "@/components/reviews-carousel";
@@ -487,18 +488,7 @@ function ContactCta() {
             </div>
           </Reveal>
           <Reveal className="order-first lg:order-2" delay={0.08}>
-            <div className="flex min-h-80 items-center justify-center overflow-hidden bg-zinc-900">
-              <video
-                className="h-full min-h-80 w-full object-cover"
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-label={siteConfig.name}
-              >
-                <source src="/logo-video.mp4" type="video/mp4" />
-              </video>
-            </div>
+            <ContactCtaVideo name={siteConfig.name} />
           </Reveal>
         </div>
       </Container>
