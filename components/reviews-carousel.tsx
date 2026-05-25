@@ -135,7 +135,7 @@ export function ReviewsCarousel({
             <blockquote className="max-w-6xl text-xl font-medium leading-snug sm:text-2xl xl:text-[1.75rem]">
               {activeReview.quote}
             </blockquote>
-            <figcaption className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8 sm:flex-nowrap sm:gap-6 sm:pt-10 lg:pt-12">
+            <figcaption className="mt-auto flex flex-wrap items-center gap-4 pt-8 sm:flex-nowrap sm:gap-6 sm:pt-10 lg:pt-12">
               <div className="flex items-center gap-4">
                 <ReviewerAvatar review={activeReview} />
                 <div>
@@ -143,27 +143,29 @@ export function ReviewsCarousel({
                   <p className="text-sm text-black/60">{activeReview.role}</p>
                 </div>
               </div>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
-                  aria-label="Previous review"
-                  onClick={() => goTo(activeIndex - 1, -1)}
-                >
-                  &larr;
-                </button>
-                <button
-                  type="button"
-                  className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
-                  aria-label="Next review"
-                  onClick={() => goTo(activeIndex + 1, 1)}
-                >
-                  &rarr;
-                </button>
-              </div>
             </figcaption>
           </motion.div>
         </AnimatePresence>
+        <div className="pointer-events-none absolute bottom-6 right-6 z-20 sm:bottom-8 sm:right-8 lg:bottom-10 lg:right-10">
+          <div className="pointer-events-auto flex gap-2">
+            <button
+              type="button"
+              className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
+              aria-label="Previous review"
+              onClick={() => goTo(activeIndex - 1, -1)}
+            >
+              &larr;
+            </button>
+            <button
+              type="button"
+              className="h-9 w-9 cursor-pointer bg-white text-lg transition-colors hover:bg-zinc-100"
+              aria-label="Next review"
+              onClick={() => goTo(activeIndex + 1, 1)}
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
       </figure>
     </div>
   );
