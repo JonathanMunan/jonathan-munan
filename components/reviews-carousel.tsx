@@ -67,6 +67,9 @@ export function ReviewsCarousel({
     [reduceMotion],
   );
 
+  const arrowBaseClassName =
+    "h-9 w-9 cursor-pointer text-lg transition-colors [@media(hover:hover)]:hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#aeb7ad]";
+
   return (
     <div className="grid items-stretch gap-5 lg:grid-cols-[0.47fr_1fr]">
       <div className="flex min-h-[430px] flex-col justify-between bg-zinc-900 p-7 sm:min-h-[440px] sm:p-8 lg:min-h-[410px] xl:min-h-[400px]">
@@ -150,7 +153,7 @@ export function ReviewsCarousel({
           <div className="pointer-events-auto flex gap-2">
             <motion.button
               type="button"
-              className="h-9 w-9 cursor-pointer bg-white/65 text-lg transition-colors hover:bg-white"
+              className={`${arrowBaseClassName} bg-white/65`}
               aria-label="Previous review"
               onClick={() => goTo(activeIndex - 1, -1)}
               whileTap={reduceMotion ? undefined : { scale: 0.86 }}
@@ -160,7 +163,7 @@ export function ReviewsCarousel({
             </motion.button>
             <motion.button
               type="button"
-              className="h-9 w-9 cursor-pointer bg-white/80 text-lg transition-colors hover:bg-white"
+              className={`${arrowBaseClassName} bg-white/80`}
               aria-label="Next review"
               onClick={() => goTo(activeIndex + 1, 1)}
               whileTap={reduceMotion ? undefined : { scale: 0.86 }}
