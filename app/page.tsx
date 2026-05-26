@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  GrowReveal,
   HeroReveal,
   Reveal,
+  SlideInLeftReveal,
   Stagger,
   StaggerItem,
 } from "@/components/animation/reveal";
@@ -248,13 +250,16 @@ function ServicesSection() {
           </h2>
         </Reveal>
 
-        <Stagger className="mt-14 grid gap-4">
+        <div className="mt-14 grid gap-4">
           {services.map((service, index) => (
-            <StaggerItem key={service.title}>
-              <ServiceFeature service={service} reverse={index === 1} />
-            </StaggerItem>
+            <ServiceFeature
+              key={service.title}
+              service={service}
+              reverse={index === 1}
+              delay={index * 0.08}
+            />
           ))}
-        </Stagger>
+        </div>
       </Container>
     </section>
   );
@@ -263,9 +268,11 @@ function ServicesSection() {
 function ServiceFeature({
   service,
   reverse = false,
+  delay = 0,
 }: {
   service: (typeof services)[number];
   reverse?: boolean;
+  delay?: number;
 }) {
   return (
     <article
@@ -273,7 +280,8 @@ function ServiceFeature({
         reverse ? "lg:grid-cols-[1fr_0.54fr]" : "lg:grid-cols-[0.54fr_1fr]"
       }`}
     >
-      <div
+      <GrowReveal
+        delay={delay}
         className={`relative min-h-64 overflow-hidden sm:min-h-[300px] lg:min-h-[280px] xl:min-h-[310px] ${
           reverse ? "lg:order-2" : ""
         }`}
@@ -285,8 +293,11 @@ function ServiceFeature({
           sizes="(max-width: 1024px) 100vw, 640px"
           className="object-cover"
         />
-      </div>
-      <div className="flex min-h-64 flex-col justify-center bg-[#121212] px-9 py-8 sm:min-h-[300px] sm:px-12 lg:min-h-[280px] lg:px-16 lg:py-10 xl:min-h-[310px]">
+      </GrowReveal>
+      <SlideInLeftReveal
+        delay={delay + 0.08}
+        className="flex min-h-64 flex-col justify-center bg-[#121212] px-9 py-8 sm:min-h-[300px] sm:px-12 lg:min-h-[280px] lg:px-16 lg:py-10 xl:min-h-[310px]"
+      >
         <h3 className="text-2xl font-semibold sm:text-3xl">{service.title}</h3>
         <p className="mt-6 max-w-5xl text-sm leading-6 text-[#828282] xl:leading-6">
           {service.body}
@@ -298,7 +309,7 @@ function ServiceFeature({
         >
           Get More Info
         </Link>
-      </div>
+      </SlideInLeftReveal>
     </article>
   );
 }
@@ -321,7 +332,7 @@ function AboutSection() {
           <StaggerItem className="hidden lg:block">
             <FillerBlock />
           </StaggerItem>
-          <StaggerItem className="lg:col-span-2">
+          <StaggerItem className="lg:col-span-2" offset={0}>
             <ImageTile src={images.kitchen} alt="Modern kitchen" />
           </StaggerItem>
           <StaggerItem className="lg:col-span-3">
@@ -334,7 +345,7 @@ function AboutSection() {
           <StaggerItem className="hidden lg:block">
             <FillerBlock />
           </StaggerItem>
-          <StaggerItem className="lg:col-span-2">
+          <StaggerItem className="lg:col-span-2" offset={0}>
             <ImageTile src={images.bath} alt="Luxury bathroom" />
           </StaggerItem>
           <StaggerItem className="lg:col-span-3">
@@ -356,7 +367,7 @@ function AboutSection() {
           <StaggerItem className="lg:col-span-3">
             <ValueCard {...values[5]} />
           </StaggerItem>
-          <StaggerItem className="lg:col-span-2">
+          <StaggerItem className="lg:col-span-2" offset={0}>
             <ImageTile src={images.patio} alt="Modern home patio" />
           </StaggerItem>
           <StaggerItem className="hidden lg:block">
@@ -381,15 +392,17 @@ function ValueCard({ title, body }: { title: string; body: string }) {
 
 function ImageTile({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative h-full min-h-40 overflow-hidden bg-zinc-900 lg:min-h-0">
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(max-width: 1024px) 100vw, 33vw"
-        className="object-cover"
-      />
-    </div>
+    <GrowReveal className="h-full">
+      <div className="relative h-full min-h-40 overflow-hidden bg-zinc-900 lg:min-h-0">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 33vw"
+          className="object-cover"
+        />
+      </div>
+    </GrowReveal>
   );
 }
 
