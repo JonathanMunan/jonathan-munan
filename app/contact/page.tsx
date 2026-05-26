@@ -5,7 +5,7 @@ import {
 } from "@/components/service-inquiry-page";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: { absolute: "Jonathan Munan | Calgary Real Estate Agent" },
   description:
     "Contact Jonathan Munan for Calgary real estate buying, selling, and investment guidance.",
 };
