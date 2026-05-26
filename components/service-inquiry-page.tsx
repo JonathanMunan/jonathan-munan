@@ -6,6 +6,7 @@ import {
   StaggerItem,
 } from "@/components/animation/reveal";
 import { ContactCtaVideo } from "@/components/contact-cta-video";
+import { ConsultationLink } from "@/components/consultation-link";
 import { FaqList } from "@/components/faq-list";
 import { InquiryForm } from "@/components/inquiry-form";
 import { Container } from "@/components/layout/container";
@@ -212,12 +213,9 @@ function ContactCta() {
                 Get expert guidance for buying, selling, or investing in Calgary
                 real estate. Let&apos;s build a strategy around your goals.
               </p>
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex bg-[#aeb7ad] px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-white"
-              >
+              <ConsultationLink className="mt-6 inline-flex bg-[#aeb7ad] px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-white">
                 {siteConfig.consultationLabel}
-              </Link>
+              </ConsultationLink>
               <div className="mt-9 border-y border-zinc-800 py-8 lg:mt-12">
                 <a
                   href={`mailto:${siteConfig.email}`}
