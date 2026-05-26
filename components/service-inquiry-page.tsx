@@ -5,6 +5,7 @@ import {
   Stagger,
   StaggerItem,
 } from "@/components/animation/reveal";
+import { ContactCtaVideo } from "@/components/contact-cta-video";
 import { FaqList } from "@/components/faq-list";
 import { InquiryForm } from "@/components/inquiry-form";
 import { Container } from "@/components/layout/container";
@@ -248,18 +249,11 @@ function ContactCta() {
           </Reveal>
 
           <Reveal delay={0.08} className="order-first lg:order-2">
-            <div className="flex min-h-56 items-center justify-center overflow-hidden bg-[#151819] sm:min-h-80 lg:min-h-[350px]">
-              <video
-                className="h-full min-h-56 w-full object-cover sm:min-h-80 lg:min-h-[350px]"
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-label={siteConfig.name}
-              >
-                <source src="/logo-video.mp4" type="video/mp4" />
-              </video>
-            </div>
+            <ContactCtaVideo
+              name={siteConfig.name}
+              containerClassName="flex min-h-56 items-center justify-center overflow-hidden bg-[#151819] sm:min-h-80 lg:min-h-[350px]"
+              videoClassName="h-full min-h-56 w-full object-cover sm:min-h-80 lg:min-h-[350px]"
+            />
           </Reveal>
         </div>
       </Container>
