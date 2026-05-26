@@ -474,13 +474,13 @@ function ContactCta() {
               <div className="mt-12 border-y border-zinc-800 py-8">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="block break-words text-3xl font-semibold sm:text-5xl"
+                  className="block text-[1.6rem] leading-tight font-semibold [overflow-wrap:anywhere] sm:text-5xl"
                 >
                   {siteConfig.email}
                 </a>
                 <a
                   href={siteConfig.phoneHref}
-                  className="mt-3 block text-lg font-semibold text-zinc-400"
+                  className="mt-3 block text-base leading-tight font-semibold text-zinc-400 [overflow-wrap:anywhere] sm:text-lg"
                 >
                   {siteConfig.phone}
                 </a>
@@ -501,7 +501,11 @@ function ContactCta() {
             </div>
           </Reveal>
           <Reveal className="order-first lg:order-2" delay={0.08}>
-            <ContactCtaVideo name={siteConfig.name} />
+            <ContactCtaVideo
+              name={siteConfig.name} 
+              containerClassName="flex min-h-56 items-center justify-center overflow-hidden bg-[#151819] sm:min-h-80 lg:min-h-[350px]"
+              videoClassName="h-full min-h-56 w-full object-cover sm:min-h-80 lg:min-h-[350px]"
+              />
           </Reveal>
         </div>
       </Container>

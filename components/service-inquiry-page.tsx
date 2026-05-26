@@ -221,13 +221,13 @@ function ContactCta() {
               <div className="mt-9 border-y border-zinc-800 py-8 lg:mt-12">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="block break-words text-3xl font-semibold sm:text-5xl"
+                  className="block text-[1.6rem] leading-tight font-semibold [overflow-wrap:anywhere] sm:text-5xl"
                 >
                   {siteConfig.email}
                 </a>
                 <a
                   href={siteConfig.phoneHref}
-                  className="mt-3 block text-lg font-semibold text-zinc-400"
+                  className="mt-3 block text-base leading-tight font-semibold text-zinc-400 [overflow-wrap:anywhere] sm:text-lg"
                 >
                   {siteConfig.phone}
                 </a>

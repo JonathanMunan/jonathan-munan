@@ -37,18 +37,21 @@ export function Footer() {
             </nav>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Contact
             </h2>
             <div className="mt-5 flex flex-col gap-3 text-sm text-zinc-300">
               <a
-                className="break-words hover:text-white"
+                className="[overflow-wrap:anywhere] hover:text-white"
                 href={`mailto:${siteConfig.email}`}
               >
                 {siteConfig.email}
               </a>
-              <a className="hover:text-white" href={siteConfig.phoneHref}>
+              <a
+                className="[overflow-wrap:anywhere] hover:text-white"
+                href={siteConfig.phoneHref}
+              >
                 {siteConfig.phone}
               </a>
               <div className="flex gap-4 pt-2">
