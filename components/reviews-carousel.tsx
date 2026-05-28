@@ -37,6 +37,11 @@ export function ReviewsCarousel({
     ]);
   };
 
+  const clearArrowFocus = (button: HTMLButtonElement) => {
+    // Prevent persistent mobile focus/tap-highlight states after tapping.
+    button.blur();
+  };
+
   useEffect(() => {
     if (reviews.length <= 1) {
       return;
@@ -66,6 +71,9 @@ export function ReviewsCarousel({
     }),
     [reduceMotion],
   );
+
+  const arrowButtonClassName =
+    "flex h-9 w-9 cursor-pointer items-center justify-center border-0 bg-white/70 text-black appearance-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#aeb7ad] touch-manipulation";
 
   return (
     <div className="grid items-stretch gap-5 lg:grid-cols-[0.47fr_1fr]">
@@ -150,28 +158,65 @@ export function ReviewsCarousel({
           <div className="pointer-events-auto flex gap-2">
             <motion.button
               type="button"
-              className="h-9 w-9 cursor-pointer bg-white/65 text-lg transition-colors hover:bg-white"
+              className={arrowButtonClassName}
               aria-label="Previous review"
-              onClick={() => goTo(activeIndex - 1, -1)}
+              onClick={(event) => {
+                goTo(activeIndex - 1, -1);
+                clearArrowFocus(event.currentTarget);
+              }}
+              onPointerUp={(event) => clearArrowFocus(event.currentTarget)}
+              onPointerCancel={(event) => clearArrowFocus(event.currentTarget)}
+              style={{ WebkitTapHighlightColor: "transparent" }}
               whileTap={reduceMotion ? undefined : { scale: 0.86 }}
+              whileHover={
+                reduceMotion ? undefined : { backgroundColor: "rgba(255,255,255,0.92)" }
+              }
               transition={{ duration: 0.14 }}
             >
-              &larr;
+              <ArrowIcon direction="left" />
             </motion.button>
             <motion.button
               type="button"
-              className="h-9 w-9 cursor-pointer bg-white/80 text-lg transition-colors hover:bg-white"
+              className={arrowButtonClassName}
               aria-label="Next review"
-              onClick={() => goTo(activeIndex + 1, 1)}
+              onClick={(event) => {
+                goTo(activeIndex + 1, 1);
+                clearArrowFocus(event.currentTarget);
+              }}
+              onPointerUp={(event) => clearArrowFocus(event.currentTarget)}
+              onPointerCancel={(event) => clearArrowFocus(event.currentTarget)}
+              style={{ WebkitTapHighlightColor: "transparent" }}
               whileTap={reduceMotion ? undefined : { scale: 0.86 }}
+              whileHover={
+                reduceMotion ? undefined : { backgroundColor: "rgba(255,255,255,0.92)" }
+              }
               transition={{ duration: 0.14 }}
             >
-              &rarr;
+              <ArrowIcon direction="right" />
             </motion.button>
           </div>
         </div>
       </figure>
     </div>
+  );
+}
+
+function ArrowIcon({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg
+      className="h-4 w-4"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      {direction === "left" ? (
+        <path d="M12.5 4.5 6.5 10l6 5.5" />
+      ) : (
+        <path d="M7.5 4.5 13.5 10l-6 5.5" />
+      )}
+    </svg>
   );
 }
 
