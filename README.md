@@ -2,6 +2,10 @@
 
 Website for Jonathan Munan, a Calgary real estate agent. Built with Next.js, TypeScript, and Tailwind CSS.
 
+## Requirements
+
+- Node.js 20.9 or newer
+
 ## Getting started
 
 Install the dependencies
