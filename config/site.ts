@@ -16,7 +16,7 @@ export const siteConfig = {
   socialLinks: [
     {
       label: "Instagram",
-      href: "https://www.instagram.com/jonathanmunanrealestate",
+      href: "https://www.instagram.com/JonathanMunan",
     },
     {
       label: "LinkedIn",
