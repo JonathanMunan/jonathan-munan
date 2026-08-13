@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Save Jonathan Munan's contact details — Calgary real estate agent with CIR Realty.",
   openGraph: {
     title: "Jonathan Munan — Calgary Real Estate",
-    description: "Realtor® · CIR Realty · Calgary AB",
+    description: "Realtor · CIR Realty · Calgary AB",
     images: [{ url: "/card-og.png", width: 1200, height: 630 }],
   },
   twitter: {
@@ -51,7 +51,7 @@ export default function CardPage() {
             <div className="mt-6 text-center">
               <h1 className="text-3xl font-semibold">{siteConfig.name}</h1>
               <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                Realtor&reg; &middot; CIR Realty &middot; Calgary AB
+                Realtor &middot; CIR Realty &middot; Calgary AB
               </p>
             </div>
 
