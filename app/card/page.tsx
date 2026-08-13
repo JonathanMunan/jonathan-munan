@@ -9,8 +9,7 @@ export const metadata: Metadata = {
     "Save Jonathan Munan's contact details — Calgary real estate agent with CIR Realty.",
 };
 
-const headshot =
-  "https://framerusercontent.com/images/GJSvwzN5KOsUHu1OsN0qTc0PO8.jpg?width=408&height=477";
+const headshot = "/headshot-square.jpg";
 
 const actions = [
   { label: "Call", href: siteConfig.phoneHref },
@@ -81,15 +80,6 @@ export default function CardPage() {
               ))}
             </div>
 
-            <div className="mt-10 border-t border-zinc-800 pt-8 text-center">
-              <div className="mx-auto w-36 bg-white p-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/card-qr.svg" alt="QR code for this contact card" />
-              </div>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500">
-                Scan to share
-              </p>
-            </div>
           </div>
         </Container>
       </section>
