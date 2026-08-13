@@ -150,6 +150,7 @@ export default function Home() {
   return (
     <div className="bg-black text-white">
       <Hero />
+      <NewsletterCtaSection />
       <ServicesSection />
       <AboutSection />
       <ReviewsSection />
@@ -236,6 +237,32 @@ function Hero() {
             />
           ))}
         </HeroReveal>
+      </Container>
+    </section>
+  );
+}
+
+function NewsletterCtaSection() {
+  return (
+    <section className="border-y border-zinc-800 bg-[#101213] py-10 sm:py-12">
+      <Container>
+        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div>
+            <p className="text-sm font-semibold text-zinc-500">
+              Calgary Market Updates
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold uppercase sm:text-3xl">
+              Know the market before you move
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-6 text-zinc-400">
+              Get Calgary market insights and opportunities delivered to your
+              inbox. No spam, unsubscribe anytime.
+            </p>
+          </div>
+          <div className="w-full lg:max-w-md lg:shrink-0">
+            <NewsletterForm className="mt-0" />
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
