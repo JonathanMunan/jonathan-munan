@@ -7,7 +7,7 @@ type SubmissionState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
-export function NewsletterForm() {
+export function NewsletterForm({ className = "mt-5" }: { className?: string }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submission, setSubmission] = useState<SubmissionState>({
     status: "idle",
@@ -58,7 +58,7 @@ export function NewsletterForm() {
   }
 
   return (
-    <form className="mt-5" onSubmit={handleSubmit}>
+    <form className={className} onSubmit={handleSubmit}>
       <label className="sr-only" aria-hidden="true">
         Company
         <input
