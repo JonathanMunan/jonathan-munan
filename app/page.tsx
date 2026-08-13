@@ -17,8 +17,7 @@ import { ReviewsCarousel, type Review } from "@/components/reviews-carousel";
 import { siteConfig } from "@/config/site";
 
 const images = {
-  headshot:
-    "https://framerusercontent.com/images/GJSvwzN5KOsUHu1OsN0qTc0PO8.jpg?width=408&height=477",
+  headshot: "/headshot.jpg",
   cirLogo:
     "https://framerusercontent.com/images/4S8VLnETE135s6AIWlkhpjm0ZXo.png?width=2150&height=381",
   patio:
