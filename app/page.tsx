@@ -18,8 +18,7 @@ import { siteConfig } from "@/config/site";
 
 const images = {
   headshot: "/headshot.jpg",
-  cirLogo:
-    "https://framerusercontent.com/images/4S8VLnETE135s6AIWlkhpjm0ZXo.png?width=2150&height=381",
+  cirLogo: "/cir-realty.png",
   patio:
     "https://framerusercontent.com/images/3FnQX6JFtw9IKzRRpPfbWnJukl0.jpg?width=1920&height=1280",
   openHome:
@@ -212,15 +211,13 @@ function Hero() {
           </HeroReveal>
 
           <HeroReveal delay={0.3}>
-            <div className="relative mt-10 h-10 w-48">
-              <Image
-                src={images.cirLogo}
-                alt="CIR Realty"
-                fill
-                sizes="190px"
-                className="object-contain object-left"
-              />
-            </div>
+            <Image
+              src={images.cirLogo}
+              alt="CIR Realty"
+              width={400}
+              height={296}
+              className="mt-10 h-16 w-auto"
+            />
           </HeroReveal>
         </div>
 
