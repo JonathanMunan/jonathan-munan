@@ -22,7 +22,7 @@ const headshot = "/headshot-square.jpg";
 
 const actions = [
   { label: "Call", href: siteConfig.phoneHref },
-  { label: "Text", href: "sms:+14038210289" },
+  { label: "Text", href: "sms:+15873169086" },
   { label: "Email", href: `mailto:${siteConfig.email}` },
 ];
 

@@ -5,8 +5,8 @@ export const siteConfig = {
     "Calgary real estate guidance for buyers, sellers, and homeowners planning their next move.",
   url: "https://jonathanmunan.com",
   email: "hello@jonathanmunan.com",
-  phone: "(403) 821-0289",
-  phoneHref: "tel:+14038210289",
+  phone: "(587) 316-9086",
+  phoneHref: "tel:+15873169086",
   consultationLabel: "Book a Consultation",
   nav: [
     { label: "About", href: "/#about" },
