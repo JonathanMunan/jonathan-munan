@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -88,6 +89,12 @@ export default function CardPage() {
               ))}
             </div>
 
+            <div className="mt-10 border-t border-zinc-800 pt-8">
+              <h2 className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                Calgary Market Updates
+              </h2>
+              <NewsletterForm className="mt-4" />
+            </div>
           </div>
         </Container>
       </section>
