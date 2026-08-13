@@ -12,6 +12,7 @@ import { ContactCtaVideo } from "@/components/contact-cta-video";
 import { ConsultationLink } from "@/components/consultation-link";
 import { FaqList } from "@/components/faq-list";
 import { Container } from "@/components/layout/container";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { ReviewsCarousel, type Review } from "@/components/reviews-carousel";
 import { siteConfig } from "@/config/site";
 
@@ -495,6 +496,12 @@ function ContactCta() {
                     {item.label}
                   </a>
                 ))}
+              </div>
+              <div className="mt-10">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                  Calgary Market Updates
+                </h3>
+                <NewsletterForm />
               </div>
             </div>
           </Reveal>
