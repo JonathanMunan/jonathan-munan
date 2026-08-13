@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { NewsletterForm } from "@/components/newsletter-form";
 import { siteConfig } from "@/config/site";
 import { Container } from "./container";
 
@@ -19,10 +18,6 @@ export function Footer() {
               Calgary-focused real estate guidance for buying, selling, and
               planning your next move with confidence.
             </p>
-            <h2 className="mt-8 text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
-              Calgary Market Updates
-            </h2>
-            <NewsletterForm />
           </div>
 
           <div>
