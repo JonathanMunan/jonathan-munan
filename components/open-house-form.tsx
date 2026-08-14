@@ -152,12 +152,7 @@ export function OpenHouseForm({ property }: { property?: string }) {
       </label>
 
       {submission.message ? (
-        <p
-          className={`text-sm font-medium ${
-            submission.status === "success" ? "text-[#c9d6c7]" : "text-red-300"
-          }`}
-          role={submission.status === "error" ? "alert" : "status"}
-        >
+        <p className="text-sm font-medium text-red-300" role="alert">
           {submission.message}
         </p>
       ) : null}
