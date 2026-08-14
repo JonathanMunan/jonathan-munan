@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import * as howToRead from "@/content/blog/how-to-read-a-calgary-market-report";
 import * as july2026 from "@/content/blog/july-2026-calgary-market-signal";
 
 export type PostStat = {
@@ -26,6 +27,7 @@ export type Post = {
 // meta, Body, and optionally stats, then add it to this list.
 export const posts: Post[] = [
   { meta: july2026.meta, stats: july2026.stats, Body: july2026.Body },
+  { meta: howToRead.meta, Body: howToRead.Body },
 ];
 
 export function getPost(slug: string): Post | undefined {
