@@ -49,6 +49,9 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <Header />
         <main className="flex-1">{children}</main>
+        <footer className="bg-black px-4 py-6 text-center text-xs leading-5 text-zinc-500">
+          Jonathan Munan · Realtor · CIR Realty · Calgary, Alberta
+        </footer>
       </body>
       <FubTracker />
       <GaTracker />
