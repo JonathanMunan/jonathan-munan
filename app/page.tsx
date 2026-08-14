@@ -168,7 +168,7 @@ function Hero() {
               Buy smarter. Sell stronger.
             </p>
             <h1 className="mt-6 max-w-[760px] text-4xl font-semibold uppercase leading-[0.96] sm:text-6xl xl:text-7xl">
-              Data-Driven Real Estate Advice
+              Tuning Into Your Best Investment
             </h1>
           </HeroReveal>
 
