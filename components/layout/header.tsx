@@ -88,14 +88,10 @@ export function Header() {
             priority
             className="hidden h-7 w-auto sm:h-8 md:block lg:h-10"
           />
-          <span className="ml-2.5 border-l border-white/40 pl-2.5 text-[9px] font-bold uppercase leading-[1.25] tracking-[0.16em] text-white sm:ml-3 sm:pl-3 sm:text-[10px]">
-            <span className="block">CIR</span>
-            <span className="block">Realty</span>
-          </span>
         </Link>
 
-        <div className="ml-auto hidden items-center gap-5 md:flex lg:gap-8">
-          <nav className="flex items-center gap-4 lg:gap-7" aria-label="Primary">
+        <div className="ml-auto hidden items-center gap-8 md:flex">
+          <nav className="flex items-center gap-7" aria-label="Primary">
             {siteConfig.nav.map((item) => (
               <Link
                 key={item.href}
