@@ -12,6 +12,7 @@ export const siteConfig = {
     { label: "About", href: "/#about" },
     { label: "Services", href: "/#services" },
     { label: "Reviews", href: "/#reviews" },
+    { label: "Insights", href: "/blog" },
   ],
   socialLinks: [
     {
