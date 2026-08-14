@@ -1,7 +1,15 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { posts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${siteConfig.url}/blog/${post.meta.slug}`,
+    lastModified: new Date(`${post.meta.date}T12:00:00-06:00`),
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
   return [
     {
       url: siteConfig.url,
@@ -33,5 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${siteConfig.url}/blog`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    ...postEntries,
   ];
 }

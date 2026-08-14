@@ -34,3 +34,57 @@ body {
 summary::-webkit-details-marker {
   display: none;
 }
+
+/* Blog post typography — plain JSX in content/blog/ picks these up. */
+.post-body p {
+  margin-top: 1.25rem;
+  color: #d4d4d8;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.post-body h2 {
+  margin-top: 3rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.post-body ul,
+.post-body ol {
+  margin-top: 1.25rem;
+  padding-left: 1.4rem;
+  color: #d4d4d8;
+  line-height: 1.8;
+  list-style: disc;
+}
+
+.post-body li {
+  margin-top: 0.5rem;
+}
+
+.post-body strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.post-body a {
+  color: #aeb7ad;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 150ms;
+}
+
+.post-body a:hover {
+  color: #ffffff;
+}
+
+.post-body blockquote {
+  margin-top: 1.5rem;
+  border-left: 2px solid #aeb7ad;
+  padding-left: 1.25rem;
+  color: #a1a1aa;
+  font-style: italic;
+}

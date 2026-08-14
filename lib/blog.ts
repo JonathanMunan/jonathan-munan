@@ -1,0 +1,42 @@
+import type { ComponentType } from "react";
+import * as july2026 from "@/content/blog/july-2026-calgary-market-signal";
+
+export type PostStat = {
+  value: string;
+  label: string;
+  note?: string;
+};
+
+export type PostMeta = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  tag: string;
+  readingMinutes: number;
+};
+
+export type Post = {
+  meta: PostMeta;
+  stats?: PostStat[];
+  Body: ComponentType;
+};
+
+// Newest first. To add a post: create a file in content/blog/ exporting
+// meta, Body, and optionally stats, then add it to this list.
+export const posts: Post[] = [
+  { meta: july2026.meta, stats: july2026.stats, Body: july2026.Body },
+];
+
+export function getPost(slug: string): Post | undefined {
+  return posts.find((post) => post.meta.slug === slug);
+}
+
+export function formatPostDate(date: string): string {
+  return new Date(`${date}T12:00:00-06:00`).toLocaleDateString("en-CA", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "America/Edmonton",
+  });
+}
