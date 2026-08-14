@@ -164,11 +164,10 @@ function Hero() {
       <Container className="relative z-10 grid gap-14 xl:grid-cols-[1.02fr_0.98fr] xl:items-center">
         <div className="max-w-[720px]">
           <HeroReveal>
-            <p className="text-sm font-bold text-white">
-              Buy smarter. Sell stronger.
-            </p>
-            <h1 className="mt-6 max-w-[760px] text-4xl font-semibold uppercase leading-[0.96] sm:text-6xl xl:text-7xl">
-              Data-Driven Real Estate Advice
+            <h1 className="max-w-[760px] text-4xl font-semibold uppercase leading-[0.96] sm:text-6xl xl:text-7xl">
+              Calgary
+              <br />
+              Real Estate
             </h1>
           </HeroReveal>
 
