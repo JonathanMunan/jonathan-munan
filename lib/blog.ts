@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import * as howToRead from "@/content/blog/how-to-read-a-calgary-market-report";
+import * as inglewood from "@/content/blog/living-in-inglewood-calgary";
 import * as july2026 from "@/content/blog/july-2026-calgary-market-signal";
 
 export type PostStat = {
@@ -26,6 +27,7 @@ export type Post = {
 // Newest first. To add a post: create a file in content/blog/ exporting
 // meta, Body, and optionally stats, then add it to this list.
 export const posts: Post[] = [
+  { meta: inglewood.meta, stats: inglewood.stats, Body: inglewood.Body },
   { meta: july2026.meta, stats: july2026.stats, Body: july2026.Body },
   { meta: howToRead.meta, Body: howToRead.Body },
 ];
