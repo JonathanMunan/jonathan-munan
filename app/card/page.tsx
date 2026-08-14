@@ -7,9 +7,9 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Contact Card",
   description:
-    "Save Jonathan Munan's contact details — Calgary real estate agent with CIR Realty.",
+    "Save contact details for Jonathan Munan, Calgary real estate agent with CIR Realty.",
   openGraph: {
-    title: "Jonathan Munan — Calgary Real Estate",
+    title: "Jonathan Munan | Calgary Real Estate",
     description: "Realtor · CIR Realty · Calgary AB",
     images: [{ url: "/card-og.png", width: 1200, height: 630 }],
   },

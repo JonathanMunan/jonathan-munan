@@ -26,7 +26,7 @@ export default function BlogIndexPage() {
               Market Insights
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
-              Plain-language reads of the Calgary market — what the numbers
+              Plain-language reads of the Calgary market: what the numbers
               say, and what they mean for your next move.
             </p>
           </HeroReveal>
@@ -65,7 +65,7 @@ export default function BlogIndexPage() {
               Calgary Market Updates
             </h2>
             <p className="mt-3 text-base leading-7 text-zinc-400">
-              Get each new market read in your inbox — no spam, just the
+              Get each new market read in your inbox. No spam, just the
               signal.
             </p>
             <NewsletterForm />
