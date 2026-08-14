@@ -164,19 +164,10 @@ function Hero() {
       <Container className="relative z-10 grid gap-14 xl:grid-cols-[1.02fr_0.98fr] xl:items-center">
         <div className="max-w-[720px]">
           <HeroReveal>
-            <p className="text-sm font-bold text-white">
-              Buy smarter. Sell stronger.
-            </p>
-            <h1 className="mt-6 max-w-[760px] text-4xl font-semibold uppercase leading-[0.96] sm:text-6xl xl:text-7xl">
-              Tuning Into Your Best Investment
+            <h1 className="max-w-[680px] text-3xl font-semibold leading-tight sm:text-5xl sm:leading-[1.12] xl:text-[3.4rem]">
+              Precise negotiation, deep market insight, and a clear strategy
+              for buyers, sellers, and investors.
             </h1>
-          </HeroReveal>
-
-          <HeroReveal delay={0.12}>
-            <p className="mt-7 max-w-xl text-base leading-7 text-zinc-200 sm:text-lg">
-              Precise negotiation, deep market insight, and a clear strategy for
-              buyers, sellers, and investors.
-            </p>
           </HeroReveal>
 
           <HeroReveal delay={0.22}>
