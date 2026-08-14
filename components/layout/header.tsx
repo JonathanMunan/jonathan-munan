@@ -88,6 +88,9 @@ export function Header() {
             priority
             className="hidden h-7 w-auto sm:h-8 md:block lg:h-10"
           />
+          <span className="ml-3 border-l border-white/40 pl-3 text-[10px] font-bold uppercase leading-tight tracking-[0.18em] text-white sm:text-xs">
+            CIR Realty
+          </span>
         </Link>
 
         <div className="ml-auto hidden items-center gap-8 md:flex">
