@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackLead } from "@/lib/track";
 
 type SubmissionState =
   | { status: "idle"; message: "" }
@@ -39,6 +40,7 @@ export function BuyersGuideForm() {
         throw new Error(data.error ?? "Something went wrong.");
       }
 
+      trackLead("buyer-guide");
       setIsUnlocked(true);
     } catch (error) {
       setSubmission({

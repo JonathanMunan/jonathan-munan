@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { FubTracker } from "@/components/fub-tracker";
 import { GaTracker } from "@/components/ga-tracker";
+import { MetaPixel } from "@/components/meta-pixel";
 import { Header } from "@/components/layout/header";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -55,6 +56,7 @@ export default function RootLayout({
       </body>
       <FubTracker />
       <GaTracker />
+      <MetaPixel />
     </html>
   );
 }

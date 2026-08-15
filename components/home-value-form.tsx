@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackLead } from "@/lib/track";
 
 type SubmissionState =
   | { status: "idle"; message: "" }
@@ -44,6 +45,7 @@ export function HomeValueForm() {
       }
 
       form.reset();
+      trackLead("valuation");
       setSubmission({
         status: "success",
         message: data.message ?? "Thanks! Your valuation request is in.",
