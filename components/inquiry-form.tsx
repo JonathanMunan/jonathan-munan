@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import type { InquiryField } from "@/components/service-inquiry-page";
+import { trackLead } from "@/lib/track";
 
 type SubmissionState =
   | { status: "idle"; message: "" }
@@ -49,6 +50,7 @@ export function InquiryForm({
       }
 
       form.reset();
+      trackLead(inquiryType.toLowerCase());
       setSubmission({
         status: "success",
         message: data.message ?? "Thanks, your message has been sent.",
