@@ -34,43 +34,44 @@ export default function InvestorsPage() {
       <ScrollTopOnMount />
       <section className="pb-24 pt-32 sm:pt-36 lg:pb-32 lg:pt-40">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
-            <div>
-              <HeroReveal>
-                <p className="text-xs font-bold text-white sm:text-sm">
-                  Calgary Investment Real Estate
-                </p>
-                <h1 className="mt-4 max-w-2xl text-3xl font-semibold uppercase leading-none sm:text-5xl lg:text-6xl">
-                  Numbers first,
-                  <br />
-                  story second
-                </h1>
-                <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
-                  Answer five quick questions about what you&apos;re looking
-                  for. I&apos;ll come back with Calgary properties that fit and
-                  the real numbers on each one, not just listing photos.
-                </p>
-              </HeroReveal>
+          <div className="grid gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-x-20 lg:gap-y-14">
+            <HeroReveal className="lg:col-start-1 lg:row-start-1">
+              <p className="text-xs font-bold text-white sm:text-sm">
+                Calgary Investment Real Estate
+              </p>
+              <h1 className="mt-4 max-w-2xl text-3xl font-semibold uppercase leading-none sm:text-5xl lg:text-6xl">
+                Numbers first,
+                <br />
+                story second
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
+                Answer five quick questions about what you&apos;re looking for.
+                I&apos;ll come back with Calgary properties that fit and the
+                real numbers on each one, not just listing photos.
+              </p>
+            </HeroReveal>
 
-              <div className="mt-12 grid gap-8">
-                {points.map((point, index) => (
-                  <Reveal key={point.title} delay={index * 0.06}>
-                    <div>
-                      <h2 className="text-sm font-bold uppercase text-white sm:text-base">
-                        {point.title}
-                      </h2>
-                      <p className="mt-2 max-w-lg text-sm leading-6 text-zinc-400 sm:text-base">
-                        {point.detail}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-
-            <HeroReveal delay={0.12} className="lg:pt-1">
+            <HeroReveal
+              delay={0.12}
+              className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:pt-1"
+            >
               <InvestorQuiz />
             </HeroReveal>
+
+            <div className="grid gap-8 lg:col-start-1 lg:row-start-2">
+              {points.map((point, index) => (
+                <Reveal key={point.title} delay={index * 0.06}>
+                  <div>
+                    <h2 className="text-sm font-bold uppercase text-white sm:text-base">
+                      {point.title}
+                    </h2>
+                    <p className="mt-2 max-w-lg text-sm leading-6 text-zinc-400 sm:text-base">
+                      {point.detail}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
