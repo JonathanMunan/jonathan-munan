@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackLead } from "@/lib/track";
 
 type SubmissionState =
   | { status: "idle"; message: "" }
@@ -40,6 +41,7 @@ export function NewsletterForm({ className = "mt-5" }: { className?: string }) {
       }
 
       form.reset();
+      trackLead("newsletter");
       setSubmission({
         status: "success",
         message: data.message ?? "You're on the list. Talk soon.",
@@ -80,7 +82,7 @@ export function NewsletterForm({ className = "mt-5" }: { className?: string }) {
             autoComplete="email"
             placeholder="Your email address"
             suppressHydrationWarning
-            className="h-11 w-full rounded bg-[#1d1d1d] px-4 text-sm text-white outline-none transition-colors placeholder:text-zinc-500 focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad]"
+            className="h-11 w-full rounded bg-[#1d1d1d] px-4 text-sm text-white outline-none transition-colors placeholder:text-zinc-400 focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad]"
           />
         </label>
         <button

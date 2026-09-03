@@ -15,50 +15,50 @@ import { Container } from "@/components/layout/container";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { ReviewsCarousel, type Review } from "@/components/reviews-carousel";
 import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/json-ld";
+import { faqs } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/seo";
+import { faqSchema } from "@/lib/structured-data";
+
+export const metadata = pageMetadata({
+  title: siteConfig.title,
+  absoluteTitle: true,
+  description: siteConfig.description,
+  path: "/",
+});
 
 const images = {
   headshot: "/headshot.jpg",
   cirLogo: "/cir-realty.png",
-  patio:
-    "https://framerusercontent.com/images/3FnQX6JFtw9IKzRRpPfbWnJukl0.jpg?width=1920&height=1280",
-  openHome:
-    "https://framerusercontent.com/images/5olMc3H2V37uqdVeMXDBqMopSQc.jpg?width=640&height=640",
-  lounge:
-    "https://framerusercontent.com/images/GyPeounzipWeaVaiKgBF1XQp0to.jpg?width=640&height=427",
-  kitchen:
-    "https://framerusercontent.com/images/ENMRMndXxL131bHITdGYlNMjfw.jpg?width=640&height=699",
-  bath:
-    "https://framerusercontent.com/images/GSlXu2RNtFqthjksDjrfpAkUnoA.jpg?width=640&height=640",
-  reviewer:
-    "https://framerusercontent.com/images/EEghIZIuI8srOI3i9ieMdcvcUs.jpg?width=100&height=100",
-  partnerOne:
-    "https://framerusercontent.com/images/7NhP9kVqYrgGw8wb9mBKZvTfvs.png?width=128&height=128",
-  partnerTwo:
-    "https://framerusercontent.com/images/5VVYL6VHiyN4hMAsVwSFFxx9Y.png?width=200&height=200",
-  partnerThree:
-    "https://framerusercontent.com/images/PBQNdP8AWp9l82ckJ4lcWR30GCc.png?width=128&height=128",
-  partnerFour:
-    "https://framerusercontent.com/images/DnpLieXFuzhgypZFSAxKZ6wIa0U.png?width=126&height=126",
+  patio: "/images/service-buying.jpg",
+  openHome: "/images/service-selling.jpg",
+  lounge: "/images/service-investing.jpg",
+  kitchen: "/images/about-kitchen.jpg",
+  bath: "/images/about-bath.jpg",
+  reviewer: "/images/reviewer-renee.jpg",
 };
 
 const services = [
   {
     title: "Buying",
     href: "/buying",
+    secondary: { label: "Free Buyer's Guide", href: "/buyers-guide" },
     image: images.patio,
-    alt: "Modern Calgary home patio",
+    alt: "Modern home patio",
     body: "Buying a home is one of the most important financial decisions you will make. I guide clients through every step of the process, from understanding the market to negotiating the final purchase. My approach starts with identifying the right properties based on your goals, budget, and lifestyle. I provide access to new listings the moment they hit the market, arrange private showings, and help evaluate each property with clear and precise insights. When the right opportunity appears, I handle the strategy: structuring a strong offer, negotiating price and conditions, coordinating inspections, and ensuring the transaction closes smoothly. My focus is helping you secure the right property at the best possible terms.",
   },
   {
     title: "Selling",
     href: "/selling",
+    secondary: { label: "What's Your Home Worth?", href: "/home-value" },
     image: images.openHome,
     alt: "Contemporary home opening to a patio",
     body: "Selling a property requires more than simply listing it online. A successful sale depends on strategic pricing, strong marketing, and effective negotiation. I position each listing to attract the most qualified buyers through professional photography, a virtual tour, targeted digital marketing, exposure on major real estate platforms, and coordinated showings and open houses. Market data and buyer activity are closely monitored to ensure the property remains competitive. From listing preparation to final negotiations, I manage the entire process with a clear objective: maximize the sale price while minimizing stress for you.",
   },
   {
     title: "Investment Properties",
-    href: "/contact",
+    href: "/investors",
+    secondary: undefined,
     image: images.lounge,
     alt: "Warm modern living room",
     body: "Real estate can be one of the most powerful tools for long-term wealth building when approached strategically. I work with investors to identify opportunities that align with their financial goals, risk tolerance, and time horizon. This includes analyzing rental income potential, cap rates, appreciation trends, and redevelopment opportunities. Whether the goal is acquiring rental properties, value-add renovations, or assembling a portfolio of income-producing assets, I provide the data and guidance needed to make confident decisions. My focus is helping investors find properties that perform: assets that generate cash flow today while building equity for the future.",
@@ -92,34 +92,6 @@ const values = [
   },
 ];
 
-const faqs = [
-  {
-    question: "Do I need mortgage pre-approval before starting a home search?",
-    answer:
-      "Pre-approval is strongly recommended before viewing properties. It defines your true budget, strengthens your offer, and helps move quickly when the right home appears. I can guide you through the pre-approval step before we begin active showings.",
-  },
-  {
-    question: "How do you determine the right listing price for a property?",
-    answer:
-      "Pricing is based on current market data, comparable sales, property condition, and neighborhood trends. I prepare a detailed pricing analysis so your property is positioned to attract demand while protecting your value.",
-  },
-  {
-    question: "What marketing is included when selling with you?",
-    answer:
-      "My marketing strategy includes professional photography, strong listing copy, digital exposure, targeted online promotion, and positioning strategy. The goal is maximum visibility and standout presentation to attract qualified buyers.",
-  },
-  {
-    question: "Do you work with real estate investors?",
-    answer:
-      "Yes. I support investors with rental and ROI analysis, cash-flow projections, market trend insight, and property sourcing. Every investment decision is evaluated with a numbers-first approach and long-term strategy.",
-  },
-  {
-    question: "What is it like to work with you during the process?",
-    answer:
-      "You can expect clear communication, step-by-step guidance, and strategic advice from start to finish. I keep you informed, explain every decision, and negotiate in your best interest so you can move forward with confidence.",
-  },
-];
-
 const reviews: Review[] = [
   {
     quote:
@@ -130,18 +102,11 @@ const reviews: Review[] = [
   },
   {
     quote:
-      "Jonathan Munin was outstanding to work with. He's knowledgeable, strategic, and communicates clearly throughout the entire process. I always felt informed and confident in the decisions we made. His professionalism and strong negotiation skills truly set him apart. Highly recommend",
+      "Jonathan Munan was outstanding to work with. He's knowledgeable, strategic, and communicates clearly throughout the entire process. I always felt informed and confident in the decisions we made. His professionalism and strong negotiation skills truly set him apart. Highly recommend.",
     name: "Allan Sinclair",
     role: "Investor",
     initial: "A",
   },
-];
-
-const partnerAvatars = [
-  images.partnerOne,
-  images.partnerTwo,
-  images.partnerThree,
-  images.partnerFour,
 ];
 
 export default function Home() {
@@ -241,9 +206,11 @@ function NewsletterCtaSection() {
   return (
     <section className="border-y border-zinc-800 bg-[#101213] py-10 sm:py-12">
       <Container>
-        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        {/* Above the fold on phones, so it uses the CSS reveal and paints with
+            the HTML instead of waiting for JavaScript. */}
+        <HeroReveal className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div>
-            <p className="text-sm font-semibold text-zinc-500">
+            <p className="text-sm font-semibold text-zinc-400">
               Calgary Market Updates
             </p>
             <h2 className="mt-2 text-2xl font-semibold uppercase sm:text-3xl">
@@ -257,7 +224,7 @@ function NewsletterCtaSection() {
           <div className="w-full lg:max-w-md lg:shrink-0">
             <NewsletterForm className="mt-0" />
           </div>
-        </Reveal>
+        </HeroReveal>
       </Container>
     </section>
   );
@@ -268,7 +235,7 @@ function ServicesSection() {
     <section id="services" className="py-18 sm:py-24">
       <Container>
         <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold text-zinc-500">Strategic Support</p>
+          <p className="text-sm font-semibold text-zinc-400">Strategic Support</p>
           <h2 className="mt-3 text-3xl font-semibold uppercase sm:text-5xl">
             Real Estate Services
           </h2>
@@ -323,16 +290,26 @@ function ServiceFeature({
         className="flex min-h-64 flex-col justify-center bg-[#121212] px-9 py-8 sm:min-h-[300px] sm:px-12 lg:min-h-[280px] lg:px-16 lg:py-10 xl:min-h-[310px]"
       >
         <h3 className="text-2xl font-semibold sm:text-3xl">{service.title}</h3>
-        <p className="mt-6 max-w-5xl text-sm leading-6 text-[#828282] xl:leading-6">
+        <p className="mt-6 max-w-5xl text-sm leading-6 text-zinc-400 xl:leading-6">
           {service.body}
         </p>
-        <Link
-          href={service.href}
-          scroll={false}
-          className="mt-7 w-fit bg-[#aeb7ad] px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-white"
-        >
-          Get More Info
-        </Link>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link
+            href={service.href}
+            scroll={false}
+            className="w-fit bg-[#aeb7ad] px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-white"
+          >
+            Get More Info
+          </Link>
+          {service.secondary ? (
+            <Link
+              href={service.secondary.href}
+              className="text-xs font-semibold uppercase tracking-[0.08em] text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              {service.secondary.label}
+            </Link>
+          ) : null}
+        </div>
       </SlideInLeftReveal>
     </article>
   );
@@ -439,7 +416,7 @@ function ReviewsSection() {
     <section id="reviews" className="py-16 sm:py-20">
       <Container>
         <Reveal>
-          <ReviewsCarousel reviews={reviews} partnerAvatars={partnerAvatars} />
+          <ReviewsCarousel reviews={reviews} />
         </Reveal>
       </Container>
     </section>
@@ -469,6 +446,7 @@ function FaqSection() {
           <FaqList items={faqs} />
         </Reveal>
       </Container>
+      <JsonLd data={faqSchema(faqs)} />
     </section>
   );
 }
@@ -520,7 +498,7 @@ function ContactCta() {
                 ))}
               </div>
               <div className="mt-10">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
                   Calgary Market Updates
                 </h3>
                 <NewsletterForm />
@@ -529,10 +507,9 @@ function ContactCta() {
           </Reveal>
           <Reveal className="order-first lg:order-2" delay={0.08}>
             <ContactCtaVideo
-              name={siteConfig.name} 
               containerClassName="flex min-h-56 items-center justify-center overflow-hidden bg-[#151819] sm:min-h-80 lg:min-h-[350px]"
               videoClassName="h-full min-h-56 w-full object-cover sm:min-h-80 lg:min-h-[350px]"
-              />
+            />
           </Reveal>
         </div>
       </Container>

@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* The site is dark end to end; keep the page canvas black so overscroll and
+     first paint never flash white. */
+  --background: #000000;
+  --foreground: #ededed;
   --accent: #a0a79d;
 }
 
@@ -35,7 +37,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-/* Blog post typography — plain JSX in content/blog/ picks these up. */
+/* Blog post typography. Plain JSX in content/blog/ picks these up. */
 .post-body p {
   margin-top: 1.25rem;
   color: #d4d4d8;
@@ -87,4 +89,35 @@ summary::-webkit-details-marker {
   padding-left: 1.25rem;
   color: #a1a1aa;
   font-style: italic;
+}
+
+/* Hero entrance: pure CSS so the first screen paints before JavaScript loads. */
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-reveal {
+  animation: hero-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    animation: none;
+  }
+}
+
+/* Visible keyboard focus on every control, without affecting mouse clicks. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #aeb7ad;
+  outline-offset: 3px;
 }

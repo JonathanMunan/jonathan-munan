@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   HeroReveal,
   Reveal,
@@ -13,6 +12,9 @@ import { Container } from "@/components/layout/container";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/json-ld";
+import { faqs } from "@/lib/faqs";
+import { faqSchema } from "@/lib/structured-data";
 
 export type InquiryField = {
   label: string;
@@ -42,38 +44,11 @@ const contactDetails = [
   },
   {
     label: "Address",
-    value: "2225 15 St SE, Calgary AB",
-    href: "https://maps.app.goo.gl/HbhRp2oLqnwb2xdMA",
+    value: siteConfig.address.display,
+    href: siteConfig.address.mapsHref,
   },
 ];
 
-const faqs = [
-  {
-    question: "Do I need mortgage pre-approval before starting a home search?",
-    answer:
-      "Pre-approval is strongly recommended before viewing properties. It defines your true budget, strengthens your offer, and helps move quickly when the right home appears. I can guide you through the pre-approval step before we begin active showings.",
-  },
-  {
-    question: "How do you determine the right listing price for a property?",
-    answer:
-      "Pricing is based on current market data, comparable sales, property condition, and neighborhood trends. I prepare a detailed pricing analysis so your property is positioned to attract demand while protecting your value.",
-  },
-  {
-    question: "What marketing is included when selling with you?",
-    answer:
-      "My marketing strategy includes professional photography, strong listing copy, digital exposure, targeted online promotion, and positioning strategy. The goal is maximum visibility and standout presentation to attract qualified buyers.",
-  },
-  {
-    question: "Do you work with real estate investors?",
-    answer:
-      "Yes. I support investors with rental and ROI analysis, cash-flow projections, market trend insight, and property sourcing. Every investment decision is evaluated with a numbers-first approach and long-term strategy.",
-  },
-  {
-    question: "What is it like to work with you during the process?",
-    answer:
-      "You can expect clear communication, step-by-step guidance, and strategic advice from start to finish. I keep you informed, explain every decision, and negotiate in your best interest so you can move forward with confidence.",
-  },
-];
 
 export function ServiceInquiryPage({
   eyebrow,
@@ -152,9 +127,9 @@ function ContactDetail({
 
   return (
     <div>
-      <h2 className="text-sm font-bold uppercase text-white sm:text-base">
+      <p className="text-sm font-bold uppercase text-white sm:text-base">
         {label}
-      </h2>
+      </p>
       {href ? (
         <a
           href={href}
@@ -184,16 +159,14 @@ function FaqSection() {
               Clear answers about buying, selling, and investing in Calgary real
               estate.
             </p>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex bg-[#aeb7ad] px-5 py-3 text-base font-medium text-black transition-colors hover:bg-white lg:px-4 lg:py-2 lg:text-sm"
-            >
-              Contact us
-            </Link>
+            <ConsultationLink className="mt-8 inline-flex bg-[#aeb7ad] px-5 py-3 text-base font-medium text-black transition-colors hover:bg-white lg:px-4 lg:py-2 lg:text-sm">
+              Get in Touch
+            </ConsultationLink>
           </div>
           <FaqList items={faqs} />
         </Reveal>
       </Container>
+      <JsonLd data={faqSchema(faqs)} />
     </section>
   );
 }
@@ -245,7 +218,7 @@ function ContactCta() {
                 ))}
               </div>
               <div className="mt-10">
-                <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
                   Calgary Market Updates
                 </h3>
                 <NewsletterForm />
@@ -255,7 +228,6 @@ function ContactCta() {
 
           <Reveal delay={0.08} className="order-first lg:order-2">
             <ContactCtaVideo
-              name={siteConfig.name}
               containerClassName="flex min-h-56 items-center justify-center overflow-hidden bg-[#151819] sm:min-h-80 lg:min-h-[350px]"
               videoClassName="h-full min-h-56 w-full object-cover sm:min-h-80 lg:min-h-[350px]"
             />

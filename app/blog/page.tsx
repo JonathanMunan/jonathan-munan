@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { HeroReveal, Reveal } from "@/components/animation/reveal";
 import { Container } from "@/components/layout/container";
@@ -6,11 +7,12 @@ import { NewsletterForm } from "@/components/newsletter-form";
 import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 import { formatPostDate, posts } from "@/lib/blog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Market Insights",
   description:
     "Data-driven Calgary real estate market updates and neighbourhood insights from Jonathan Munan.",
-};
+  path: "/blog",
+});
 
 export default function BlogIndexPage() {
   return (
@@ -38,7 +40,7 @@ export default function BlogIndexPage() {
                   href={`/blog/${post.meta.slug}`}
                   className="group grid gap-3 border-b border-zinc-800 py-8 transition-colors sm:py-10 lg:grid-cols-[220px_1fr] lg:gap-10"
                 >
-                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
                     {formatPostDate(post.meta.date)}
                     <span className="mt-1 block text-[#aeb7ad]">
                       {post.meta.tag}
@@ -51,7 +53,7 @@ export default function BlogIndexPage() {
                     <p className="mt-3 max-w-2xl text-base leading-7 text-zinc-400">
                       {post.meta.description}
                     </p>
-                    <p className="mt-4 text-sm font-semibold text-zinc-500">
+                    <p className="mt-4 text-sm font-semibold text-zinc-400">
                       {post.meta.readingMinutes} min read
                     </p>
                   </div>
@@ -61,7 +63,7 @@ export default function BlogIndexPage() {
           </div>
 
           <Reveal className="mt-20 max-w-lg lg:mt-28">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
               Calgary Market Updates
             </h2>
             <p className="mt-3 text-base leading-7 text-zinc-400">

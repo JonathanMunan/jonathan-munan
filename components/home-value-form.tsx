@@ -130,7 +130,7 @@ export function HomeValueForm() {
           required
           placeholder="Street address, Calgary"
           suppressHydrationWarning
-          className={`${inputClassName} placeholder:text-zinc-500`}
+          className={`${inputClassName} placeholder:text-zinc-400`}
         />
       </label>
 
@@ -184,7 +184,7 @@ export function HomeValueForm() {
         {isSubmitting ? "Sending..." : "Get My Free Valuation"}
       </button>
 
-      <p className="col-span-2 text-xs leading-5 text-zinc-500">
+      <p className="col-span-2 text-xs leading-5 text-zinc-400">
         No spam and no obligation. You get a real analysis, and whether you
         list with me, later, or never is entirely up to you.
       </p>

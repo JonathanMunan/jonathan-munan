@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const email = typeof payload.email === "string" ? payload.email.trim() : "";
+  const email = typeof payload.email === "string" ? payload.email.trim().slice(0, 254) : "";
   const firstName =
     typeof payload.firstName === "string" ? payload.firstName.trim() : "";
   const company =
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
 
   if (!apiKey) {
     return NextResponse.json(
-      { error: "The download is not configured yet." },
+      { error: "Something went wrong on my end. Please email hello@jonathanmunan.com directly." },
       { status: 500 },
     );
   }

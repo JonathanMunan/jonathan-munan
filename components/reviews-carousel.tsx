@@ -14,7 +14,6 @@ export type Review = {
 
 type ReviewsCarouselProps = {
   reviews: Review[];
-  partnerAvatars: string[];
 };
 
 const transition = {
@@ -22,10 +21,7 @@ const transition = {
   ease: [0.22, 1, 0.36, 1],
 } as const;
 
-export function ReviewsCarousel({
-  reviews,
-  partnerAvatars,
-}: ReviewsCarouselProps) {
+export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
   const reduceMotion = useReducedMotion();
   const [[activeIndex, direction], setActive] = useState([0, 1]);
   const activeReview = reviews[activeIndex];
@@ -83,48 +79,31 @@ export function ReviewsCarousel({
             What Clients Say
           </h2>
           <p className="mt-4 max-w-md text-sm leading-6 text-zinc-300 sm:text-base">
-            We have had the privilege of partnering with ambitious clients
-            across Calgary. Here is how we helped them succeed.
+            A few words from people I have helped buy, sell, and invest in
+            Calgary. Real clients, in their own words.
           </p>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center gap-6">
-          <div className="flex -space-x-3.5">
-            {partnerAvatars.map((src, index) => (
-              <div
-                key={`${src}-${index}`}
-                className="relative h-14 w-12 overflow-hidden rounded-sm border border-zinc-700 bg-white shadow-sm"
+        <div className="mt-12 flex items-center gap-4">
+          <div
+            className="flex gap-1"
+            role="img"
+            aria-label="Five star rating"
+          >
+            {Array.from({ length: 5 }).map((_, index) => (
+              <svg
+                key={index}
+                className="h-5 w-5 fill-white"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
               >
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
-              </div>
+                <path d="m10 1.5 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.5Z" />
+              </svg>
             ))}
-            <div className="z-10 flex h-14 w-16 items-center justify-center rounded-sm border-2 border-black bg-white text-base font-semibold text-black shadow-sm">
-              30+
-            </div>
           </div>
-          <div className="shrink-0">
-            <div className="flex gap-1" aria-label="5 star rating">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <svg
-                  key={index}
-                  className="h-5 w-5 fill-white"
-                  viewBox="0 0 20 20"
-                  aria-hidden="true"
-                >
-                  <path d="m10 1.5 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.5Z" />
-                </svg>
-              ))}
-            </div>
-            <p className="mt-2 text-base font-semibold leading-none">
-              Trusted by our partners
-            </p>
-          </div>
+          <p className="text-base font-semibold leading-none">
+            Five-star client reviews
+          </p>
         </div>
       </div>
 

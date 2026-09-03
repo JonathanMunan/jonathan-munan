@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { HeroReveal, Reveal } from "@/components/animation/reveal";
 import { BuyersGuideForm } from "@/components/buyers-guide-form";
 import { Container } from "@/components/layout/container";
 import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Free Calgary Buyer's Guide",
   description:
     "Every step, every cost, and every decision between 'maybe we should buy' and getting the keys. A free plain-language guide to buying a home in Calgary.",
-};
+  path: "/buyers-guide",
+});
 
 const contents = [
   {

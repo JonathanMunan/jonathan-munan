@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   ServiceInquiryPage,
   type InquiryField,
 } from "@/components/service-inquiry-page";
 
-export const metadata: Metadata = {
-  title: { absolute: "Jonathan Munan | Calgary Real Estate Agent" },
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
   description:
     "Contact Jonathan Munan for Calgary real estate buying, selling, and investment guidance.",
-};
+  path: "/contact",
+});
 
 const fields: InquiryField[] = [
   { label: "First Name", name: "firstName", type: "text" },

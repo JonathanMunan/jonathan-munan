@@ -1,28 +1,23 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Card",
   description:
     "Save contact details for Jonathan Munan, Calgary real estate agent with CIR Realty.",
-  openGraph: {
-    title: "Jonathan Munan | Calgary Real Estate",
-    description: "Realtor · CIR Realty · Calgary AB",
-    images: [{ url: "/card-og.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-};
+  path: "/card",
+  image: "/card-og.png",
+});
 
 const headshot = "/headshot-square.jpg";
 
 const actions = [
   { label: "Call", href: siteConfig.phoneHref },
-  { label: "Text", href: "sms:+15873169086" },
+  { label: "Text", href: `sms:${siteConfig.phoneE164}` },
   { label: "Email", href: `mailto:${siteConfig.email}` },
 ];
 
@@ -50,7 +45,7 @@ export default function CardPage() {
 
             <div className="mt-6 text-center">
               <h1 className="text-3xl font-semibold">{siteConfig.name}</h1>
-              <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+              <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
                 Realtor &middot; CIR Realty &middot; Calgary AB
               </p>
             </div>
@@ -90,7 +85,7 @@ export default function CardPage() {
             </div>
 
             <div className="mt-10 border-t border-zinc-800 pt-8">
-              <h2 className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
+              <h2 className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400">
                 Calgary Market Updates
               </h2>
               <NewsletterForm className="mt-4" />

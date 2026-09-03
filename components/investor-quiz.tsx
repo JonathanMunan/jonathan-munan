@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { trackLead } from "@/lib/track";
+import { siteConfig } from "@/config/site";
 
 type Question = {
   id: string;
@@ -130,8 +131,8 @@ export function InvestorQuiz() {
           nothing out there works right now, I&apos;ll tell you that instead of
           wasting your time.
         </p>
-        <p className="mt-6 text-sm text-zinc-500">
-          Want to talk sooner? Text me at (587) 316-9086.
+        <p className="mt-6 text-sm text-zinc-400">
+          Want to talk sooner? Text me at {siteConfig.phone}.
         </p>
       </div>
     );
@@ -141,7 +142,7 @@ export function InvestorQuiz() {
 
   return (
     <div>
-      <div className="flex items-center justify-between text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+      <div className="flex items-center justify-between text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
         <span>
           Step {step + 1} of {TOTAL_STEPS}
         </span>

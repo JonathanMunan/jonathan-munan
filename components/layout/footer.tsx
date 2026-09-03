@@ -4,7 +4,7 @@ import { Container } from "./container";
 
 export function Footer() {
   return (
-    <footer className="bg-zinc-950 py-14 text-white sm:py-16">
+    <footer className="border-t border-zinc-900 bg-black pb-28 pt-14 text-white sm:pb-16 sm:pt-16">
       <Container>
         <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
@@ -14,18 +14,29 @@ export function Footer() {
             >
               {siteConfig.name}
             </Link>
-            <p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">
-              Calgary-focused real estate guidance for buying, selling, and
-              planning your next move with confidence.
+            <p className="mt-2 text-sm text-zinc-400">
+              Realtor, CIR Realty
             </p>
+            <p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">
+              Calgary real estate guidance for buying, selling, and investing,
+              with the numbers shown and the trade-offs explained.
+            </p>
+            <a
+              href={siteConfig.address.mapsHref}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 block text-sm leading-6 text-zinc-400 transition-colors hover:text-white"
+            >
+              {siteConfig.address.display}
+            </a>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
-              Navigation
+            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
+              Explore
             </h2>
             <nav className="mt-5 flex flex-col gap-3" aria-label="Footer">
-              {siteConfig.nav.map((item) => (
+              {siteConfig.footerLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -38,7 +49,7 @@ export function Footer() {
           </div>
 
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
               Contact
             </h2>
             <div className="mt-5 flex flex-col gap-3 text-sm text-zinc-300">
@@ -71,9 +82,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-xs text-zinc-500">
-          &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
-          reserved.
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs leading-5 text-zinc-400 sm:flex-row sm:justify-between">
+          <p>Jonathan Munan · Realtor · CIR Realty · Calgary, Alberta</p>
+          <p>
+            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
+            reserved.
+          </p>
         </div>
       </Container>
     </footer>

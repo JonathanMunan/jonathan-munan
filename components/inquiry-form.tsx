@@ -53,7 +53,9 @@ export function InquiryForm({
       trackLead(inquiryType.toLowerCase());
       setSubmission({
         status: "success",
-        message: data.message ?? "Thanks, your message has been sent.",
+        message:
+          data.message ??
+          "Thanks, your message is in. I reply personally, usually within a few hours during the day.",
       });
     } catch (error) {
       setSubmission({

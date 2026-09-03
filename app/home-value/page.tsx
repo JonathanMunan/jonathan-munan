@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { HeroReveal, Reveal } from "@/components/animation/reveal";
 import { Container } from "@/components/layout/container";
 import { HomeValueForm } from "@/components/home-value-form";
 import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "What's Your Calgary Home Worth?",
   description:
     "Get a free, data-driven valuation of your Calgary home from Jonathan Munan, CIR Realty. Real comparable sales, honest analysis, no obligation.",
-};
+  path: "/home-value",
+});
 
 const points = [
   {

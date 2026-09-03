@@ -6,7 +6,9 @@ import { Container } from "@/components/layout/container";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 import { siteConfig } from "@/config/site";
-import { formatPostDate, getPost, posts } from "@/lib/blog";
+import { formatPostDate, getPost, postDateTime, posts } from "@/lib/blog";
+import { JsonLd } from "@/components/json-ld";
+import { blogPostingSchema } from "@/lib/structured-data";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -26,15 +28,25 @@ export async function generateMetadata({
     return {};
   }
 
+  const url = `${siteConfig.url}/blog/${post.meta.slug}`;
+
   return {
     title: post.meta.title,
     description: post.meta.description,
+    alternates: { canonical: `/blog/${post.meta.slug}` },
     openGraph: {
       type: "article",
       title: post.meta.title,
       description: post.meta.description,
-      url: `${siteConfig.url}/blog/${post.meta.slug}`,
-      publishedTime: post.meta.date,
+      url,
+      publishedTime: postDateTime(post.meta.date),
+      modifiedTime: postDateTime(post.meta.date),
+      authors: [siteConfig.url],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.meta.title,
+      description: post.meta.description,
     },
   };
 }
@@ -50,11 +62,12 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <div className="bg-black text-white">
       <ScrollTopOnMount />
+      <JsonLd data={blogPostingSchema(post.meta)} />
       <article className="pb-24 pt-32 sm:pt-36 lg:pb-32 lg:pt-40">
         <Container>
           <div className="mx-auto max-w-3xl">
             <HeroReveal>
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
                 {formatPostDate(post.meta.date)}
                 <span className="text-[#aeb7ad]"> · {post.meta.tag}</span>
                 <span> · {post.meta.readingMinutes} min read</span>
@@ -74,7 +87,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <p className="text-2xl font-semibold sm:text-3xl">
                       {stat.value}
                     </p>
-                    <p className="mt-2 text-sm font-semibold uppercase tracking-[0.1em] text-zinc-500">
+                    <p className="mt-2 text-sm font-semibold uppercase tracking-[0.1em] text-zinc-400">
                       {stat.label}
                     </p>
                     {stat.note ? (
@@ -90,7 +103,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </Reveal>
 
             <Reveal className="mt-16 border-t border-zinc-800 pt-10">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-500">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
                 Get the next one in your inbox
               </h2>
               <div className="max-w-lg">

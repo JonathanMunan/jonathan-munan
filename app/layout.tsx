@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { FubTracker } from "@/components/fub-tracker";
 import { GaTracker } from "@/components/ga-tracker";
 import { MetaPixel } from "@/components/meta-pixel";
+import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { JsonLd } from "@/components/json-ld";
+import { realEstateAgentSchema } from "@/lib/structured-data";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -24,6 +27,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -37,6 +41,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,15 +53,19 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-CA"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <head>
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://connect.facebook.net" />
+        <link rel="preconnect" href="https://widgetbe.com" />
+        <JsonLd data={realEstateAgentSchema()} />
+      </head>
+      <body className="flex min-h-full flex-col bg-black text-white">
         <Header />
         <main className="flex-1">{children}</main>
-        <footer className="bg-black px-4 py-6 text-center text-xs leading-5 text-zinc-500">
-          Jonathan Munan · Realtor · CIR Realty · Calgary, Alberta
-        </footer>
+        <Footer />
       </body>
       <FubTracker />
       <GaTracker />

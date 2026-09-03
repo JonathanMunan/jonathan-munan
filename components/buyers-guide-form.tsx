@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { trackLead } from "@/lib/track";
+import { siteConfig } from "@/config/site";
 
 type SubmissionState =
   | { status: "idle"; message: "" }
@@ -70,7 +71,7 @@ export function BuyersGuideForm() {
           Download the guide (PDF)
         </a>
         <p className="mt-4 text-sm leading-6 text-zinc-400">
-          Questions while you read? Text me at (587) 316-9086. That&apos;s not
+          Questions while you read? Text me at {siteConfig.phone}. That&apos;s not
           a bot, it&apos;s actually me.
         </p>
       </div>
@@ -99,7 +100,7 @@ export function BuyersGuideForm() {
             required
             placeholder="First name"
             autoComplete="given-name"
-            className="w-full border border-zinc-700 bg-transparent px-4 py-3 text-base text-white placeholder:text-zinc-500 focus:border-[#aeb7ad] focus:outline-none"
+            className="w-full border border-zinc-700 bg-transparent px-4 py-3 text-base text-white placeholder:text-zinc-400 focus:border-[#aeb7ad] focus:outline-none"
           />
         </label>
         <label>
@@ -110,7 +111,7 @@ export function BuyersGuideForm() {
             required
             placeholder="Email address"
             autoComplete="email"
-            className="w-full border border-zinc-700 bg-transparent px-4 py-3 text-base text-white placeholder:text-zinc-500 focus:border-[#aeb7ad] focus:outline-none"
+            className="w-full border border-zinc-700 bg-transparent px-4 py-3 text-base text-white placeholder:text-zinc-400 focus:border-[#aeb7ad] focus:outline-none"
           />
         </label>
         <button
@@ -126,7 +127,7 @@ export function BuyersGuideForm() {
         <p className="mt-3 text-sm text-red-400">{submission.message}</p>
       ) : null}
 
-      <p className="mt-4 max-w-md text-xs leading-5 text-zinc-500">
+      <p className="mt-4 max-w-md text-xs leading-5 text-zinc-400">
         You&apos;ll also get my monthly plain-language Calgary market update.
         Unsubscribe anytime, no hard feelings.
       </p>

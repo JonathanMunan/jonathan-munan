@@ -12,7 +12,7 @@ export function FubTracker() {
   }
 
   return (
-    <Script id="fub-widget-tracker" strategy="afterInteractive">
+    <Script id="fub-widget-tracker" strategy="lazyOnload">
       {`(function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
 {(w[g].q=w[g].q||[]).push(arguments);}),(w[g].ds=1*new Date());(e="script"),
 (t=d.createElement(e)),(e=d.getElementsByTagName(e)[0]);t.async=1;t.src=i;

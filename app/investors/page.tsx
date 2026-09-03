@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { HeroReveal, Reveal } from "@/components/animation/reveal";
 import { Container } from "@/components/layout/container";
 import { InvestorQuiz } from "@/components/investor-quiz";
 import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Calgary Investment Property",
   description:
     "Tell me what you're looking for and I'll send Calgary investment properties that fit, with the actual numbers run on each one.",
-};
+  path: "/investors",
+});
 
 const points = [
   {
@@ -45,9 +47,9 @@ export default function InvestorsPage() {
                 story second
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
-                Answer five quick questions about what you&apos;re looking for.
-                I&apos;ll come back with Calgary properties that fit and the
-                real numbers on each one, not just listing photos.
+                Answer five quick questions, leave your email, and I&apos;ll
+                come back with Calgary properties that fit and the real numbers
+                on each one, not just listing photos.
               </p>
             </HeroReveal>
 

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { Container } from "./container";
@@ -12,6 +12,21 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
   const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return;
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
 
   function navigateToHref(href: string) {
     if (!href.startsWith("/#")) {
@@ -121,6 +136,7 @@ export function Header() {
             className="relative z-20 flex h-11 w-11 cursor-pointer items-center justify-center mix-blend-difference"
             aria-label="Toggle navigation menu"
             aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen((open) => !open)}
           >
             <span className="sr-only">Menu</span>
@@ -146,6 +162,10 @@ export function Header() {
           <AnimatePresence>
             {isMenuOpen ? (
               <motion.div
+                id="mobile-menu"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Navigation menu"
                 className="fixed inset-x-0 top-0 z-10 bg-black px-6 pb-5 pt-20 shadow-xl"
                 initial={reduceMotion ? false : { opacity: 0, y: -12 }}
                 animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}

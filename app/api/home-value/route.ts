@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   const values = Object.fromEntries(
     Object.entries(payload).map(([key, value]) => [
       key,
-      typeof value === "string" ? value.trim() : "",
+      typeof value === "string" ? value.trim().slice(0, 2000) : "",
     ]),
   ) as Record<string, string>;
 
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
   if (!fubKey) {
     return NextResponse.json(
-      { error: "The form is not configured yet." },
+      { error: "Something went wrong on my end. Please email hello@jonathanmunan.com directly." },
       { status: 500 },
     );
   }

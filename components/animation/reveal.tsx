@@ -47,23 +47,16 @@ export function Reveal({
   );
 }
 
-export function HeroReveal({
-  children,
-  className = "",
-  delay = 0,
-  offset = 24,
-}: RevealProps) {
-  const reduceMotion = useReducedMotion();
-
+// Pure CSS entrance (see .hero-reveal in globals.css) so above-the-fold
+// content paints immediately instead of waiting for JavaScript to hydrate.
+export function HeroReveal({ children, className = "", delay = 0 }: RevealProps) {
   return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: offset }}
-      animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.85, ease, delay }}
+    <div
+      className={`hero-reveal ${className}`}
+      style={delay ? { animationDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 

@@ -25,14 +25,22 @@ export type Post = {
   Body: ComponentType;
 };
 
-// Newest first. To add a post: create a file in content/blog/ exporting
-// meta, Body, and optionally stats, then add it to this list.
-export const posts: Post[] = [
+// To add a post: create a file in content/blog/ exporting meta, Body, and
+// optionally stats, then add it to this list. Sorted newest first below.
+const registeredPosts: Post[] = [
   { meta: bridgeland.meta, stats: bridgeland.stats, Body: bridgeland.Body },
   { meta: inglewood.meta, stats: inglewood.stats, Body: inglewood.Body },
   { meta: july2026.meta, stats: july2026.stats, Body: july2026.Body },
   { meta: howToRead.meta, Body: howToRead.Body },
 ];
+
+export const posts: Post[] = [...registeredPosts].sort((a, b) =>
+  b.meta.date.localeCompare(a.meta.date),
+);
+
+export function postDateTime(date: string): string {
+  return `${date}T12:00:00-06:00`;
+}
 
 export function getPost(slug: string): Post | undefined {
   return posts.find((post) => post.meta.slug === slug);

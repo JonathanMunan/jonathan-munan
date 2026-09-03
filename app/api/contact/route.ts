@@ -73,7 +73,7 @@ export async function POST(request: Request) {
 
   if (!apiKey || !to || !from) {
     return NextResponse.json(
-      { error: "The contact form is not configured yet." },
+      { error: "Something went wrong on my end. Please email hello@jonathanmunan.com directly." },
       { status: 500 },
     );
   }
@@ -115,7 +115,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({
-      message: "Thanks, your message has been sent.",
+      message:
+        "Thanks, your message is in. I reply personally, usually within a few hours during the day.",
     });
   } catch (error) {
     console.error("Failed to send contact email", error);
@@ -131,7 +132,7 @@ function normalizePayload(payload: Record<string, unknown>) {
   return Object.fromEntries(
     Object.entries(payload).map(([key, value]) => [
       key,
-      typeof value === "string" ? value.trim() : "",
+      typeof value === "string" ? value.trim().slice(0, 2000) : "",
     ]),
   );
 }

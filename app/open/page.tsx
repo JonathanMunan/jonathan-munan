@@ -6,7 +6,9 @@ import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
 export const metadata: Metadata = {
   title: "Open House Sign-In",
   description: "Welcome! Sign in to today's open house.",
-  robots: { index: false },
+  robots: { index: false, follow: false },
+  // Private sign-in link; do not inherit the site-wide canonical.
+  alternates: {},
 };
 
 export default async function OpenHousePage({
@@ -38,7 +40,7 @@ export default async function OpenHousePage({
             <div className="mt-8">
               <OpenHouseForm property={p} />
             </div>
-            <p className="mt-6 text-xs leading-5 text-zinc-500">
+            <p className="mt-6 text-xs leading-5 text-zinc-400">
               Hosted by Jonathan Munan, Realtor, CIR Realty. Your info stays
               with me; no spam, ever.
             </p>

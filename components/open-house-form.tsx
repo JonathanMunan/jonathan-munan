@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackLead } from "@/lib/track";
 
 type SubmissionState =
   | { status: "idle"; message: "" }
@@ -44,6 +45,7 @@ export function OpenHouseForm({ property }: { property?: string }) {
       }
 
       form.reset();
+      trackLead("open-house");
       setSubmission({
         status: "success",
         message: data.message ?? "You're signed in. Thanks for stopping by!",
