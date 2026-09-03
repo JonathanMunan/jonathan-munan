@@ -108,9 +108,10 @@ export function Body() {
       </p>
       <p>
         Several things are landing at once. The Bridgeland Main Street rebuild
-        on 1 Avenue NE, running since 2022, is scheduled to finish by the end
-        of summer 2026 with landscaping into September: wider sidewalks, new
-        lighting and trees, better crosswalks, seating, and bike parking. The
+        on 1 Avenue NE, running since 2022, is in its final stretch but is not
+        finished yet: as of September 2026 crews are still wrapping up sections
+        of wider sidewalks, new lighting and trees, better crosswalks, seating,
+        and bike parking. Check the current block before you plan a visit. The
         Bridgeland-Riverside Multimodal Pedestrian Bridge started construction
         in mid-July 2026 and runs to fall 2028, funded with roughly $17
         million from the Calgary General Hospital Legacy Fund, connecting the
@@ -124,8 +125,8 @@ export function Body() {
       <ul>
         <li>
           <strong>You are buying into a construction site.</strong> Main
-          Street is nearly done, but the pedestrian bridge runs to 2028 and
-          two significant buildings are going up in the meantime. Expect
+          Street is close but still active, the pedestrian bridge runs to 2028,
+          and two significant buildings are going up in the meantime. Expect
           detours, noise, and lost parking for the next couple of years. If
           you want the finished version without the mess, you will pay more
           for it in 2029.
