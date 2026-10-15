@@ -3,6 +3,7 @@ import * as bridgeland from "@/content/blog/living-in-bridgeland-calgary";
 import * as howToRead from "@/content/blog/how-to-read-a-calgary-market-report";
 import * as inglewood from "@/content/blog/living-in-inglewood-calgary";
 import * as july2026 from "@/content/blog/july-2026-calgary-market-signal";
+import * as september2026 from "@/content/blog/september-2026-calgary-market-signal";
 
 export type PostStat = {
   value: string;
@@ -28,6 +29,7 @@ export type Post = {
 // To add a post: create a file in content/blog/ exporting meta, Body, and
 // optionally stats, then add it to this list. Sorted newest first below.
 const registeredPosts: Post[] = [
+  { meta: september2026.meta, stats: september2026.stats, Body: september2026.Body },
   { meta: bridgeland.meta, stats: bridgeland.stats, Body: bridgeland.Body },
   { meta: inglewood.meta, stats: inglewood.stats, Body: inglewood.Body },
   { meta: july2026.meta, stats: july2026.stats, Body: july2026.Body },
