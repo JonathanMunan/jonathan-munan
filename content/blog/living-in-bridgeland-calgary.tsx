@@ -1,6 +1,6 @@
 export const meta = {
   slug: "living-in-bridgeland-calgary",
-  title: "Living in Bridgeland: Calgary's Little Italy on a Hill, Honestly Reviewed",
+  title: "Living in Bridgeland: Calgary's Walkable Hillside, Honestly Reviewed",
   description:
     "A walkable main street, a hospital site turned neighbourhood, skyline views from Tom Campbell's Hill, and years of construction. What it's actually like to buy and live in Bridgeland, trade-offs included.",
   date: "2026-08-20",
@@ -30,7 +30,7 @@ export function Body() {
         of the river.
       </p>
 
-      <h2>The character: Little Italy, still</h2>
+      <h2>The character: old roots, new main street</h2>
       <p>
         Ukrainian and Italian families settled here in the early 20th century,
         and the lower part of the community became known as Little Italy. The
@@ -40,14 +40,18 @@ export function Body() {
         this is old ground by Calgary standards.
       </p>
       <p>
-        The Italian thread never really got cut. La Brezza has been serving on
-        1 Avenue NE since 1987, and the strip around it now holds Blue Star
-        Diner, OEB Breakfast Co., LDV Pizza Bar, Shiki Menya and its sister
-        First Avenue Corner Store, Bridgeland Distillery, and Moonlight &amp;
-        Eli for champagne and fondue. Bridgeland Market and Luke&apos;s Drug
-        Mart cover the everyday stuff, which is the part that actually makes a
-        neighbourhood work. Edmonton Trail NE picks up the overflow. Almost
-        none of it is a chain.
+        Some of that history is still standing, and you&apos;ll hear locals
+        use the Little Italy name for the strip. Be honest about what it means
+        now, though: the Italian bakeries and groceries thinned out decades
+        ago, and La Brezza, serving since 1987, is the main survivor. What
+        1 Avenue NE actually is in 2026 is one of the better independent food
+        streets in Calgary, and it isn&apos;t trying to be from anywhere.
+        Blue Star Diner, OEB Breakfast Co., LDV Pizza Bar, Shiki Menya and its
+        sister First Avenue Corner Store, Bridgeland Distillery, and Moonlight
+        &amp; Eli for champagne and fondue. Bridgeland Market and Luke&apos;s
+        Drug Mart cover the everyday stuff, which is the part that actually
+        makes a neighbourhood work. Edmonton Trail NE picks up the overflow.
+        Almost none of it is a chain.
       </p>
 
       <h2>The hospital that became a neighbourhood</h2>
