@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { trackLead } from "@/lib/track";
+import { SmsConsent } from "@/components/sms-consent";
 
 type SubmissionState =
   | { status: "idle"; message: "" }
@@ -174,6 +175,8 @@ export function HomeValueForm() {
           {submission.message}
         </p>
       ) : null}
+
+      <SmsConsent className="col-span-2 -mt-2" />
 
       <button
         type="submit"

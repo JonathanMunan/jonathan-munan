@@ -84,10 +84,18 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs leading-5 text-zinc-400 sm:flex-row sm:justify-between">
           <p>Jonathan Munan · Realtor · CIR Realty · Calgary, Alberta</p>
-          <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
-            reserved.
-          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/privacy" className="hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-white">
+              Terms &amp; SMS Policy
+            </Link>
+            <p>
+              &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
+              reserved.
+            </p>
+          </div>
         </div>
       </Container>
     </footer>

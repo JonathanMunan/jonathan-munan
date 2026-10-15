@@ -16,7 +16,7 @@ const fields: InquiryField[] = [
   { label: "First Name", name: "firstName", type: "text" },
   { label: "Last Name", name: "lastName", type: "text" },
   { label: "Email", name: "email", type: "email" },
-  { label: "Phone", name: "phone", type: "tel" },
+  { label: "Phone (optional)", name: "phone", type: "tel", optional: true },
   { label: "Message", name: "message", kind: "textarea", fullWidth: true },
 ];
 
