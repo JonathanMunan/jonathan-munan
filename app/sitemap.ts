@@ -39,6 +39,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${siteConfig.url}/privacy`,
+      lastModified: new Date("2026-10-15T12:00:00-06:00"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
+      url: `${siteConfig.url}/terms`,
+      lastModified: new Date("2026-10-15T12:00:00-06:00"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
       url: `${siteConfig.url}/card`,
       lastModified: staticPagesUpdated,
       changeFrequency: "yearly",

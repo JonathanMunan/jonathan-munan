@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { trackLead } from "@/lib/track";
 import { siteConfig } from "@/config/site";
+import { SmsConsent } from "@/components/sms-consent";
 
 type Question = {
   id: string;
@@ -251,6 +252,8 @@ export function InvestorQuiz() {
                 {error}
               </p>
             ) : null}
+
+            <SmsConsent />
 
             <button
               type="submit"

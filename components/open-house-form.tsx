@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { trackLead } from "@/lib/track";
+import { SmsConsent } from "@/components/sms-consent";
 
 type SubmissionState =
   | { status: "idle"; message: "" }
@@ -158,6 +159,8 @@ export function OpenHouseForm({ property }: { property?: string }) {
           {submission.message}
         </p>
       ) : null}
+
+      <SmsConsent />
 
       <button
         type="submit"

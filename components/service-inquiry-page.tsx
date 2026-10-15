@@ -22,6 +22,7 @@ export type InquiryField = {
   type?: "text" | "email" | "tel";
   kind?: "input" | "textarea";
   fullWidth?: boolean;
+  optional?: boolean;
 };
 
 export type ServiceInquiryPageProps = {
