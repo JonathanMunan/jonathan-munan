@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy"
       title="Privacy Policy"
       description="What I collect when you use this site or get in touch, how it's used, and the choices you have."
-      updated="October 15, 2026"
+      updated="October 16, 2026"
       sections={[
         {
           heading: "Who we are",
@@ -83,6 +83,44 @@ export default function PrivacyPage() {
               is optional and is never a condition of any service. Full details
               are in our <Link href="/terms">SMS Terms</Link>.
             </p>
+          ),
+        },
+        {
+          heading: "Terms and Conditions",
+          body: (
+            <ol className="list-decimal space-y-2">
+              <li>
+                We use SMS to confirm appointments, send reminders, and notify
+                clients of schedule updates or important changes.
+              </li>
+              <li>
+                You can cancel the SMS service at any time. Just text
+                &quot;STOP&quot;. After you send the SMS message &quot;STOP&quot;
+                to us, we will send you an SMS message to confirm that you have
+                been unsubscribed. After this, you will no longer receive SMS
+                messages from us. If you want to join again, just sign up as you
+                did the first time, and we will start sending SMS messages to you
+                again.
+              </li>
+              <li>
+                If you are experiencing issues with the messaging program, you
+                can reply with the keyword &quot;HELP&quot; for more assistance,
+                or you can get help directly at{" "}
+                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+              </li>
+              <li>Carriers are not liable for delayed or undelivered messages.</li>
+              <li>
+                As always, message and data rates may apply for any messages
+                sent to you from us and to us from you. Message frequency may
+                vary. If you have any questions about your text plan or data
+                plan, it is best to contact your wireless provider.
+              </li>
+              <li>
+                If you have any questions regarding privacy, please read our
+                privacy policy:{" "}
+                <Link href="/privacy">{`${siteConfig.url}/privacy`}</Link>
+              </li>
+            </ol>
           ),
         },
         {
