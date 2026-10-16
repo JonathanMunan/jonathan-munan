@@ -9,12 +9,14 @@ export const siteConfig = {
   phoneHref: "tel:+15873169086",
   phoneE164: "+15873169086",
   address: {
-    street: "2225 15 St SE",
+    street: "#100, 707 10 Ave SW",
     city: "Calgary",
     region: "AB",
+    postalCode: "T2R 0B3",
     country: "CA",
-    display: "2225 15 St SE, Calgary AB",
-    mapsHref: "https://maps.app.goo.gl/HbhRp2oLqnwb2xdMA",
+    display: "#100, 707 10 Ave SW, Calgary AB T2R 0B3",
+    mapsHref:
+      "https://www.google.com/maps/search/?api=1&query=CIR+Realty+707+10+Ave+SW+Calgary+AB+T2R+0B3",
   },
   consultationLabel: "Book a Consultation",
   nav: [
