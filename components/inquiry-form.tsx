@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { SmsConsent } from "@/components/sms-consent";
 import type { InquiryField } from "@/components/service-inquiry-page";
 import { trackLead } from "@/lib/track";
 
@@ -110,6 +111,8 @@ export function InquiryForm({
         </p>
       ) : null}
 
+      <SmsConsent className="-mt-1 sm:col-span-2" />
+
       <button
         type="submit"
         disabled={isSubmitting}
@@ -141,7 +144,7 @@ function FieldControl({ field }: { field: InquiryField }) {
     <input
       type={field.type ?? "text"}
       name={field.name}
-      required
+      required={!field.optional}
       autoComplete={field.name === "email" ? "email" : "off"}
       suppressHydrationWarning
       className={className}

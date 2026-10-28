@@ -16,16 +16,15 @@ const fieldLabels: Record<string, string> = {
 };
 
 const requiredFieldsByInquiry: Record<string, string[]> = {
-  Contact: ["firstName", "lastName", "email", "phone", "message"],
+  Contact: ["firstName", "lastName", "email", "message"],
   Buying: [
     "firstName",
     "lastName",
     "email",
-    "phone",
     "priceRange",
     "desiredLocation",
   ],
-  Selling: ["firstName", "lastName", "email", "phone", "address"],
+  Selling: ["firstName", "lastName", "email", "address"],
 };
 
 export async function POST(request: Request) {

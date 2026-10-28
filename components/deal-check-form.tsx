@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { SmsConsent } from "@/components/sms-consent";
 import { siteConfig } from "@/config/site";
 import { trackLead } from "@/lib/track";
 
@@ -131,6 +132,8 @@ export function DealCheckForm() {
           className="field"
         />
       </label>
+
+      <SmsConsent className="-mt-1 sm:col-span-2" />
 
       {error ? (
         <p className="form-error text-sm font-medium sm:col-span-2" role="alert">
