@@ -32,22 +32,22 @@ const points = [
 
 export default function HomeValuePage() {
   return (
-    <div className="bg-black text-white">
+    <div>
       <ScrollTopOnMount />
-      <section className="pb-24 pt-32 sm:pt-36 lg:pb-32 lg:pt-40">
+      <section className="pb-20 pt-12 sm:pt-16 lg:pb-24">
         <Container>
           <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
             <div>
               <HeroReveal>
-                <p className="text-xs font-bold text-white sm:text-sm">
+                <p className="eyebrow">
                   Free Home Valuation
                 </p>
-                <h1 className="mt-4 max-w-2xl text-3xl font-semibold uppercase leading-none sm:text-5xl lg:text-6xl">
+                <h1 className="mt-5 max-w-2xl text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
                   What&apos;s Your
                   <br />
                   Home Worth?
                 </h1>
-                <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
+                <p className="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
                   Calgary&apos;s market is moving differently for every
                   property type right now. Detached values are holding while
                   condos soften, and the spread between a good price and a
@@ -57,14 +57,14 @@ export default function HomeValuePage() {
                 </p>
               </HeroReveal>
 
-              <div className="mt-12 grid gap-8">
+              <div className="mt-10 border-t border-ink">
                 {points.map((point, index) => (
                   <Reveal key={point.title} delay={index * 0.06}>
-                    <div>
-                      <h2 className="text-sm font-bold uppercase text-white sm:text-base">
+                    <div className="border-b border-rule py-5">
+                      <h2 className="text-lg font-medium">
                         {point.title}
                       </h2>
-                      <p className="mt-2 max-w-lg text-sm leading-6 text-zinc-400 sm:text-base">
+                      <p className="mt-2 max-w-lg text-sm leading-6 text-ink-soft sm:text-base">
                         {point.detail}
                       </p>
                     </div>
@@ -73,7 +73,7 @@ export default function HomeValuePage() {
               </div>
             </div>
 
-            <HeroReveal delay={0.12} className="lg:pt-1">
+            <HeroReveal delay={0.12} className="self-start border border-ink bg-white p-6 sm:p-8">
               <HomeValueForm />
             </HeroReveal>
           </div>

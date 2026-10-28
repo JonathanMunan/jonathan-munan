@@ -60,38 +60,38 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <div className="bg-black text-white">
+    <div>
       <ScrollTopOnMount />
       <JsonLd data={blogPostingSchema(post.meta)} />
-      <article className="pb-24 pt-32 sm:pt-36 lg:pb-32 lg:pt-40">
+      <article className="pb-20 pt-12 sm:pt-16 lg:pb-24">
         <Container>
           <div className="mx-auto max-w-3xl">
             <HeroReveal>
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
+              <p className="font-mono text-[13px] text-ink-soft">
                 {formatPostDate(post.meta.date)}
-                <span className="text-[#aeb7ad]"> · {post.meta.tag}</span>
+                <span className="text-ash-ink"> · {post.meta.tag}</span>
                 <span> · {post.meta.readingMinutes} min read</span>
               </p>
-              <h1 className="mt-5 text-3xl font-semibold uppercase leading-none sm:text-5xl">
+              <h1 className="mt-5 text-[34px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[48px]">
                 {post.meta.title}
               </h1>
-              <p className="mt-6 text-lg leading-8 text-zinc-400">
+              <p className="mt-6 text-lg leading-8 text-ink-soft">
                 {post.meta.description}
               </p>
             </HeroReveal>
 
             {post.stats ? (
-              <Reveal className="mt-12 grid grid-cols-2 gap-px bg-zinc-800 lg:grid-cols-4">
+              <Reveal className="mt-12 grid grid-cols-2 border-t border-ink lg:grid-cols-4">
                 {post.stats.map((stat) => (
-                  <div key={stat.label} className="bg-black py-6 pr-4">
-                    <p className="text-2xl font-semibold sm:text-3xl">
+                  <div key={stat.label} className="border-b border-rule py-5 pr-4">
+                    <p className="font-mono text-2xl sm:text-3xl">
                       {stat.value}
                     </p>
-                    <p className="mt-2 text-sm font-semibold uppercase tracking-[0.1em] text-zinc-400">
+                    <p className="mt-2 text-sm font-medium">
                       {stat.label}
                     </p>
                     {stat.note ? (
-                      <p className="mt-1 text-sm text-zinc-400">{stat.note}</p>
+                      <p className="mt-1 text-sm text-ink-soft">{stat.note}</p>
                     ) : null}
                   </div>
                 ))}
@@ -102,20 +102,20 @@ export default async function BlogPostPage({ params }: PageProps) {
               <post.Body />
             </Reveal>
 
-            <Reveal className="mt-16 border-t border-zinc-800 pt-10">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
+            <Reveal className="mt-16 border-t border-ink pt-10">
+              <h2 className="text-xl font-medium">
                 Get the next one in your inbox
               </h2>
               <div className="max-w-lg">
                 <NewsletterForm />
               </div>
-              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold uppercase text-zinc-300">
-                <Link href="/blog" className="transition-colors hover:text-white">
-                  ← All insights
+              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-medium">
+                <Link href="/blog" className="underline underline-offset-4">
+                  All insights
                 </Link>
                 <Link
                   href="/contact"
-                  className="transition-colors hover:text-white"
+                  className="underline underline-offset-4"
                 >
                   Work with Jonathan
                 </Link>

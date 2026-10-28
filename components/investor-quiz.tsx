@@ -69,8 +69,7 @@ const QUESTIONS: Question[] = [
 
 const TOTAL_STEPS = QUESTIONS.length + 1;
 
-const inputClassName =
-  "mt-3 h-12 w-full rounded bg-[#1d1d1d] px-4 text-base text-white outline-none transition-colors focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad] sm:h-[48px]";
+const inputClassName = "field";
 
 export function InvestorQuiz() {
   const [step, setStep] = useState(0);
@@ -123,15 +122,15 @@ export function InvestorQuiz() {
 
   if (isDone) {
     return (
-      <div className="rounded bg-[#161a17] px-8 py-12 text-center">
-        <p className="text-3xl font-semibold uppercase">You&apos;re in.</p>
-        <p className="mx-auto mt-4 max-w-md text-base leading-7 text-zinc-400">
+      <div className="border border-ink bg-paper px-8 py-12 text-center">
+        <p className="text-3xl font-medium">You&apos;re in.</p>
+        <p className="mx-auto mt-4 max-w-md text-base leading-7 text-ink-soft">
           I&apos;ll run the numbers on Calgary properties that fit what you
           described and send them over, usually within two business days. If
           nothing out there works right now, I&apos;ll tell you that instead of
           wasting your time.
         </p>
-        <p className="mt-6 text-sm text-zinc-400">
+        <p className="mt-6 text-sm text-ink-soft">
           Want to talk sooner? Text me at {siteConfig.phone}.
         </p>
       </div>
@@ -142,7 +141,7 @@ export function InvestorQuiz() {
 
   return (
     <div>
-      <div className="flex items-center justify-between text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
+      <div className="flex items-center justify-between font-mono text-[13px] text-ash-ink">
         <span>
           Step {step + 1} of {TOTAL_STEPS}
         </span>
@@ -150,32 +149,32 @@ export function InvestorQuiz() {
           <button
             type="button"
             onClick={() => setStep((prev) => prev - 1)}
-            className="cursor-pointer transition-colors hover:text-white"
+            className="cursor-pointer underline underline-offset-4 hover:text-ink"
           >
             Back
           </button>
         ) : null}
       </div>
 
-      <div className="mt-3 h-1 w-full bg-zinc-800">
+      <div className="mt-3 h-1 w-full bg-rule">
         <div
-          className="h-1 bg-[#aeb7ad] transition-all duration-300"
+          className="h-1 bg-ink transition-all duration-300"
           style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }}
         />
       </div>
 
       {question ? (
-        <div className="mt-10">
-          <h2 className="text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+        <div className="mt-8">
+          <h2 className="text-2xl font-medium leading-tight tracking-tight sm:text-[28px]">
             {question.prompt}
           </h2>
-          <div className="mt-8 grid gap-3">
+          <div className="mt-6 grid gap-2.5">
             {question.options.map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => choose(question.id, option)}
-                className="cursor-pointer border border-zinc-700 px-5 py-4 text-left text-base text-white transition-colors hover:border-[#aeb7ad] hover:bg-[#161a17] sm:text-lg"
+                className="cursor-pointer border border-ink bg-white px-5 py-3.5 text-left text-base text-ink transition-colors hover:bg-paper"
               >
                 {option}
               </button>
@@ -183,11 +182,11 @@ export function InvestorQuiz() {
           </div>
         </div>
       ) : (
-        <form className="mt-10" onSubmit={handleSubmit}>
-          <h2 className="text-2xl font-semibold uppercase leading-tight sm:text-3xl">
+        <form className="mt-8" onSubmit={handleSubmit}>
+          <h2 className="text-2xl font-medium leading-tight tracking-tight sm:text-[28px]">
             Where should I send it?
           </h2>
-          <p className="mt-4 max-w-lg text-base leading-7 text-zinc-400">
+          <p className="mt-3 max-w-lg text-base leading-7 text-ink-soft">
             I&apos;ll put together Calgary properties that match what you
             described, with the actual numbers run on each one. No newsletter
             spam, no drip campaign.
@@ -204,9 +203,9 @@ export function InvestorQuiz() {
             />
           </label>
 
-          <div className="mt-8 grid max-w-lg gap-5">
+          <div className="mt-6 grid max-w-lg gap-4">
             <label className="block">
-              <span className="text-sm font-bold uppercase text-white sm:text-base">
+              <span className="field-label">
                 First Name
               </span>
               <input
@@ -220,7 +219,7 @@ export function InvestorQuiz() {
             </label>
 
             <label className="block">
-              <span className="text-sm font-bold uppercase text-white sm:text-base">
+              <span className="field-label">
                 Email
               </span>
               <input
@@ -234,7 +233,7 @@ export function InvestorQuiz() {
             </label>
 
             <label className="block">
-              <span className="text-sm font-bold uppercase text-white sm:text-base">
+              <span className="field-label">
                 Phone (optional)
               </span>
               <input
@@ -247,7 +246,7 @@ export function InvestorQuiz() {
             </label>
 
             {error ? (
-              <p className="text-sm font-medium text-red-300" role="alert">
+              <p className="form-error text-sm font-medium" role="alert">
                 {error}
               </p>
             ) : null}
@@ -256,7 +255,7 @@ export function InvestorQuiz() {
               type="submit"
               disabled={isSubmitting}
               suppressHydrationWarning
-              className="mt-1 h-12 cursor-pointer bg-[#aeb7ad] text-base font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70"
+              className="btn-primary mt-1"
             >
               {isSubmitting ? "Sending..." : "Send me the numbers"}
             </button>

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { HeroReveal, Reveal } from "@/components/animation/reveal";
+import { HeroReveal } from "@/components/animation/reveal";
+import { ClientReviews } from "@/components/client-reviews";
+import { DealCalculator } from "@/components/deal-calculator";
+import { DealCheckForm } from "@/components/deal-check-form";
 import { Container } from "@/components/layout/container";
 import { InvestorQuiz } from "@/components/investor-quiz";
 import { ScrollTopOnMount } from "@/components/scroll-top-on-mount";
@@ -30,53 +33,79 @@ const points = [
   },
 ];
 
+// This is the landing page for the investor ads, so the questionnaire stays
+// in the first screen and everything below it backs the decision up.
 export default function InvestorsPage() {
   return (
-    <div className="bg-black text-white">
+    <>
       <ScrollTopOnMount />
-      <section className="pb-24 pt-32 sm:pt-36 lg:pb-32 lg:pt-40">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-x-20 lg:gap-y-14">
-            <HeroReveal className="lg:col-start-1 lg:row-start-1">
-              <p className="text-xs font-bold text-white sm:text-sm">
-                Calgary Investment Real Estate
-              </p>
-              <h1 className="mt-4 max-w-2xl text-3xl font-semibold uppercase leading-none sm:text-5xl lg:text-6xl">
-                Numbers first,
-                <br />
-                story second
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
-                Answer five quick questions, leave your email, and I&apos;ll
-                come back with Calgary properties that fit and the real numbers
-                on each one, not just listing photos.
-              </p>
-            </HeroReveal>
+      <section>
+        {/* On phones the questionnaire sits right under the headline; on wide
+            screens it moves to its own column beside the copy. */}
+        <Container className="grid gap-10 pb-20 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-10 lg:pb-24">
+          <HeroReveal className="min-w-0 lg:col-start-1 lg:row-start-1">
+            <p className="eyebrow">Calgary investment real estate</p>
+            <h1 className="mt-5 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
+              Numbers first, story second.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+              Answer five quick questions, leave your email, and I&apos;ll come
+              back with Calgary properties that fit and the real numbers on
+              each one, not just listing photos.
+            </p>
+          </HeroReveal>
 
-            <HeroReveal
-              delay={0.12}
-              className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:pt-1"
-            >
-              <InvestorQuiz />
-            </HeroReveal>
+          <HeroReveal
+            delay={0.1}
+            className="min-w-0 self-start border border-ink bg-white p-6 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          >
+            <InvestorQuiz />
+          </HeroReveal>
 
-            <div className="grid gap-8 lg:col-start-1 lg:row-start-2">
-              {points.map((point, index) => (
-                <Reveal key={point.title} delay={index * 0.06}>
-                  <div>
-                    <h2 className="text-sm font-bold uppercase text-white sm:text-base">
-                      {point.title}
-                    </h2>
-                    <p className="mt-2 max-w-lg text-sm leading-6 text-zinc-400 sm:text-base">
-                      {point.detail}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+          <div className="min-w-0 border-t border-ink lg:col-start-1 lg:row-start-2">
+            {points.map((point) => (
+              <div key={point.title} className="border-b border-rule py-5">
+                <h2 className="text-lg font-medium">{point.title}</h2>
+                <p className="mt-1 max-w-lg text-[15px] leading-6 text-ink-soft">
+                  {point.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
-    </div>
+
+      <section aria-labelledby="calc-heading" className="border-t border-ink bg-paper">
+        <Container className="py-20 sm:py-24">
+          <p className="eyebrow">Quick cash flow check</p>
+          <h2 id="calc-heading" className="mt-4 max-w-2xl text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
+            Run the numbers on any property.
+          </h2>
+          <div className="mt-10">
+            <DealCalculator />
+          </div>
+        </Container>
+      </section>
+
+      <section id="deal-check" aria-labelledby="check-heading" className="scroll-mt-32 border-t border-ink">
+        <Container className="flex flex-wrap gap-14 py-20 sm:py-24">
+          <div className="min-w-0 flex-[1_1_380px]">
+            <p className="eyebrow">Free deal check</p>
+            <h2 id="check-heading" className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
+              Already found one? Send it to me.
+            </h2>
+            <p className="mt-5 max-w-md text-ink-soft">
+              Paste the listing and I&apos;ll send back realistic rent, cash
+              flow, cap rate, a fair price, and any red flags I find.
+            </p>
+          </div>
+          <div className="min-w-0 flex-[1_1_440px]">
+            <DealCheckForm />
+          </div>
+        </Container>
+      </section>
+
+      <ClientReviews />
+    </>
   );
 }

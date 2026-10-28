@@ -18,17 +18,17 @@ export function AnimatedFaqItem({
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="py-7">
+    <div className="py-5">
       <button
         type="button"
-        className="flex w-full cursor-pointer items-center justify-between gap-6 text-left text-lg font-semibold sm:text-xl"
+        className="flex w-full cursor-pointer items-center justify-between gap-6 text-left text-lg font-medium"
         aria-expanded={isOpen}
         onClick={onToggle}
         suppressHydrationWarning
       >
         <span>{question}</span>
         <span
-          className={`text-3xl font-light transition-transform ${
+          className={`font-mono text-2xl font-normal text-ash-ink transition-transform ${
             isOpen ? "rotate-45" : ""
           }`}
           aria-hidden="true"
@@ -46,7 +46,7 @@ export function AnimatedFaqItem({
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-400">
+            <p className="mt-3 max-w-3xl text-base leading-7 text-ink-soft">
               {answer}
             </p>
           </motion.div>

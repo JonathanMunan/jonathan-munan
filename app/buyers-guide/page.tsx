@@ -36,22 +36,22 @@ const contents = [
 
 export default function BuyersGuidePage() {
   return (
-    <div className="bg-black text-white">
+    <div>
       <ScrollTopOnMount />
-      <section className="pb-24 pt-32 sm:pt-36 lg:pb-32 lg:pt-40">
+      <section className="pb-20 pt-12 sm:pt-16 lg:pb-24">
         <Container>
           <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
             <div>
               <HeroReveal>
-                <p className="text-xs font-bold text-white sm:text-sm">
+                <p className="eyebrow">
                   Free Guide
                 </p>
-                <h1 className="mt-4 max-w-2xl text-3xl font-semibold uppercase leading-none sm:text-5xl lg:text-6xl">
+                <h1 className="mt-5 max-w-2xl text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
                   The Calgary
                   <br />
                   Buyer&apos;s Guide
                 </h1>
-                <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
+                <p className="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
                   Every step, every cost, and every decision between
                   &quot;maybe we should buy&quot; and getting the keys.
                   Written in plain language, no jargon, no fluff.
@@ -62,12 +62,12 @@ export default function BuyersGuidePage() {
                 {contents.map((item) => (
                   <div
                     key={item.title}
-                    className="border-l-2 border-[#aeb7ad] pl-5"
+                    className="border-t border-ink pt-4"
                   >
-                    <h2 className="text-sm font-bold uppercase tracking-[0.06em]">
+                    <h2 className="text-lg font-medium">
                       {item.title}
                     </h2>
-                    <p className="mt-1.5 max-w-md text-sm leading-6 text-zinc-400">
+                    <p className="mt-1.5 max-w-md text-sm leading-6 text-ink-soft">
                       {item.detail}
                     </p>
                   </div>
@@ -76,11 +76,11 @@ export default function BuyersGuidePage() {
             </div>
 
             <HeroReveal delay={0.12}>
-              <div className="border border-zinc-800 p-7 sm:p-9 lg:mt-16">
-                <h2 className="text-xl font-semibold uppercase leading-tight sm:text-2xl">
+              <div className="border border-ink bg-white p-7 sm:p-9 lg:mt-16">
+                <h2 className="text-2xl font-medium leading-tight">
                   Get the guide
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <p className="mt-3 text-sm leading-6 text-ink-soft">
                   Free, instant, and yours to keep. Tell me where to send it:
                 </p>
                 <div className="mt-6">

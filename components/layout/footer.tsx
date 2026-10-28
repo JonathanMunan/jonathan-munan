@@ -1,47 +1,36 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Container } from "./container";
+import { Logo } from "./logo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-zinc-900 bg-black pb-28 pt-14 text-white sm:pb-16 sm:pt-16">
-      <Container>
-        <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
+    <footer className="bg-ink text-sm text-silver">
+      <Container className="py-14">
+        <div className="grid gap-10 md:grid-cols-[1.3fr_0.8fr_0.9fr]">
           <div>
-            <Link
-              href="/"
-              className="text-xl font-semibold tracking-[0.08em] uppercase"
-            >
-              {siteConfig.name}
+            <Link href="/" aria-label={`${siteConfig.name} home`}>
+              <Logo tone="light" />
             </Link>
-            <p className="mt-2 text-sm text-zinc-400">
-              Realtor, CIR Realty
-            </p>
-            <p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">
-              Calgary real estate guidance for buying, selling, and investing,
-              with the numbers shown and the trade-offs explained.
+            <p className="mt-5 text-white">Realtor, CIR Realty</p>
+            <p className="mt-1">
+              Licensed in residential, commercial and property management.
             </p>
             <a
               href={siteConfig.address.mapsHref}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 block text-sm leading-6 text-zinc-400 transition-colors hover:text-white"
+              className="mt-4 block hover:text-white"
             >
               {siteConfig.address.display}
             </a>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
-              Explore
-            </h2>
-            <nav className="mt-5 flex flex-col gap-3" aria-label="Footer">
+            <h2 className="font-mono text-xs text-ash">Explore</h2>
+            <nav className="mt-4 flex flex-col gap-2.5" aria-label="Footer">
               {siteConfig.footerLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm text-zinc-300 transition-colors hover:text-white"
-                >
+                <Link key={item.href} href={item.href} className="hover:text-white">
                   {item.label}
                 </Link>
               ))}
@@ -49,44 +38,38 @@ export function Footer() {
           </div>
 
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
-              Contact
-            </h2>
-            <div className="mt-5 flex flex-col gap-3 text-sm text-zinc-300">
+            <h2 className="font-mono text-xs text-ash">Contact</h2>
+            <div className="mt-4 flex flex-col gap-2.5 font-mono">
+              <a className="text-white hover:text-silver" href={siteConfig.phoneHref}>
+                {siteConfig.phone}
+              </a>
               <a
-                className="[overflow-wrap:anywhere] hover:text-white"
+                className="text-white [overflow-wrap:anywhere] hover:text-silver"
                 href={`mailto:${siteConfig.email}`}
               >
                 {siteConfig.email}
               </a>
-              <a
-                className="[overflow-wrap:anywhere] hover:text-white"
-                href={siteConfig.phoneHref}
-              >
-                {siteConfig.phone}
-              </a>
-              <div className="flex gap-4 pt-2">
-                {siteConfig.socialLinks.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 hover:text-white"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </div>
+            </div>
+            <div className="mt-5 flex gap-5">
+              {siteConfig.socialLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-white underline underline-offset-4 hover:text-silver"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs leading-5 text-zinc-400 sm:flex-row sm:justify-between">
-          <p>Jonathan Munan · Realtor · CIR Realty · Calgary, Alberta</p>
+        <div className="mt-12 flex flex-col gap-2 border-t border-[#3c4244] pt-6 text-xs sm:flex-row sm:justify-between">
+          <p>Jonathan Munan · CIR Realty · Calgary, Alberta</p>
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
         </div>
       </Container>

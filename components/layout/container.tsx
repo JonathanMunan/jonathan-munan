@@ -8,7 +8,7 @@ type ContainerProps = {
 export function Container({ children, className = "" }: ContainerProps) {
   return (
     <div
-      className={`mx-auto w-full max-w-[112rem] px-5 sm:px-8 lg:px-12 2xl:px-14 ${className}`}
+      className={`mx-auto w-full max-w-[78rem] px-5 sm:px-6 ${className}`}
     >
       {children}
     </div>

@@ -16,7 +16,7 @@ export function FaqList({ items }: FaqListProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <div className="divide-y divide-zinc-800 border-y border-zinc-800">
+    <div className="divide-y divide-rule border-y border-ink">
       {items.map((item, index) => (
         <AnimatedFaqItem
           key={item.question}

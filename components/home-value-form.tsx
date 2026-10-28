@@ -8,10 +8,9 @@ type SubmissionState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
-const inputClassName =
-  "mt-3 w-full rounded bg-[#1d1d1d] px-4 text-sm text-white outline-none transition-colors focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad] h-12 sm:h-[48px]";
+const inputClassName = "field";
 
-const labelClassName = "text-sm font-bold uppercase text-white sm:text-base";
+const labelClassName = "field-label";
 
 export function HomeValueForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -65,7 +64,7 @@ export function HomeValueForm() {
 
   return (
     <form
-      className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-8 sm:gap-y-8"
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2"
       onSubmit={handleSubmit}
     >
       <label className="sr-only" aria-hidden="true">
@@ -122,7 +121,7 @@ export function HomeValueForm() {
         />
       </label>
 
-      <label className="col-span-2 block">
+      <label className="block sm:col-span-2">
         <span className={labelClassName}>Property Address</span>
         <input
           type="text"
@@ -130,7 +129,7 @@ export function HomeValueForm() {
           required
           placeholder="Street address, Calgary"
           suppressHydrationWarning
-          className={`${inputClassName} placeholder:text-zinc-400`}
+          className={inputClassName}
         />
       </label>
 
@@ -166,8 +165,8 @@ export function HomeValueForm() {
 
       {submission.message ? (
         <p
-          className={`col-span-2 text-sm font-medium ${
-            submission.status === "success" ? "text-[#c9d6c7]" : "text-red-300"
+          className={`text-sm font-medium sm:col-span-2 ${
+            submission.status === "success" ? "form-success" : "form-error"
           }`}
           role={submission.status === "error" ? "alert" : "status"}
         >
@@ -179,12 +178,12 @@ export function HomeValueForm() {
         type="submit"
         disabled={isSubmitting}
         suppressHydrationWarning
-        className="col-span-2 mt-1 h-11 cursor-pointer bg-[#aeb7ad] text-sm font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70 sm:h-[46px] sm:text-base"
+        className="btn-primary mt-1 sm:col-span-2"
       >
         {isSubmitting ? "Sending..." : "Get My Free Valuation"}
       </button>
 
-      <p className="col-span-2 text-xs leading-5 text-zinc-400">
+      <p className="text-xs leading-5 text-ink-soft sm:col-span-2">
         No spam and no obligation. You get a real analysis, and whether you
         list with me, later, or never is entirely up to you.
       </p>

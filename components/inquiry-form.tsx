@@ -72,7 +72,7 @@ export function InquiryForm({
 
   return (
     <form
-      className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-8 sm:gap-y-8"
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2"
       onSubmit={handleSubmit}
     >
       <input type="hidden" name="inquiryType" value={inquiryType} />
@@ -90,9 +90,9 @@ export function InquiryForm({
       {fields.map((field) => (
         <label
           key={field.name}
-          className={field.fullWidth ? "col-span-2 block" : "block"}
+          className={field.fullWidth ? "block sm:col-span-2" : "block"}
         >
-          <span className="text-sm font-bold uppercase text-white sm:text-base">
+          <span className="field-label">
             {field.label}
           </span>
           <FieldControl field={field} />
@@ -101,8 +101,8 @@ export function InquiryForm({
 
       {submission.message ? (
         <p
-          className={`col-span-2 text-sm font-medium ${
-            submission.status === "success" ? "text-[#c9d6c7]" : "text-red-300"
+          className={`text-sm font-medium sm:col-span-2 ${
+            submission.status === "success" ? "form-success" : "form-error"
           }`}
           role={submission.status === "error" ? "alert" : "status"}
         >
@@ -114,7 +114,7 @@ export function InquiryForm({
         type="submit"
         disabled={isSubmitting}
         suppressHydrationWarning
-        className="col-span-2 mt-1 h-11 cursor-pointer bg-[#aeb7ad] text-sm font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70 sm:h-[46px] sm:text-base"
+        className="btn-primary mt-1 sm:col-span-2 sm:justify-self-start"
       >
         {isSubmitting ? "Sending..." : submitLabel}
       </button>
@@ -123,8 +123,7 @@ export function InquiryForm({
 }
 
 function FieldControl({ field }: { field: InquiryField }) {
-  const className =
-    "mt-3 w-full rounded bg-[#1d1d1d] px-4 text-sm text-white outline-none transition-colors focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad]";
+  const className = "field";
 
   if (field.kind === "textarea") {
     return (
@@ -133,7 +132,7 @@ function FieldControl({ field }: { field: InquiryField }) {
         rows={4}
         required
         suppressHydrationWarning
-        className={`${className} min-h-30 resize-y py-3`}
+        className={className}
       />
     );
   }
@@ -145,7 +144,7 @@ function FieldControl({ field }: { field: InquiryField }) {
       required
       autoComplete={field.name === "email" ? "email" : "off"}
       suppressHydrationWarning
-      className={`${className} h-12 sm:h-[48px]`}
+      className={className}
     />
   );
 }

@@ -59,18 +59,18 @@ export function BuyersGuideForm() {
   if (isUnlocked) {
     return (
       <div>
-        <p className="text-base font-semibold text-white">
+        <p className="text-base font-medium text-ink">
           You&apos;re all set. Grab your copy:
         </p>
         <a
           href="/calgary-buyers-guide.pdf"
           target="_blank"
           rel="noreferrer"
-          className="mt-4 inline-flex bg-[#aeb7ad] px-6 py-3 text-base font-medium text-black transition-colors hover:bg-white"
+          className="btn-primary mt-4"
         >
           Download the guide (PDF)
         </a>
-        <p className="mt-4 text-sm leading-6 text-zinc-400">
+        <p className="mt-4 text-sm leading-6 text-ink-soft">
           Questions while you read? Text me at {siteConfig.phone}. That&apos;s not
           a bot, it&apos;s actually me.
         </p>
@@ -100,7 +100,7 @@ export function BuyersGuideForm() {
             required
             placeholder="First name"
             autoComplete="given-name"
-            className="w-full border border-zinc-700 bg-transparent px-4 py-3 text-base text-white placeholder:text-zinc-400 focus:border-[#aeb7ad] focus:outline-none"
+            className="field mt-0"
           />
         </label>
         <label>
@@ -111,23 +111,23 @@ export function BuyersGuideForm() {
             required
             placeholder="Email address"
             autoComplete="email"
-            className="w-full border border-zinc-700 bg-transparent px-4 py-3 text-base text-white placeholder:text-zinc-400 focus:border-[#aeb7ad] focus:outline-none"
+            className="field mt-0"
           />
         </label>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex justify-center bg-[#aeb7ad] px-6 py-3 text-base font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-primary"
         >
           {isSubmitting ? "One second..." : "Send me the guide"}
         </button>
       </div>
 
       {submission.status === "error" ? (
-        <p className="mt-3 text-sm text-red-400">{submission.message}</p>
+        <p className="form-error mt-3 text-sm">{submission.message}</p>
       ) : null}
 
-      <p className="mt-4 max-w-md text-xs leading-5 text-zinc-400">
+      <p className="mt-4 max-w-md text-xs leading-5 text-ink-soft">
         You&apos;ll also get my monthly plain-language Calgary market update.
         Unsubscribe anytime, no hard feelings.
       </p>

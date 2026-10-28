@@ -1,25 +1,38 @@
 @import "tailwindcss";
 
+/* Brand palette from the JM Visual Direction: Chinese Black, Dark Ash,
+   Pure Silver and Full White. "ash-ink" is a darker ash for text on white,
+   since Dark Ash itself is too light to read at small sizes. */
 :root {
-  /* The site is dark end to end; keep the page canvas black so overscroll and
-     first paint never flash white. */
-  --background: #000000;
-  --foreground: #ededed;
-  --accent: #a0a79d;
+  --background: #ffffff;
+  --foreground: #151819;
+  --ink: #151819;
+  --ink-soft: #3c4244;
+  --ash: #9ca89c;
+  --ash-ink: #5f6b5f;
+  --silver: #c4c5c6;
+  --rule: #d5d7d6;
+  --paper: #f2f3f3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ash: var(--ash);
+  --color-ash-ink: var(--ash-ink);
+  --color-silver: var(--silver);
+  --color-rule: var(--rule);
+  --color-paper: var(--paper);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-plex-sans), Arial, Helvetica, sans-serif;
 }
 
 html,
@@ -29,36 +42,139 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #171717;
+  background: var(--ash);
+  color: var(--ink);
 }
 
 summary::-webkit-details-marker {
   display: none;
 }
 
+@layer components {
+  /* Shared form controls, so every lead form looks and behaves the same. */
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    height: 3rem;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: #ffffff;
+    padding: 0 0.875rem;
+    font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+    transition: box-shadow 150ms;
+  }
+
+  textarea.field {
+    height: auto;
+    min-height: 7.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    resize: vertical;
+  }
+
+  .field::placeholder {
+    color: #6e7472;
+  }
+
+  .field:focus {
+    box-shadow: 0 0 0 3px var(--ash);
+  }
+
+  .field-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-ash {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: #2d3335;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .btn-secondary:hover {
+    background: var(--paper);
+  }
+
+  .btn-ash {
+    background: var(--ash);
+    color: var(--ink);
+  }
+
+  .btn-ash:hover {
+    background: #b3bdb3;
+  }
+
+  .btn-primary:disabled,
+  .btn-ash:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .eyebrow {
+    font-family: var(--font-plex-mono), monospace;
+    font-size: 0.8125rem;
+    color: var(--ash-ink);
+  }
+
+  .form-success {
+    color: #2f5a2f;
+  }
+
+  .form-error {
+    color: #a3271f;
+  }
+}
+
 /* Blog post typography. Plain JSX in content/blog/ picks these up. */
 .post-body p {
   margin-top: 1.25rem;
-  color: #d4d4d8;
-  font-size: 1rem;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
   line-height: 1.8;
 }
 
 .post-body h2 {
   margin-top: 3rem;
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .post-body ul,
 .post-body ol {
   margin-top: 1.25rem;
   padding-left: 1.4rem;
-  color: #d4d4d8;
+  color: var(--ink-soft);
   line-height: 1.8;
   list-style: disc;
 }
@@ -68,34 +184,35 @@ summary::-webkit-details-marker {
 }
 
 .post-body strong {
-  color: #ffffff;
+  color: var(--ink);
   font-weight: 600;
 }
 
 .post-body a {
-  color: #aeb7ad;
+  color: var(--ink);
   text-decoration: underline;
+  text-decoration-color: var(--ash);
   text-underline-offset: 3px;
-  transition: color 150ms;
+  transition: text-decoration-color 150ms;
 }
 
 .post-body a:hover {
-  color: #ffffff;
+  text-decoration-color: var(--ink);
 }
 
 .post-body blockquote {
   margin-top: 1.5rem;
-  border-left: 2px solid #aeb7ad;
-  padding-left: 1.25rem;
-  color: #a1a1aa;
-  font-style: italic;
+  border-top: 1px solid var(--ink);
+  padding-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
 }
 
 /* Hero entrance: pure CSS so the first screen paints before JavaScript loads. */
 @keyframes hero-reveal {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -104,7 +221,7 @@ summary::-webkit-details-marker {
 }
 
 .hero-reveal {
-  animation: hero-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -118,6 +235,6 @@ a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #aeb7ad;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }

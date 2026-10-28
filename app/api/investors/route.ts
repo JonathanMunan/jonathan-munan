@@ -9,6 +9,9 @@ const ANSWER_LABELS: Record<string, string> = {
   budget: "Budget",
   priority: "Priority",
   timeline: "Timeline",
+  listing: "Listing to analyze",
+  plan: "Plan for it",
+  notes: "Notes",
 };
 
 export async function POST(request: Request) {
@@ -50,6 +53,12 @@ export async function POST(request: Request) {
     );
   }
 
+  // The homepage deal check sends a listing instead of quiz answers.
+  const isDealCheck = Boolean(values.listing);
+  const summary = isDealCheck
+    ? "Requested a deal check on a listing."
+    : "Completed the investor questionnaire.";
+
   const details = Object.entries(ANSWER_LABELS)
     .filter(([key]) => values[key])
     .map(([key, label]) => `${label}: ${values[key]}`)
@@ -66,12 +75,12 @@ export async function POST(request: Request) {
         source: "jonathanmunan.com",
         system: "Website",
         type: "Inquiry",
-        message: `Completed the investor questionnaire.\n${details}`,
+        message: `${summary}\n${details}`,
         person: {
           firstName: values.firstName || undefined,
           emails: [{ value: values.email }],
           phones: values.phone ? [{ value: values.phone }] : undefined,
-          tags: ["Investor", "Investor Quiz"],
+          tags: ["Investor", isDealCheck ? "Deal Check" : "Investor Quiz"],
         },
       }),
     });
@@ -110,8 +119,8 @@ export async function POST(request: Request) {
       await resend.emails.send({
         from,
         to,
-        subject: `Investor lead: ${values.firstName}`,
-        text: `${values.firstName} (${values.email}${values.phone ? `, ${values.phone}` : ""}) completed the investor questionnaire.\n\n${details}\n\nThey are in Follow Up Boss tagged "Investor".`,
+        subject: `${isDealCheck ? "Deal check" : "Investor lead"}: ${values.firstName}`,
+        text: `${values.firstName} (${values.email}${values.phone ? `, ${values.phone}` : ""}) ${isDealCheck ? "wants a deal check on a listing" : "completed the investor questionnaire"}.\n\n${details}\n\nThey are in Follow Up Boss tagged "Investor".`,
         replyTo: values.email,
       });
     } catch (error) {

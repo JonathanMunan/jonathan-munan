@@ -8,7 +8,13 @@ type SubmissionState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
-export function NewsletterForm({ className = "mt-5" }: { className?: string }) {
+export function NewsletterForm({
+  className = "mt-5",
+  tone = "light",
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submission, setSubmission] = useState<SubmissionState>({
     status: "idle",
@@ -82,14 +88,14 @@ export function NewsletterForm({ className = "mt-5" }: { className?: string }) {
             autoComplete="email"
             placeholder="Your email address"
             suppressHydrationWarning
-            className="h-11 w-full rounded bg-[#1d1d1d] px-4 text-sm text-white outline-none transition-colors placeholder:text-zinc-400 focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad]"
+            className="field mt-0 h-12"
           />
         </label>
         <button
           type="submit"
           disabled={isSubmitting}
           suppressHydrationWarning
-          className="h-11 shrink-0 cursor-pointer rounded bg-[#aeb7ad] px-5 text-sm font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-ash h-12 shrink-0 px-5"
         >
           {isSubmitting ? "Signing up..." : "Sign up"}
         </button>
@@ -98,7 +104,13 @@ export function NewsletterForm({ className = "mt-5" }: { className?: string }) {
       {submission.message ? (
         <p
           className={`mt-3 text-sm font-medium ${
-            submission.status === "success" ? "text-[#c9d6c7]" : "text-red-300"
+            tone === "dark"
+              ? submission.status === "success"
+                ? "text-[#c9d6c7]"
+                : "text-red-300"
+              : submission.status === "success"
+                ? "form-success"
+                : "form-error"
           }`}
           role={submission.status === "error" ? "alert" : "status"}
         >

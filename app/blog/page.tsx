@@ -16,44 +16,44 @@ export const metadata: Metadata = pageMetadata({
 
 export default function BlogIndexPage() {
   return (
-    <div className="bg-black text-white">
+    <div>
       <ScrollTopOnMount />
-      <section className="pb-24 pt-32 sm:pt-36 lg:pb-32 lg:pt-40">
+      <section className="pb-20 pt-12 sm:pt-16 lg:pb-24">
         <Container>
           <HeroReveal>
-            <p className="text-xs font-bold text-white sm:text-sm">
+            <p className="eyebrow">
               The Signal
             </p>
-            <h1 className="mt-4 max-w-3xl text-3xl font-semibold uppercase leading-none sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 max-w-3xl text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
               Market Insights
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
               Plain-language reads of the Calgary market: what the numbers
               say, and what they mean for your next move.
             </p>
           </HeroReveal>
 
-          <div className="mt-16 border-t border-zinc-800 lg:mt-20">
+          <div className="mt-14 border-t border-ink">
             {posts.map((post, index) => (
               <Reveal key={post.meta.slug} delay={index * 0.05}>
                 <Link
                   href={`/blog/${post.meta.slug}`}
-                  className="group grid gap-3 border-b border-zinc-800 py-8 transition-colors sm:py-10 lg:grid-cols-[220px_1fr] lg:gap-10"
+                  className="group grid gap-3 border-b border-rule py-8 lg:grid-cols-[220px_1fr] lg:gap-10"
                 >
-                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                  <p className="font-mono text-[13px] leading-6 text-ink-soft">
                     {formatPostDate(post.meta.date)}
-                    <span className="mt-1 block text-[#aeb7ad]">
+                    <span className="block text-ash-ink">
                       {post.meta.tag}
                     </span>
                   </p>
                   <div>
-                    <h2 className="text-xl font-semibold uppercase leading-tight transition-colors group-hover:text-[#aeb7ad] sm:text-2xl">
+                    <h2 className="text-xl font-medium leading-snug group-hover:underline group-hover:underline-offset-4 sm:text-2xl">
                       {post.meta.title}
                     </h2>
-                    <p className="mt-3 max-w-2xl text-base leading-7 text-zinc-400">
+                    <p className="mt-3 max-w-2xl text-base leading-7 text-ink-soft">
                       {post.meta.description}
                     </p>
-                    <p className="mt-4 text-sm font-semibold text-zinc-400">
+                    <p className="mt-4 font-mono text-[13px] text-ash-ink">
                       {post.meta.readingMinutes} min read
                     </p>
                   </div>
@@ -63,10 +63,10 @@ export default function BlogIndexPage() {
           </div>
 
           <Reveal className="mt-20 max-w-lg lg:mt-28">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-zinc-400">
+            <h2 className="text-xl font-medium">
               Calgary Market Updates
             </h2>
-            <p className="mt-3 text-base leading-7 text-zinc-400">
+            <p className="mt-3 text-base leading-7 text-ink-soft">
               Get each new market read in your inbox. No spam, just the
               signal.
             </p>
