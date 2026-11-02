@@ -41,6 +41,32 @@ body {
   overflow-x: clip;
 }
 
+/* In-page links (the hero buttons) glide to their section unless the
+   visitor prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Even, deliberate line breaks: headings balance, paragraphs avoid
+   one-word last lines. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
 ::selection {
   background: var(--ash);
   color: var(--ink);
@@ -206,28 +232,6 @@ summary::-webkit-details-marker {
   padding-top: 1rem;
   color: var(--ink-soft);
   font-size: 1.125rem;
-}
-
-/* Hero entrance: pure CSS so the first screen paints before JavaScript loads. */
-@keyframes hero-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-reveal {
-  animation: hero-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-reveal {
-    animation: none;
-  }
 }
 
 /* Visible keyboard focus on every control, without affecting mouse clicks. */

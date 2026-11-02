@@ -118,19 +118,34 @@ function Hero() {
               Send me a listing to check
             </a>
           </div>
-          <a
-            href={siteConfig.googleReviewsHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-7 inline-flex items-center gap-2.5 text-sm text-ink-soft hover:text-ink"
-          >
-            <span className="font-mono text-ink">5.0</span>
-            <span>on Google · five-star reviews on every platform</span>
-          </a>
+          <div className="mt-8 flex items-center gap-3.5">
+            <Image
+              src="/headshot-square.jpg"
+              alt=""
+              width={48}
+              height={48}
+              className="h-12 w-12 rounded-full border border-ink object-cover"
+            />
+            <div className="text-sm leading-5">
+              <p className="font-medium">Jonathan Munan · Realtor, CIR Realty</p>
+              <a
+                href={siteConfig.googleReviewsHref}
+                target="_blank"
+                rel="noreferrer"
+                className="text-ink-soft hover:text-ink"
+              >
+                <span className="font-mono text-ink">5.0</span> on Google ·
+                five-star reviews on every platform
+              </a>
+            </div>
+          </div>
         </HeroReveal>
 
         <HeroReveal delay={0.1} className="min-w-0 flex-[1_1_440px]">
-          <MarketTable title="Where Calgary buyers have leverage" />
+          <MarketTable
+            title="Where Calgary buyers have leverage"
+            linkLabel="What this means for investors"
+          />
           <p className="mt-3 text-sm leading-6 text-ink-soft">
             More supply means more room to negotiate. Condos and townhouses
             have the most choice they&apos;ve had all year.
@@ -326,9 +341,9 @@ function AboutSection() {
           <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">
             I&apos;m a Calgary real estate agent with CIR Realty, and I hold
             all three Alberta real estate licences: residential, commercial
-            and property management. I look at every deal the way an owner
-            would: what it costs to hold, what it earns, and what could go
-            wrong.
+            and property management. I own and run investment property
+            myself, so I look at every deal the way you will: what it costs
+            to hold, what it earns, and what could go wrong.
           </p>
           <dl className="mt-8 grid border-t border-ink sm:grid-cols-2">
             {[

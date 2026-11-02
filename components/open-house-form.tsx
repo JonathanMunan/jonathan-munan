@@ -9,10 +9,9 @@ type SubmissionState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
-const inputClassName =
-  "mt-3 w-full rounded bg-[#1d1d1d] px-4 text-base text-white outline-none transition-colors focus:bg-zinc-800 focus:ring-2 focus:ring-[#aeb7ad] h-12 sm:h-[48px]";
+const inputClassName = "field";
 
-const labelClassName = "text-sm font-bold uppercase text-white sm:text-base";
+const labelClassName = "field-label";
 
 export function OpenHouseForm({ property }: { property?: string }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -66,9 +65,9 @@ export function OpenHouseForm({ property }: { property?: string }) {
 
   if (submission.status === "success") {
     return (
-      <div className="rounded bg-[#161a17] px-6 py-10 text-center">
-        <p className="text-2xl font-semibold uppercase">You&apos;re in!</p>
-        <p className="mx-auto mt-3 max-w-sm text-base leading-7 text-zinc-400">
+      <div className="border border-ink bg-paper px-6 py-10 text-center" role="status">
+        <p className="text-2xl font-medium">You&apos;re in!</p>
+        <p className="mx-auto mt-3 max-w-sm text-base leading-7 text-ink-soft">
           Thanks for stopping by. Enjoy the home, and if any question pops
           into your head, I&apos;m the guy by the door.
         </p>
@@ -155,18 +154,18 @@ export function OpenHouseForm({ property }: { property?: string }) {
       </label>
 
       {submission.message ? (
-        <p className="text-sm font-medium text-red-300" role="alert">
+        <p className="form-error text-sm font-medium" role="alert">
           {submission.message}
         </p>
       ) : null}
 
-      <SmsConsent tone="dark" />
+      <SmsConsent />
 
       <button
         type="submit"
         disabled={isSubmitting}
         suppressHydrationWarning
-        className="h-12 cursor-pointer bg-[#aeb7ad] text-base font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70"
+        className="btn-primary"
       >
         {isSubmitting ? "Signing in..." : "Sign In"}
       </button>

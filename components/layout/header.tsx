@@ -56,8 +56,9 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   className={`underline-offset-[6px] hover:underline ${
-                    pathname === item.href ? "underline" : ""
+                    pathname === item.href ? "underline decoration-ash decoration-2" : ""
                   }`}
                 >
                   {item.label}

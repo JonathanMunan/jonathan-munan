@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { HeroReveal } from "@/components/animation/reveal";
 import { ClientReviews } from "@/components/client-reviews";
 import { FaqList } from "@/components/faq-list";
@@ -23,6 +24,10 @@ export type ServiceInquiryPageProps = {
   title: string;
   fields: InquiryField[];
   submitLabel?: string;
+  // Optional lead paragraph under the headline.
+  intro?: string;
+  // Page-specific sections shown between the form and the reviews.
+  children?: ReactNode;
 };
 
 const contactDetails = [
@@ -36,6 +41,8 @@ export function ServiceInquiryPage({
   title,
   fields,
   submitLabel = "Submit form",
+  intro,
+  children,
 }: ServiceInquiryPageProps) {
   return (
     <>
@@ -47,6 +54,9 @@ export function ServiceInquiryPage({
             <h1 className="mt-5 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
               {title}
             </h1>
+            {intro ? (
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{intro}</p>
+            ) : null}
             <dl className="mt-10 border-t border-ink">
               {contactDetails.map((detail) => (
                 <div key={detail.label} className="border-b border-rule py-4">
@@ -74,6 +84,8 @@ export function ServiceInquiryPage({
           </HeroReveal>
         </Container>
       </section>
+
+      {children}
 
       <ClientReviews />
 

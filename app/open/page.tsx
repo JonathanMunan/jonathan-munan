@@ -19,30 +19,26 @@ export default async function OpenHousePage({
   const { p } = await searchParams;
 
   return (
-    <div className="bg-black text-white">
+    <div>
       <ScrollTopOnMount />
-      <section className="pb-24 pt-28 sm:pt-32">
+      <section className="pb-24 pt-12 sm:pt-16">
         <Container>
           <div className="mx-auto max-w-md">
-            <p className="text-xs font-bold text-white sm:text-sm">
-              Open House
-            </p>
-            <h1 className="mt-3 text-3xl font-semibold uppercase leading-none sm:text-4xl">
-              Welcome, come
-              <br />
-              on in
+            <p className="eyebrow">Open house</p>
+            <h1 className="mt-4 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[48px]">
+              Welcome, come on in.
             </h1>
-            <p className="mt-4 text-base leading-7 text-zinc-400">
+            <p className="mt-4 text-lg leading-relaxed text-ink-soft">
               {p
                 ? `Thanks for visiting ${p}. Take 20 seconds to sign in, then make yourself at home.`
                 : "Take 20 seconds to sign in, then make yourself at home."}
             </p>
-            <div className="mt-8">
+            <div className="mt-8 border border-ink bg-white p-6 sm:p-8">
               <OpenHouseForm property={p} />
             </div>
-            <p className="mt-6 text-xs leading-5 text-zinc-400">
+            <p className="mt-6 text-xs leading-5 text-ink-soft">
               Hosted by Jonathan Munan, Realtor, CIR Realty. Your info stays
-              with me; no spam, ever.
+              with me. No spam, ever.
             </p>
           </div>
         </Container>

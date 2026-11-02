@@ -25,6 +25,11 @@ export const faqs: Faq[] = [
       "Yes. I support investors with rental and ROI analysis, cash-flow projections, market trend insight, and property sourcing. Every investment decision is evaluated with a numbers-first approach and long-term strategy.",
   },
   {
+    question: "What does the free deal check include?",
+    answer:
+      "Send me any Calgary listing and I'll send back a realistic rent from comparable rentals nearby, the monthly cash flow at today's rates, the cap rate, cash on cash return and debt coverage, what the price should be based on recent sales, and any red flags I find, like high condo fees, special assessments, or a suite that isn't legal. It's free and there's no obligation.",
+  },
+  {
     question: "What is it like to work with you during the process?",
     answer:
       "You can expect clear communication, step-by-step guidance, and strategic advice from start to finish. I keep you informed, explain every decision, and negotiate in your best interest so you can move forward with confidence.",

@@ -24,7 +24,8 @@ export default function ContactPage() {
   return (
     <ServiceInquiryPage
       eyebrow="Contact"
-      title="Speak With A Real Estate Expert"
+      title="Let's talk real estate"
+      intro="Buying, selling or investing in Calgary, send me a note and I'll get back to you personally."
       fields={fields}
     />
   );

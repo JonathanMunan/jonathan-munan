@@ -30,68 +30,70 @@ export default async function Image({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#151819",
-          color: "#ffffff",
-          padding: "72px 80px",
+          background: "#ffffff",
+          color: "#151819",
+          padding: "64px 80px",
           fontFamily: "sans-serif",
+          borderTop: "14px solid #151819",
         }}
       >
         <div
           style={{
             display: "flex",
-            alignItems: "flex-end",
-            gap: "12px",
-            height: "94px",
+            alignItems: "center",
+            justifyContent: "space-between",
           }}
         >
-          {BAR_HEIGHTS.map((height, index) => (
-            <div
-              key={index}
-              style={{
-                width: "16px",
-                height: `${height}px`,
-                background: "#9CA89C",
-              }}
-            />
-          ))}
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", alignItems: "flex-end", gap: "10px", height: "70px" }}>
+            {BAR_HEIGHTS.map((height, index) => (
+              <div
+                key={index}
+                style={{
+                  width: "13px",
+                  height: `${Math.round(height * 0.75)}px`,
+                  marginBottom: index === 1 || index === 3 ? "10px" : "0px",
+                  background: "#9CA89C",
+                }}
+              />
+            ))}
+          </div>
           <div
             style={{
-              fontSize: 26,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#9CA89C",
-              fontWeight: 700,
+              display: "flex",
+              fontSize: 24,
+              color: "#5F6B5F",
+              border: "2px solid #151819",
+              padding: "8px 18px",
             }}
           >
             {tag}
           </div>
-          <div
-            style={{
-              marginTop: 18,
-              fontSize: title.length > 46 ? 58 : 72,
-              fontWeight: 700,
-              textTransform: "uppercase",
-              lineHeight: 1.04,
-              maxWidth: "1000px",
-            }}
-          >
-            {title}
-          </div>
+        </div>
+
+        <div
+          style={{
+            fontSize: title.length > 46 ? 64 : 76,
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
+            lineHeight: 1.06,
+            maxWidth: "1020px",
+          }}
+        >
+          {title}
         </div>
 
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
+            borderTop: "2px solid #151819",
+            paddingTop: "22px",
             fontSize: 26,
-            color: "#C4C5C6",
+            color: "#3C4244",
           }}
         >
-          <div style={{ fontWeight: 700, color: "#ffffff" }}>
-            Jonathan Munan
+          <div style={{ fontWeight: 700, color: "#151819", letterSpacing: "0.12em" }}>
+            JONATHAN MUNAN
           </div>
           <div>jonathanmunan.com</div>
         </div>

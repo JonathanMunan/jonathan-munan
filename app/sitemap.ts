@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 import { posts } from "@/lib/blog";
 
 // Bump this when static page content actually changes.
-const staticPagesUpdated = new Date("2026-09-02T12:00:00-06:00");
+const staticPagesUpdated = new Date("2026-11-02T12:00:00-06:00");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
