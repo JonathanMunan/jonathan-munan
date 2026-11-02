@@ -21,11 +21,6 @@ const selects = [
     label: "When is it available?",
     options: ["Vacant now", "Current tenant is moving out", "Buying it soon", "Just exploring"],
   },
-  {
-    name: "service",
-    label: "What do you need?",
-    options: ["Find a tenant", "Full property management", "Not sure yet"],
-  },
 ];
 
 export function RentEstimateForm() {
@@ -75,7 +70,7 @@ export function RentEstimateForm() {
           realistic rent range, usually within one to two business days.
         </p>
         <p className="mt-4 text-sm text-ink-soft">
-          Need a tenant fast? Text me at {siteConfig.phone}.
+          Want to talk sooner? Text me at {siteConfig.phone}.
         </p>
       </div>
     );
@@ -101,8 +96,11 @@ export function RentEstimateForm() {
         />
       </label>
 
-      {selects.map((select) => (
-        <label key={select.name} className="block">
+      {selects.map((select, index) => (
+        <label
+          key={select.name}
+          className={`block ${index === selects.length - 1 && selects.length % 2 === 1 ? "sm:col-span-2" : ""}`}
+        >
           <span className="field-label">{select.label}</span>
           <select
             name={select.name}

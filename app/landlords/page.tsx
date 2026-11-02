@@ -13,37 +13,27 @@ import { pageMetadata } from "@/lib/seo";
 import { faqSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Calgary Property Management and Tenant Placement",
+  title: "Calgary Property Management",
   description:
-    "Find out what your Calgary rental should rent for, then have a licensed property manager find the tenant or manage it for you.",
+    "Find out what your Calgary rental should rent for, then have a licensed property manager run it for you, from finding the tenant to the monthly statement.",
   path: "/landlords",
 });
 
-const services = [
-  {
-    name: "Find a tenant",
-    summary: "For owners who want a great tenant and are happy to take it from there.",
-    items: [
-      "Rent priced from comparable rentals nearby",
-      "Professional photos and a listing on the major rental sites",
-      "Every inquiry and showing handled for you",
-      "Applicants screened: credit, income, employment and references",
-      "Lease prepared under Alberta's Residential Tenancies Act",
-      "Move-in inspection report and security deposit handled properly",
-    ],
-  },
-  {
-    name: "Full property management",
-    summary: "Everything in tenant placement, then I run it month to month.",
-    items: [
-      "One point of contact for your tenant, so the calls come to me",
-      "Rent collection and a monthly statement for you",
-      "Repairs and maintenance coordinated with reliable trades",
-      "Lease renewals, rent increases and notices done by the rules",
-      "Move-out inspection, deposit return and the next tenant lined up",
-      "Licensed property management through CIR Realty",
-    ],
-  },
+// One service, start to finish. Tenant-only placement is available on
+// request but deliberately not advertised.
+const included = [
+  "Rent priced from comparable rentals nearby",
+  "Professional photos and a listing on the major rental sites",
+  "Every inquiry and showing handled for you",
+  "Applicants screened: credit, income, employment and references",
+  "Lease prepared under Alberta's Residential Tenancies Act",
+  "Move-in inspection report and security deposit handled properly",
+  "One point of contact for your tenant, so the calls come to me",
+  "Rent collection and a monthly statement for you",
+  "Repairs and maintenance coordinated with reliable trades",
+  "Lease renewals, rent increases and notices done by the rules",
+  "Move-out inspection, deposit return and the next tenant lined up",
+  "Licensed property management through CIR Realty",
 ];
 
 const steps = [
@@ -68,8 +58,8 @@ const steps = [
     detail: "Lease, deposit and move-in inspection report, all done to Alberta's rules.",
   },
   {
-    title: "Ongoing, if you want it",
-    detail: "With full management, I handle rent, repairs and your tenant from here on.",
+    title: "Managed month to month",
+    detail: "I handle rent, repairs and your tenant from here on, with a monthly statement for you.",
   },
 ];
 
@@ -96,7 +86,7 @@ const landlordFaqs: Faq[] = [
   {
     question: "What does it cost?",
     answer:
-      "It depends on the service and the property. Finding a tenant is a one-time fee, and full management is a monthly fee. I'll give you a written quote before you commit to anything.",
+      "Management is a monthly fee, and it depends on the property. I'll give you a written quote before you commit to anything.",
   },
   {
     question: "Do I get to approve the tenant?",
@@ -129,7 +119,8 @@ export default function LandlordsPage() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
               Tell me about the property and I&apos;ll send back a realistic
               rent range from comparable rentals nearby. Then, if you want,
-              I&apos;ll find the tenant or manage it for you.
+              I&apos;ll manage it for you, from finding the tenant to the
+              monthly statement.
             </p>
           </div>
 
@@ -157,39 +148,38 @@ export default function LandlordsPage() {
       </section>
 
       <section aria-labelledby="services-heading" className="border-t border-ink bg-paper">
-        <Container className="py-20 sm:py-24">
-          <p className="eyebrow">Two ways I can help</p>
-          <h2
-            id="services-heading"
-            className="mt-4 max-w-2xl text-3xl font-medium leading-tight tracking-tight sm:text-[42px]"
-          >
-            Just the tenant, or the whole thing.
-          </h2>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {services.map((service) => (
-              <div key={service.name} className="border border-ink bg-white p-6 sm:p-8">
-                <h3 className="text-2xl font-medium">{service.name}</h3>
-                <p className="mt-2 text-ink-soft">{service.summary}</p>
-                <ul className="mt-6 border-t border-ink">
-                  {service.items.map((item) => (
-                    <li key={item} className="flex gap-3 border-b border-rule py-3">
-                      <svg
-                        viewBox="0 0 16 16"
-                        aria-hidden="true"
-                        className="mt-1 h-4 w-4 shrink-0 fill-none stroke-ash-ink"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M3 8.5l3 3 7-7" />
-                      </svg>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+        <Container className="flex flex-wrap gap-12 py-20 sm:py-24">
+          <div className="min-w-0 flex-[1_1_320px]">
+            <p className="eyebrow">Full property management</p>
+            <h2
+              id="services-heading"
+              className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[42px]"
+            >
+              Everything, start to finish.
+            </h2>
+            <p className="mt-5 max-w-sm text-ink-soft">
+              One service that covers the whole job: finding the right tenant,
+              then running the property month to month so you don&apos;t have
+              to.
+            </p>
           </div>
+          <ul className="grid min-w-0 flex-[2_1_560px] self-start border border-ink bg-white px-6 pb-2 pt-2 sm:grid-cols-2 sm:gap-x-8 sm:px-8">
+            {included.map((item) => (
+              <li key={item} className="flex gap-3 border-b border-rule py-3.5">
+                <svg
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  className="mt-1 h-4 w-4 shrink-0 fill-none stroke-ash-ink"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3 8.5l3 3 7-7" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

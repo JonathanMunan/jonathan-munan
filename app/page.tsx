@@ -71,7 +71,7 @@ const otherServices = [
   },
   {
     title: "Renting out a property",
-    body: "Find out what it should rent for, then have me find the tenant or manage it for you.",
+    body: "Find out what it should rent for, then have me manage it for you, from finding the tenant to the monthly statement.",
     href: "/landlords",
     cta: "Get a free rent estimate",
   },
