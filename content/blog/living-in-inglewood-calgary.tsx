@@ -1,8 +1,8 @@
 export const meta = {
   slug: "living-in-inglewood-calgary",
-  title: "Living in Inglewood: Calgary's Oldest Neighbourhood, Honestly Reviewed",
+  title: "Living in Inglewood, Calgary: Pros, Cons and Prices",
   description:
-    "Heritage main street, five breweries, a bird sanctuary, and a train yard. What it's actually like to buy and live in Inglewood, trade-offs included.",
+    "Heritage main street, five breweries, a bird sanctuary and a working rail yard. What Inglewood is like to live in, what homes cost, and the downsides to know before you buy.",
   date: "2026-08-13",
   tag: "Neighbourhood Guide",
   readingMinutes: 6,

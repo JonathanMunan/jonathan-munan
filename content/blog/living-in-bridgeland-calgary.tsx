@@ -1,8 +1,8 @@
 export const meta = {
   slug: "living-in-bridgeland-calgary",
-  title: "Living in Bridgeland: Calgary's Walkable Hillside, Honestly Reviewed",
+  title: "Living in Bridgeland, Calgary: Pros, Cons and Prices",
   description:
-    "A walkable main street, a hospital site turned neighbourhood, skyline views from Tom Campbell's Hill, and years of construction. What it's actually like to buy and live in Bridgeland, trade-offs included.",
+    "A walkable main street, the old General Hospital site, skyline views from Tom Campbell's Hill, and plenty of construction. What Bridgeland is like to live in, what homes cost, and the downsides to know before you buy.",
   date: "2026-08-20",
   tag: "Neighbourhood Guide",
   readingMinutes: 7,
