@@ -19,7 +19,12 @@ export function FubTracker() {
 e.parentNode.insertBefore(t,e);})
 (window,"https://widgetbe.com/agent",document,"widgetTracker");
 window.widgetTracker("create", "WT-TCIJSTPI");
-window.widgetTracker("send", "pageview");`}
+window.widgetTracker("send", "pageview");
+// The widget's call/text bar is an untitled iframe; name it for screen readers.
+new MutationObserver(function(_, o){
+  var f=document.querySelector('iframe[name="widgetCta"]:not([title])');
+  if(f){f.setAttribute("title","Call or text Jonathan");}
+}).observe(document.body,{childList:true,subtree:true});`}
     </Script>
   );
 }

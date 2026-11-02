@@ -2,9 +2,12 @@ import Script from "next/script";
 
 const META_PIXEL_ID = "1083023924300763";
 
+// Loaded once the page has finished loading, so the pixel's ~265 KB never
+// competes with the page itself on a slow phone connection. PageView still
+// fires on every visit, and Lead events fire on form submits long after.
 export function MetaPixel() {
   return (
-    <Script id="meta-pixel" strategy="afterInteractive">
+    <Script id="meta-pixel" strategy="lazyOnload">
       {`!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
