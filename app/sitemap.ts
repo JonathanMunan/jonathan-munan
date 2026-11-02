@@ -69,6 +69,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${siteConfig.url}/landlords`,
+      lastModified: staticPagesUpdated,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${siteConfig.url}/home-value`,
       lastModified: staticPagesUpdated,
       changeFrequency: "monthly",

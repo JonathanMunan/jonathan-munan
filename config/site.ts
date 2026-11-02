@@ -21,6 +21,7 @@ export const siteConfig = {
   consultationLabel: "Book a Consultation",
   nav: [
     { label: "Investing", href: "/investors" },
+    { label: "Landlords", href: "/landlords" },
     { label: "Selling", href: "/selling" },
     { label: "Buying", href: "/buying" },
     { label: "Market data", href: "/blog" },
@@ -31,6 +32,7 @@ export const siteConfig = {
   googleReviewHref: "https://g.page/r/CWq7xIGcfvA2EBM/review",
   footerLinks: [
     { label: "Investment Properties", href: "/investors" },
+    { label: "Property Management", href: "/landlords" },
     { label: "Buying a Home", href: "/buying" },
     { label: "Selling Your Home", href: "/selling" },
     { label: "Free Home Valuation", href: "/home-value" },

@@ -71,9 +71,9 @@ const otherServices = [
   },
   {
     title: "Renting out a property",
-    body: "Rent pricing, listing and tenant placement for Calgary landlords.",
-    href: "/contact",
-    cta: "Talk to me about leasing",
+    body: "Find out what it should rent for, then have me find the tenant or manage it for you.",
+    href: "/landlords",
+    cta: "Get a free rent estimate",
   },
 ];
 
@@ -299,7 +299,7 @@ function OtherServicesSection() {
     <section aria-labelledby="services-heading">
       <Container className="py-20 sm:py-24">
         <h2 id="services-heading" className="text-3xl font-medium tracking-tight sm:text-[38px]">
-          Selling or buying a home too?
+          Selling, buying or renting out?
         </h2>
         <div className="mt-8 border-t border-ink">
           {otherServices.map((service) => (

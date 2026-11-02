@@ -50,8 +50,8 @@ export function Header() {
             <Logo />
           </Link>
 
-          <div className="hidden items-center gap-7 lg:flex">
-            <nav className="flex items-center gap-7 text-sm" aria-label="Primary">
+          <div className="hidden items-center gap-6 lg:flex">
+            <nav className="flex items-center gap-6 text-sm" aria-label="Primary">
               {siteConfig.nav.map((item) => (
                 <Link
                   key={item.href}
