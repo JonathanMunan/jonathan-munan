@@ -81,7 +81,7 @@ export function Body() {
         sharply priced ones still attract competition.
       </p>
       <p>
-        <strong>Selling a condo:</strong> honesty time. You&apos;re competing
+        <strong>Selling a condo:</strong> you&apos;re competing
         with 2,000 other units. Presentation and realistic pricing aren&apos;t
         optional, and depending on your situation, holding and renting may
         beat selling into this segment. It&apos;s a conversation worth having

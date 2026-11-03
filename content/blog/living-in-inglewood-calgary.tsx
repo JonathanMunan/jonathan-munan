@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const meta = {
   slug: "living-in-inglewood-calgary",
   title: "Living in Inglewood, Calgary: Pros, Cons and Prices",
@@ -24,9 +26,9 @@ export function Body() {
         city&apos;s oldest community, it has the best main street in town, and
         it&apos;s one of the few places here where you can live, eat, shop,
         and go out without touching your car. It&apos;s also next to a working
-        rail yard and priced like the landmark it is. Here&apos;s the honest
-        picture, the good and the trade-offs, from someone whose office is
-        five minutes away.
+        rail yard and priced like the landmark it is. Here&apos;s the full
+        picture, the good and the trade-offs, from someone whose office is a
+        short drive away.
       </p>
 
       <h2>The character: heritage brick and craft beer</h2>
@@ -65,7 +67,11 @@ export function Body() {
         currently list around $332,000 on average, and townhomes in the
         middle. Worth knowing in today&apos;s market: Calgary condos broadly
         are the softest segment in years, so buyers have real negotiating
-        room at that entry level.
+        room at that entry level. For current prices by home type, see my{" "}
+        <Link href="/blog/inglewood-calgary-home-prices-2026">
+          Inglewood home prices update
+        </Link>
+        .
       </p>
 
       <h2>The Green Line is coming</h2>
@@ -80,7 +86,7 @@ export function Body() {
         buyer who got in before the ribbon cutting.
       </p>
 
-      <h2>The honest trade-offs</h2>
+      <h2>The trade-offs</h2>
       <ul>
         <li>
           <strong>The rail yard is real.</strong> The Alyth yard borders the
@@ -116,7 +122,7 @@ export function Body() {
         a big yard, a double garage, and silence.
       </p>
       <p>
-        Thinking about the area? My office is just across the tracks, I walk
+        Thinking about the area? My office is a short drive away, I walk
         this neighbourhood weekly, and I&apos;m happy to give you the
         street-by-street version of everything above. Reach out anytime, and
         sign up below if you want my monthly plain-language read of the

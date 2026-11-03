@@ -25,7 +25,7 @@ export function Body() {
         you can be on a train platform in ten minutes and at City Hall one
         stop later. It&apos;s also a construction zone in places, parking is
         a genuine sport, and you pay inner-city money for less square footage
-        than you&apos;d get almost anywhere else. Here&apos;s the honest
+        than you&apos;d get almost anywhere else. Here&apos;s the full
         picture from someone who works a few minutes away on the other side
         of the river.
       </p>
@@ -41,7 +41,7 @@ export function Body() {
       </p>
       <p>
         Some of that history is still standing, and you&apos;ll hear locals
-        use the Little Italy name for the strip. Be honest about what it means
+        use the Little Italy name for the strip. It means something different
         now, though: the Italian bakeries and groceries thinned out decades
         ago, and La Brezza, serving since 1987, is the main survivor. What
         1 Avenue NE actually is in 2026 is one of the better independent food
@@ -125,7 +125,7 @@ export function Body() {
         January 2026 broke ground in the spring for completion in 2028.
       </p>
 
-      <h2>The honest trade-offs</h2>
+      <h2>The trade-offs</h2>
       <ul>
         <li>
           <strong>You are buying into a construction site.</strong> Main
