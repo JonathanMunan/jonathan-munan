@@ -40,7 +40,7 @@ export function ServiceInquiryPage({
   eyebrow,
   title,
   fields,
-  submitLabel = "Submit form",
+  submitLabel = "Send",
   intro,
   children,
 }: ServiceInquiryPageProps) {
@@ -50,7 +50,6 @@ export function ServiceInquiryPage({
       <section>
         <Container className="flex flex-wrap gap-14 pb-20 pt-12 sm:pt-16 lg:pb-24">
           <HeroReveal className="min-w-0 flex-[1_1_380px]">
-            <p className="eyebrow">{eyebrow}</p>
             <h1 className="mt-5 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
               {title}
             </h1>
@@ -64,7 +63,7 @@ export function ServiceInquiryPage({
                   <dd className="mt-1">
                     <a
                       href={detail.href}
-                      className="break-words font-mono hover:underline hover:underline-offset-4"
+                      className="break-words hover:underline hover:underline-offset-4"
                       target={detail.href.startsWith("http") ? "_blank" : undefined}
                       rel={detail.href.startsWith("http") ? "noreferrer" : undefined}
                     >

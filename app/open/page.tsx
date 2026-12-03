@@ -24,7 +24,6 @@ export default async function OpenHousePage({
       <section className="pb-24 pt-12 sm:pt-16">
         <Container>
           <div className="mx-auto max-w-md">
-            <p className="eyebrow">Open house</p>
             <h1 className="mt-4 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[48px]">
               Welcome, come on in.
             </h1>

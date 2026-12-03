@@ -19,12 +19,12 @@ const contents = [
       "The seven steps from pre-approval to possession day, and how long each actually takes.",
   },
   {
-    title: "What it actually costs",
+    title: "What it costs",
     detail:
       "Every fee with real dollar ranges, why Alberta buyers skip the land transfer tax, and the first-time buyer programs worth knowing.",
   },
   {
-    title: "Conditions: your safety net",
+    title: "Conditions",
     detail:
       "Financing, inspection, and condo document review explained, plus when each one saves you from a bad buy.",
   },
@@ -43,18 +43,12 @@ export default function BuyersGuidePage() {
           <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
             <div>
               <HeroReveal>
-                <p className="eyebrow">
-                  Free Guide
-                </p>
                 <h1 className="mt-5 max-w-2xl text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
-                  The Calgary
-                  <br />
-                  Buyer&apos;s Guide
+                  The Calgary buyer&apos;s guide
                 </h1>
                 <p className="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
-                  Every step, every cost, and every decision between
-                  &quot;maybe we should buy&quot; and getting the keys.
-                  Written in plain language, no jargon, no fluff.
+                  What buying a home in Calgary costs, how long each step
+                  takes, and the mistakes I see buyers make.
                 </p>
               </HeroReveal>
 
@@ -81,7 +75,7 @@ export default function BuyersGuidePage() {
                   Get the guide
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-ink-soft">
-                  Free, instant, and yours to keep. Tell me where to send it:
+                  Where should I send it?
                 </p>
                 <div className="mt-6">
                   <BuyersGuideForm />

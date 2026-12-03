@@ -16,7 +16,7 @@ export function MarketTable({
     <div className="border border-ink bg-white">
       <div className="flex items-baseline justify-between gap-3 border-b border-ink bg-paper px-5 py-4">
         <h2 className="text-sm font-semibold">{title}</h2>
-        <span className="font-mono text-xs text-ash-ink">{marketSnapshot.month}</span>
+        <span className="text-xs text-ash-ink">{marketSnapshot.month}</span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-sm">

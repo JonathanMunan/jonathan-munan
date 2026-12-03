@@ -94,7 +94,7 @@ export function OpenHouseForm({ property }: { property?: string }) {
 
       <div className="grid grid-cols-2 gap-x-6 gap-y-6">
         <label className="block">
-          <span className={labelClassName}>First Name</span>
+          <span className={labelClassName}>First name</span>
           <input
             type="text"
             name="firstName"
@@ -105,7 +105,7 @@ export function OpenHouseForm({ property }: { property?: string }) {
         </label>
 
         <label className="block">
-          <span className={labelClassName}>Last Name</span>
+          <span className={labelClassName}>Last name</span>
           <input
             type="text"
             name="lastName"

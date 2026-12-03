@@ -30,7 +30,7 @@ export function ClientReviews({ id = "reviews" }: { id?: string }) {
           <figcaption className="flex min-w-0 flex-[1_1_220px] flex-col gap-0.5 text-sm text-ash-ink">
             <span className="text-base font-medium text-ink">{featuredReview.name}</span>
             {featuredReview.context ? <span>{featuredReview.context}</span> : null}
-            <span className="mt-1.5 font-mono text-xs">
+            <span className="mt-1.5 text-xs">
               {featuredReview.source} · {featuredReview.date}
             </span>
           </figcaption>
@@ -46,7 +46,7 @@ export function ClientReviews({ id = "reviews" }: { id?: string }) {
               <figcaption className="mt-auto text-sm text-ash-ink">
                 <span className="font-medium text-ink">{review.name}</span>
                 {review.context ? <span> · {review.context}</span> : null}
-                <span className="block font-mono text-xs">
+                <span className="block text-xs">
                   {review.source} · {review.date}
                 </span>
               </figcaption>

@@ -80,7 +80,7 @@ export function HomeValueForm() {
       </label>
 
       <label className="block">
-        <span className={labelClassName}>First Name</span>
+        <span className={labelClassName}>First name</span>
         <input
           type="text"
           name="firstName"
@@ -91,7 +91,7 @@ export function HomeValueForm() {
       </label>
 
       <label className="block">
-        <span className={labelClassName}>Last Name</span>
+        <span className={labelClassName}>Last name</span>
         <input
           type="text"
           name="lastName"
@@ -123,7 +123,7 @@ export function HomeValueForm() {
       </label>
 
       <label className="block sm:col-span-2">
-        <span className={labelClassName}>Property Address</span>
+        <span className={labelClassName}>Property address</span>
         <input
           type="text"
           name="address"
@@ -183,7 +183,7 @@ export function HomeValueForm() {
         suppressHydrationWarning
         className="btn-primary mt-1 sm:col-span-2"
       >
-        {isSubmitting ? "Sending..." : "Get My Free Valuation"}
+        {isSubmitting ? "Sending..." : "Get my home value"}
       </button>
 
       <p className="text-xs leading-5 text-ink-soft sm:col-span-2">

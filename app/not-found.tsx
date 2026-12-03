@@ -7,14 +7,11 @@ export default function NotFound() {
     <div>
       <section className="pb-24 pt-16 sm:pt-24 lg:pb-32">
         <Container>
-          <p className="eyebrow">404</p>
           <h1 className="mt-5 max-w-2xl text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
-            That page has moved or never existed
+            Page not found
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
-            No listing here. Head back to the homepage, browse the latest
-            market reads, or just get in touch and tell me what you were
-            looking for.
+            Try the home page, or text me at (587) 316-9086.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link

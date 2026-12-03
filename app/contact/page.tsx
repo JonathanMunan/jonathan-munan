@@ -13,8 +13,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const fields: InquiryField[] = [
-  { label: "First Name", name: "firstName", type: "text" },
-  { label: "Last Name", name: "lastName", type: "text" },
+  { label: "First name", name: "firstName", type: "text" },
+  { label: "Last name", name: "lastName", type: "text" },
   { label: "Email", name: "email", type: "email" },
   { label: "Phone (optional)", name: "phone", type: "tel", optional: true },
   { label: "Message", name: "message", kind: "textarea", fullWidth: true },
@@ -24,8 +24,8 @@ export default function ContactPage() {
   return (
     <ServiceInquiryPage
       eyebrow="Contact"
-      title="Let's talk real estate"
-      intro="Buying, selling or investing in Calgary, send me a note and I'll get back to you personally."
+      title="Contact"
+      intro="Send me a note or text me at (587) 316-9086."
       fields={fields}
     />
   );

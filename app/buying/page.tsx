@@ -17,12 +17,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const fields: InquiryField[] = [
-  { label: "First Name", name: "firstName", type: "text" },
-  { label: "Last Name", name: "lastName", type: "text" },
+  { label: "First name", name: "firstName", type: "text" },
+  { label: "Last name", name: "lastName", type: "text" },
   { label: "Email", name: "email", type: "email" },
   { label: "Phone (optional)", name: "phone", type: "tel", optional: true },
-  { label: "Price Range", name: "priceRange", type: "text" },
-  { label: "Desired Location", name: "desiredLocation", type: "text" },
+  { label: "Price range", name: "priceRange", type: "text" },
+  { label: "Area", name: "desiredLocation", type: "text" },
 ];
 
 const buyingSteps = [
@@ -35,12 +35,12 @@ const buyingSteps = [
     detail: "New listings sent the moment they hit, filtered to what you actually want.",
   },
   {
-    title: "Honest notes on every home",
-    detail: "Including the things the listing photos don't show you.",
+    title: "My take on each home",
+    detail: "Including what the photos don't show.",
   },
   {
-    title: "An offer built on data",
-    detail: "Price and terms based on what similar homes actually sold for, not the asking price.",
+    title: "Your offer",
+    detail: "Based on what similar homes sold for, not the asking price.",
   },
   {
     title: "Conditions that protect you",
@@ -56,8 +56,8 @@ export default function BuyingPage() {
   return (
     <ServiceInquiryPage
       eyebrow="Buying"
-      title="Find your next property"
-      intro="Tell me what you're after and I'll send matching Calgary listings the moment they hit, with honest notes on each one."
+      title="Buying a home in Calgary"
+      intro="Tell me what you're looking for and I'll send you new listings as they hit, with my take on each one."
       fields={fields}
     >
       <ProcessSteps
@@ -73,7 +73,6 @@ export default function BuyingPage() {
       <section aria-label="Calgary market" className="border-t border-rule">
         <Container className="flex flex-wrap items-center gap-12 py-20 sm:py-24">
           <div className="min-w-0 flex-[1_1_320px]">
-            <p className="eyebrow">Where buyers have leverage</p>
             <h2 className="mt-4 text-3xl font-medium leading-tight tracking-tight text-balance sm:text-[42px]">
               More supply means more room to negotiate.
             </h2>

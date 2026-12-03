@@ -21,15 +21,11 @@ export default function BlogIndexPage() {
       <section className="pb-20 pt-12 sm:pt-16 lg:pb-24">
         <Container>
           <HeroReveal>
-            <p className="eyebrow">
-              The Signal
-            </p>
             <h1 className="mt-5 max-w-3xl text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
               Market Insights
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
-              Plain-language reads of the Calgary market: what the numbers
-              say, and what they mean for your next move.
+              Monthly Calgary market updates and neighbourhood guides.
             </p>
           </HeroReveal>
 
@@ -40,7 +36,7 @@ export default function BlogIndexPage() {
                   href={`/blog/${post.meta.slug}`}
                   className="group grid gap-3 border-b border-rule py-8 lg:grid-cols-[220px_1fr] lg:gap-10"
                 >
-                  <p className="font-mono text-[13px] leading-6 text-ink-soft">
+                  <p className="text-[13px] leading-6 text-ink-soft">
                     {formatPostDate(post.meta.date)}
                     <span className="block text-ash-ink">
                       {post.meta.tag}
@@ -53,7 +49,7 @@ export default function BlogIndexPage() {
                     <p className="mt-3 max-w-2xl text-base leading-7 text-ink-soft">
                       {post.meta.description}
                     </p>
-                    <p className="mt-4 font-mono text-[13px] text-ash-ink">
+                    <p className="mt-4 text-[13px] text-ash-ink">
                       {post.meta.readingMinutes} min read
                     </p>
                   </div>
@@ -67,8 +63,7 @@ export default function BlogIndexPage() {
               Calgary Market Updates
             </h2>
             <p className="mt-3 text-base leading-7 text-ink-soft">
-              Get each new market read in your inbox. No spam, just the
-              signal.
+              Get the monthly update by email.
             </p>
             <NewsletterForm />
           </Reveal>

@@ -122,7 +122,7 @@ export function DealCalculator() {
       </form>
 
       <div className="flex flex-col bg-paper p-6 sm:p-8" aria-live="polite">
-        <h3 className="font-mono text-[13px] text-ash-ink">Your rough numbers</h3>
+        <h3 className="text-[13px] text-ash-ink">Your rough numbers</h3>
         <dl className="mt-3 border-t border-ink">
           {results.map((result) => (
             <div

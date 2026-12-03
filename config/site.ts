@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Jonathan Munan",
   title: "Jonathan Munan | Calgary Real Estate Agent",
   description:
-    "Calgary real estate guidance for buyers, sellers, and homeowners planning their next move.",
+    "Jonathan Munan, real estate agent with CIR Realty in Calgary. Investment property, selling, buying and property management.",
   url: "https://jonathanmunan.com",
   email: "hello@jonathanmunan.com",
   phone: "(587) 316-9086",

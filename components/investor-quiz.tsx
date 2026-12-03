@@ -142,7 +142,7 @@ export function InvestorQuiz() {
 
   return (
     <div>
-      <div className="flex items-center justify-between font-mono text-[13px] text-ash-ink">
+      <div className="flex items-center justify-between text-[13px] text-ash-ink">
         <span>
           Step {step + 1} of {TOTAL_STEPS}
         </span>
@@ -207,7 +207,7 @@ export function InvestorQuiz() {
           <div className="mt-6 grid max-w-lg gap-4">
             <label className="block">
               <span className="field-label">
-                First Name
+                First name
               </span>
               <input
                 type="text"

@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <Container>
           <div className="mx-auto max-w-3xl">
             <HeroReveal>
-              <p className="font-mono text-[13px] text-ink-soft">
+              <p className="text-[13px] text-ink-soft">
                 {formatPostDate(post.meta.date)}
                 <span className="text-ash-ink"> · {post.meta.tag}</span>
                 <span> · {post.meta.readingMinutes} min read</span>

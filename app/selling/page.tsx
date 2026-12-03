@@ -15,8 +15,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const fields: InquiryField[] = [
-  { label: "First Name", name: "firstName", type: "text" },
-  { label: "Last Name", name: "lastName", type: "text" },
+  { label: "First name", name: "firstName", type: "text" },
+  { label: "Last name", name: "lastName", type: "text" },
   { label: "Email", name: "email", type: "email" },
   { label: "Phone (optional)", name: "phone", type: "tel", optional: true },
   { label: "Address", name: "address", type: "text", fullWidth: true },
@@ -39,9 +39,8 @@ const pricingSteps = [
       "What buyers will see next to your home this month, including new builds and their incentives.",
   },
   {
-    title: "You pick the strategy",
-    detail:
-      "Three pricing options with the trade-offs laid out plainly. The decision is yours.",
+    title: "You decide",
+    detail: "I'll give you a few pricing options and what I'd do. It's your call.",
   },
 ];
 
@@ -55,12 +54,12 @@ const listingSteps = [
     detail: "Every listing is measured to the Residential Measurement Standard, so the square footage holds up.",
   },
   {
-    title: "A listing written to sell",
-    detail: "A description built around what buyers in your price range actually care about.",
+    title: "Listing description",
+    detail: "Written for the buyers in your price range.",
   },
   {
-    title: "Exposure where buyers look",
-    detail: "MLS, realtor.ca and the major portals, plus targeted digital marketing.",
+    title: "Online",
+    detail: "MLS, realtor.ca and the other big sites, plus online ads.",
   },
   {
     title: "Showings on your terms",
@@ -76,14 +75,14 @@ export default function SellingPage() {
   return (
     <ServiceInquiryPage
       eyebrow="Selling"
-      title="Request a home evaluation"
-      intro="Find out what your home would sell for today, from real comparable sales with every adjustment shown. Free, with no obligation."
+      title="What's your home worth?"
+      intro="I'll pull recent sales of homes like yours and show you how I got to the number. Free."
       fields={fields}
     >
       <ProcessSteps
         eyebrow="How I price a home"
-        title="Overpriced homes sit. Here's how I find the number that works."
-        intro="The homes that start too high usually end up selling for less than if they had priced right from day one."
+        title="How I price a home"
+        intro="Homes that start too high usually sell for less in the end."
         steps={pricingSteps}
         aside={
           <Link href="/home-value" className="btn-primary mt-8">

@@ -12,7 +12,7 @@ export function Footer() {
             <Link href="/" aria-label={`${siteConfig.name} home`}>
               <Logo tone="light" />
             </Link>
-            <p className="mt-5 text-white">Realtor, CIR Realty</p>
+            <p className="mt-5 text-white">Real estate agent, CIR Realty</p>
             <p className="mt-1">
               Licensed in residential, commercial and property management.
             </p>
@@ -27,7 +27,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mono text-xs text-ash">Explore</h2>
+            <h2 className="text-xs text-ash">Explore</h2>
             <nav className="mt-4 flex flex-col gap-2.5" aria-label="Footer">
               {siteConfig.footerLinks.map((item) => (
                 <Link key={item.href} href={item.href} className="hover:text-white">
@@ -38,8 +38,8 @@ export function Footer() {
           </div>
 
           <div className="min-w-0">
-            <h2 className="font-mono text-xs text-ash">Contact</h2>
-            <div className="mt-4 flex flex-col gap-2.5 font-mono">
+            <h2 className="text-xs text-ash">Contact</h2>
+            <div className="mt-4 flex flex-col gap-2.5">
               <a className="text-white hover:text-silver" href={siteConfig.phoneHref}>
                 {siteConfig.phone}
               </a>
@@ -67,7 +67,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-[#3c4244] pt-6 text-xs sm:flex-row sm:justify-between">
-          <p>Jonathan Munan · Realtor · CIR Realty · Calgary, Alberta</p>
+          <p>Jonathan Munan · CIR Realty · Calgary</p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/privacy" className="hover:text-white">
               Privacy Policy

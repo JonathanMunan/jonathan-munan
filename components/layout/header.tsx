@@ -33,7 +33,7 @@ export function Header() {
           <span>Jonathan Munan · Real estate agent · CIR Realty</span>
           <a
             href={siteConfig.phoneHref}
-            className="font-mono text-white hover:text-silver"
+            className="text-white hover:text-silver"
           >
             {siteConfig.phone}
           </a>

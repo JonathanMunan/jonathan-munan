@@ -27,14 +27,13 @@ export function LegalPage({
       <section className="pb-24 pt-12 sm:pt-16 lg:pb-32">
         <Container>
           <div className="max-w-3xl">
-            <p className="eyebrow">{eyebrow}</p>
             <h1 className="mt-5 text-[34px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[48px]">
               {title}
             </h1>
             <p className="mt-6 text-base leading-7 text-ink-soft sm:text-lg">
               {description}
             </p>
-            <p className="mt-4 font-mono text-[13px] text-ash-ink">Last updated {updated}</p>
+            <p className="mt-4 text-[13px] text-ash-ink">Last updated {updated}</p>
 
             <div className="mt-12 space-y-10 border-t border-ink pt-10">
               {sections.map((section) => (

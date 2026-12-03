@@ -112,7 +112,6 @@ export default function LandlordsPage() {
       <section>
         <Container className="grid gap-10 pb-20 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-x-14 lg:pb-24">
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-            <p className="eyebrow">For Calgary landlords</p>
             <h1 className="mt-5 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
               What should your rental rent for?
             </h1>
@@ -132,25 +131,16 @@ export default function LandlordsPage() {
             <RentEstimateForm />
           </div>
 
-          <dl className="min-w-0 border-t border-ink lg:col-start-1 lg:row-start-2">
-            {[
-              ["Licensed", "Property management licence, through CIR Realty"],
-              ["An owner too", "I own and run rentals myself, so I manage yours the same way"],
-              ["You stay in control", "You approve the tenant and any larger repair"],
-            ].map(([term, detail]) => (
-              <div key={term} className="border-b border-rule py-5">
-                <dt className="text-lg font-medium">{term}</dt>
-                <dd className="mt-1 max-w-lg text-[15px] leading-6 text-ink-soft">{detail}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="min-w-0 max-w-lg border-t border-ink py-5 text-[15px] leading-6 text-ink-soft lg:col-start-1 lg:row-start-2">
+            I&apos;m a licensed property manager with CIR Realty and I own
+            rentals myself. You approve the tenant and any bigger repair.
+          </p>
         </Container>
       </section>
 
       <section aria-labelledby="services-heading" className="border-t border-ink bg-paper">
         <Container className="flex flex-wrap gap-12 py-20 sm:py-24">
           <div className="min-w-0 flex-[1_1_320px]">
-            <p className="eyebrow">Full property management</p>
             <h2
               id="services-heading"
               className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[42px]"
@@ -197,7 +187,7 @@ export default function LandlordsPage() {
 
       <ProcessSteps
         eyebrow="Alberta rental rules"
-        title="The rules I handle so you don't have to."
+        title="Alberta rental rules"
         intro="Alberta's Residential Tenancies Act has specific requirements, and getting them wrong can cost you at move-out."
         steps={rules}
       />

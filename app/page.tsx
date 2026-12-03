@@ -4,18 +4,15 @@ import { HeroReveal } from "@/components/animation/reveal";
 import { ClientReviews } from "@/components/client-reviews";
 import { DealCalculator } from "@/components/deal-calculator";
 import { DealCheckForm } from "@/components/deal-check-form";
-import { FaqList } from "@/components/faq-list";
 import { InvestorQuiz } from "@/components/investor-quiz";
-import { JsonLd } from "@/components/json-ld";
 import { Container } from "@/components/layout/container";
 import { MarketTable } from "@/components/market-table";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { siteConfig } from "@/config/site";
 import { posts } from "@/lib/blog";
-import { faqs } from "@/lib/faqs";
 import { marketSnapshot } from "@/lib/market";
+import { finderParagraph } from "@/lib/copy";
 import { pageMetadata } from "@/lib/seo";
-import { faqSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: siteConfig.title,
@@ -23,12 +20,6 @@ export const metadata = pageMetadata({
   description: siteConfig.description,
   path: "/",
 });
-
-const proof = [
-  { value: "5.0", label: "Google rating from every client who has left a review" },
-  { value: "3 licences", label: "Residential, commercial and property management, so one agent covers your whole portfolio" },
-  { value: "Every deal", label: "Underwritten for cap rate, cash flow and debt coverage before you tour it" },
-];
 
 const dealCheckIncludes = [
   "Realistic rent, from comparable rentals nearby",
@@ -38,34 +29,16 @@ const dealCheckIncludes = [
   "Red flags: condo fees, special assessments, suite legality, zoning",
 ];
 
-const finderPoints = [
-  {
-    title: "The math before the tour",
-    detail:
-      "Every property I send comes with the numbers run. If it doesn't work, you'll know before you spend a Saturday on it.",
-  },
-  {
-    title: "I'll tell you when it's a bad deal",
-    detail:
-      "Plenty of Calgary listings look fine and don't cash flow. I'd rather lose a sale than put you in one of them.",
-  },
-  {
-    title: "One agent for the whole portfolio",
-    detail:
-      "A duplex, a small commercial building or a condo you plan to rent out, without being handed off to someone else.",
-  },
-];
-
 const otherServices = [
   {
     title: "Selling",
-    body: "Pricing backed by real comparables with every adjustment shown, then photos, a launch plan and negotiation focused on your net result.",
+    body: "A price based on recent sales nearby, with every adjustment shown. Then photos, marketing and negotiating.",
     href: "/home-value",
     cta: "Get a free home value",
   },
   {
     title: "Buying a home",
-    body: "New listings as they hit, honest notes on every home, and offers built on what similar homes actually sold for.",
+    body: "New listings as soon as they hit, my take on each one, and offers based on what similar homes sold for.",
     href: "/buyers-guide",
     cta: "Free buyer's guide",
   },
@@ -81,7 +54,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <ProofStrip />
       <CalculatorSection />
       <DealFinderSection />
       <DealCheckSection />
@@ -90,8 +62,6 @@ export default function Home() {
       <OtherServicesSection />
       <AboutSection />
       <InsightsSection />
-      <FaqSection />
-      <FinalCta />
     </>
   );
 }
@@ -101,7 +71,6 @@ function Hero() {
     <section>
       <Container className="flex flex-wrap items-center gap-14 pb-20 pt-14 sm:pt-20 lg:pb-24">
         <HeroReveal className="min-w-0 flex-[1_1_480px]">
-          <p className="eyebrow">Calgary investment real estate, by the numbers</p>
           <h1 className="mt-5 text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-[56px] lg:text-[64px]">
             Know if it cash flows before you tour it.
           </h1>
@@ -127,15 +96,14 @@ function Hero() {
               className="h-12 w-12 rounded-full border border-ink object-cover"
             />
             <div className="text-sm leading-5">
-              <p className="font-medium">Jonathan Munan · Realtor, CIR Realty</p>
+              <p className="font-medium">Jonathan Munan · Real estate agent, CIR Realty</p>
               <a
                 href={siteConfig.googleReviewsHref}
                 target="_blank"
                 rel="noreferrer"
                 className="text-ink-soft hover:text-ink"
               >
-                <span className="font-mono text-ink">5.0</span> on Google ·
-                five-star reviews on every platform
+                <span className="font-mono text-ink">5.0</span> on Google
               </a>
             </div>
           </div>
@@ -147,30 +115,10 @@ function Hero() {
             linkLabel="What this means for investors"
           />
           <p className="mt-3 text-sm leading-6 text-ink-soft">
-            More supply means more room to negotiate. Condos and townhouses
-            have the most choice they&apos;ve had all year.
+            More listings means more room to negotiate, especially on condos
+            and townhouses.
           </p>
         </HeroReveal>
-      </Container>
-    </section>
-  );
-}
-
-function ProofStrip() {
-  return (
-    <section aria-label="Why investors work with me" className="border-y border-ink bg-paper">
-      <Container className="grid sm:grid-cols-3">
-        {proof.map((item, index) => (
-          <div
-            key={item.value}
-            className={`py-7 sm:px-6 ${index > 0 ? "border-t border-rule sm:border-l sm:border-t-0" : ""} ${
-              index === 0 ? "sm:pl-0" : ""
-            }`}
-          >
-            <p className="font-mono text-2xl">{item.value}</p>
-            <p className="mt-1 text-sm leading-6 text-ink-soft">{item.label}</p>
-          </div>
-        ))}
       </Container>
     </section>
   );
@@ -181,7 +129,6 @@ function CalculatorSection() {
     <section aria-labelledby="calc-heading">
       <Container className="py-20 sm:py-24">
         <div className="max-w-2xl">
-          <p className="eyebrow">Quick cash flow check</p>
           <h2 id="calc-heading" className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
             Most Calgary listings don&apos;t cash flow. Here&apos;s why.
           </h2>
@@ -205,26 +152,21 @@ function DealFinderSection() {
       {/* Phones get the questionnaire straight after the heading. */}
       <Container className="grid gap-10 py-20 sm:py-24 lg:grid-cols-2 lg:gap-x-14">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <p className="eyebrow">Deal finder</p>
           <h2 id="finder-heading" className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
-            Tell me your buy box. I&apos;ll do the searching.
+            Tell me what you&apos;re looking for. I&apos;ll do the searching.
           </h2>
           <p className="mt-5 max-w-md text-ink-soft">
-            Five quick questions. I&apos;ll come back with Calgary properties
-            that fit, with the real numbers on each one, not just listing
-            photos.
+            Five quick questions. I&apos;ll send you Calgary properties that
+            fit, with the numbers run on each one.
           </p>
         </div>
         <div className="min-w-0 self-start border border-ink bg-white p-6 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <InvestorQuiz />
         </div>
         <div className="min-w-0 border-t border-ink lg:col-start-1 lg:row-start-2">
-          {finderPoints.map((point) => (
-            <div key={point.title} className="border-b border-rule py-5">
-              <h3 className="text-lg font-medium">{point.title}</h3>
-              <p className="mt-1 text-[15px] leading-6 text-ink-soft">{point.detail}</p>
-            </div>
-          ))}
+          <p className="py-5 text-[15px] leading-6 text-ink-soft">
+            {finderParagraph}
+          </p>
         </div>
       </Container>
     </section>
@@ -236,20 +178,16 @@ function DealCheckSection() {
     <section id="deal-check" aria-labelledby="check-heading" className="scroll-mt-32 border-y border-rule bg-paper">
       <Container className="flex flex-wrap gap-14 py-20 sm:py-24">
         <div className="min-w-0 flex-[1_1_380px]">
-          <p className="eyebrow">Free deal check</p>
           <h2 id="check-heading" className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
             Found a listing? Send it to me first.
           </h2>
           <p className="mt-5 max-w-md text-ink-soft">
-            Paste any Calgary listing and I&apos;ll send back a straight answer
-            on whether it works as an investment. Here&apos;s what you get:
+            Paste any Calgary listing and I&apos;ll tell you if it works as a
+            rental. You&apos;ll get:
           </p>
           <ol className="mt-8 border-t border-ink">
-            {dealCheckIncludes.map((item, index) => (
-              <li key={item} className="flex gap-4 border-b border-rule py-3.5">
-                <span className="font-mono text-[13px] leading-6 text-ash-ink">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+            {dealCheckIncludes.map((item) => (
+              <li key={item} className="border-b border-rule py-3.5">
                 <span>{item}</span>
               </li>
             ))}
@@ -269,10 +207,10 @@ function MarketSignalSection() {
       <Container className="py-16 sm:py-20">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="signal-heading" className="text-[22px] font-medium">
-            The Calgary Market Signal, {marketSnapshot.month}
+            Calgary market update, {marketSnapshot.month}
           </h2>
           <Link href={marketSnapshot.postHref} className="underline underline-offset-4 hover:text-silver">
-            Read it in four minutes
+            Read the full update
           </Link>
         </div>
         <div className="mt-9 grid gap-px border border-[#3c4244] bg-[#3c4244] sm:grid-cols-2 lg:grid-cols-4">
@@ -285,7 +223,7 @@ function MarketSignalSection() {
         </div>
         <div className="mt-9 max-w-xl">
           <p className="text-sm text-silver">
-            Get the Market Signal by email each month. Plain language, no spam.
+            Get it by email once a month.
           </p>
           <NewsletterForm className="mt-3" tone="dark" />
         </div>
@@ -333,31 +271,16 @@ function AboutSection() {
           className="w-full max-w-[320px] border border-ink object-cover"
         />
         <div className="min-w-0 flex-[1_1_480px]">
-          <p className="eyebrow">About</p>
           <h2 id="about-heading" className="mt-4 text-[28px] font-medium leading-snug tracking-tight sm:text-[38px]">
-            I&apos;m Jonathan Munan. I&apos;d rather show you the real numbers
-            now than watch you buy the wrong property.
+            About me
           </h2>
           <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">
-            I&apos;m a Calgary real estate agent with CIR Realty, and I hold
-            all three Alberta real estate licences: residential, commercial
-            and property management. I own and run investment property
-            myself, so I look at every deal the way you will: what it costs
-            to hold, what it earns, and what could go wrong.
+            I&apos;m a real estate agent with CIR Realty in Calgary. I&apos;m
+            licensed in residential, commercial and property management, and
+            I own a few rentals myself, so I look at every property by what it
+            costs to hold and what it earns. You&apos;re welcome to disagree
+            with me.
           </p>
-          <dl className="mt-8 grid border-t border-ink sm:grid-cols-2">
-            {[
-              ["Licensed in", "Residential, commercial, property management"],
-              ["Brokerage", "CIR Realty"],
-              ["Office", siteConfig.address.display],
-              ["Serving", "Calgary and area"],
-            ].map(([term, detail]) => (
-              <div key={term} className="border-b border-rule py-3.5 pr-4">
-                <dt className="text-xs uppercase tracking-[0.08em] text-ash-ink">{term}</dt>
-                <dd className="mt-1">{detail}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </Container>
     </section>
@@ -370,7 +293,7 @@ function InsightsSection() {
       <Container className="py-20 sm:py-24">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="insights-heading" className="text-3xl font-medium tracking-tight sm:text-[38px]">
-            Latest reads
+            Market updates and guides
           </h2>
           <Link href="/blog" className="font-medium underline underline-offset-4">
             All market data and guides
@@ -383,7 +306,7 @@ function InsightsSection() {
               href={`/blog/${post.meta.slug}`}
               className="group flex flex-wrap gap-x-8 gap-y-1 border-b border-rule py-5"
             >
-              <span className="flex-[0_0_200px] font-mono text-[13px] leading-7 text-ash-ink">
+              <span className="flex-[0_0_200px] text-[13px] leading-7 text-ash-ink">
                 {post.meta.tag}
               </span>
               <span className="min-w-0 flex-[1_1_400px] text-lg font-medium group-hover:underline group-hover:underline-offset-4">
@@ -391,53 +314,6 @@ function InsightsSection() {
               </span>
             </Link>
           ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function FaqSection() {
-  return (
-    <section aria-labelledby="faq-heading" className="border-t border-rule">
-      <Container className="flex flex-wrap gap-12 py-20 sm:py-24">
-        <div className="min-w-0 flex-[1_1_300px]">
-          <h2 id="faq-heading" className="text-3xl font-medium tracking-tight sm:text-[38px]">
-            Questions people ask
-          </h2>
-          <p className="mt-4 max-w-xs text-ink-soft">
-            Still wondering about something? Text me at {siteConfig.phone}.
-          </p>
-        </div>
-        <div className="min-w-0 flex-[2_1_560px]">
-          <FaqList items={faqs} />
-        </div>
-      </Container>
-      <JsonLd data={faqSchema(faqs)} />
-    </section>
-  );
-}
-
-function FinalCta() {
-  return (
-    <section aria-labelledby="cta-heading" className="border-t border-ink bg-paper">
-      <Container className="flex flex-wrap items-center justify-between gap-10 py-20 sm:py-24">
-        <div className="min-w-0 flex-[1_1_420px]">
-          <h2 id="cta-heading" className="text-[32px] font-medium leading-tight tracking-tight sm:text-5xl">
-            Ready to see real numbers?
-          </h2>
-          <p className="mt-4 max-w-md text-[17px] text-ink-soft">
-            Tell me what you&apos;re looking for, or send me a listing. Either
-            way you get a straight answer.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <a href="#deal-finder" className="btn-primary">
-            Get deals that fit your numbers
-          </a>
-          <a href={siteConfig.phoneHref} className="btn-secondary">
-            Call or text {siteConfig.phone}
-          </a>
         </div>
       </Container>
     </section>
