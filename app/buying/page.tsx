@@ -62,7 +62,7 @@ export default function BuyingPage() {
     >
       <ProcessSteps
         eyebrow="How buying with me works"
-        title="From pre-approval to the keys."
+        title="How buying works"
         steps={buyingSteps}
         aside={
           <Link href="/buyers-guide" className="btn-primary mt-8">
@@ -74,7 +74,7 @@ export default function BuyingPage() {
         <Container className="flex flex-wrap items-center gap-12 py-20 sm:py-24">
           <div className="min-w-0 flex-[1_1_320px]">
             <h2 className="mt-4 text-3xl font-medium leading-tight tracking-tight text-balance sm:text-[42px]">
-              More supply means more room to negotiate.
+              Calgary benchmark prices
             </h2>
             <p className="mt-5 max-w-sm text-ink-soft">
               Condos and townhouses have the most choice right now. Detached

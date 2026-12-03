@@ -72,12 +72,11 @@ function Hero() {
       <Container className="flex flex-wrap items-center gap-14 pb-20 pt-14 sm:pt-20 lg:pb-24">
         <HeroReveal className="min-w-0 flex-[1_1_480px]">
           <h1 className="mt-5 text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-[56px] lg:text-[64px]">
-            Know if it cash flows before you tour it.
+            Jonathan Munan, Calgary real estate agent
           </h1>
           <p className="mt-6 max-w-[520px] text-lg leading-relaxed text-ink-soft">
-            I run the cap rate, cash flow and debt coverage on every property I
-            send you. If a deal doesn&apos;t work, you&apos;ll hear it from me
-            first.
+            CIR Realty. Investment property, selling, buying and property
+            management.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#deal-finder" className="btn-primary">
@@ -111,13 +110,9 @@ function Hero() {
 
         <HeroReveal delay={0.1} className="min-w-0 flex-[1_1_440px]">
           <MarketTable
-            title="Where Calgary buyers have leverage"
+            title="Calgary benchmark prices"
             linkLabel="What this means for investors"
           />
-          <p className="mt-3 text-sm leading-6 text-ink-soft">
-            More listings means more room to negotiate, especially on condos
-            and townhouses.
-          </p>
         </HeroReveal>
       </Container>
     </section>
@@ -130,7 +125,7 @@ function CalculatorSection() {
       <Container className="py-20 sm:py-24">
         <div className="max-w-2xl">
           <h2 id="calc-heading" className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
-            Most Calgary listings don&apos;t cash flow. Here&apos;s why.
+            Cash flow calculator
           </h2>
           <p className="mt-5 text-ink-soft">
             Plug in any property. At 20% down and today&apos;s rates, most of
@@ -153,7 +148,7 @@ function DealFinderSection() {
       <Container className="grid gap-10 py-20 sm:py-24 lg:grid-cols-2 lg:gap-x-14">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <h2 id="finder-heading" className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
-            Tell me what you&apos;re looking for. I&apos;ll do the searching.
+            Find investment properties
           </h2>
           <p className="mt-5 max-w-md text-ink-soft">
             Five quick questions. I&apos;ll send you Calgary properties that
@@ -179,7 +174,7 @@ function DealCheckSection() {
       <Container className="flex flex-wrap gap-14 py-20 sm:py-24">
         <div className="min-w-0 flex-[1_1_380px]">
           <h2 id="check-heading" className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
-            Found a listing? Send it to me first.
+            Free deal check
           </h2>
           <p className="mt-5 max-w-md text-ink-soft">
             Paste any Calgary listing and I&apos;ll tell you if it works as a

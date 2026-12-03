@@ -92,7 +92,7 @@ export default function SellingPage() {
       />
       <ProcessSteps
         eyebrow="When you list with me"
-        title="What's included."
+        title="What's included"
         steps={listingSteps}
         tone="white"
       />

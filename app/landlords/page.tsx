@@ -113,7 +113,7 @@ export default function LandlordsPage() {
         <Container className="grid gap-10 pb-20 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-x-14 lg:pb-24">
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <h1 className="mt-5 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
-              What should your rental rent for?
+              Calgary property management
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
               Tell me about the property and I&apos;ll send back a realistic
@@ -145,7 +145,7 @@ export default function LandlordsPage() {
               id="services-heading"
               className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[42px]"
             >
-              Everything, start to finish.
+              What&apos;s included
             </h2>
             <p className="mt-5 max-w-sm text-ink-soft">
               One service that covers the whole job: finding the right tenant,
@@ -175,7 +175,7 @@ export default function LandlordsPage() {
 
       <ProcessSteps
         eyebrow="How it works"
-        title="From empty unit to signed lease."
+        title="How it works"
         steps={steps}
         tone="white"
         aside={

@@ -28,7 +28,7 @@ export default function InvestorsPage() {
         <Container className="grid gap-10 pb-20 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-10 lg:pb-24">
           <HeroReveal className="min-w-0 lg:col-start-1 lg:row-start-1">
             <h1 className="mt-5 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] sm:text-[52px]">
-              Calgary investment properties, with the numbers run.
+              Calgary investment properties
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
               Answer five quick questions and I&apos;ll send you properties that
@@ -54,7 +54,7 @@ export default function InvestorsPage() {
       <section aria-labelledby="calc-heading" className="border-t border-ink bg-paper">
         <Container className="py-20 sm:py-24">
           <h2 id="calc-heading" className="mt-4 max-w-2xl text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
-            Run the numbers on any property.
+            Cash flow calculator
           </h2>
           <div className="mt-10">
             <DealCalculator />
@@ -66,7 +66,7 @@ export default function InvestorsPage() {
         <Container className="flex flex-wrap gap-14 py-20 sm:py-24">
           <div className="min-w-0 flex-[1_1_380px]">
             <h2 id="check-heading" className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-[44px]">
-              Already found one? Send it to me.
+              Free deal check
             </h2>
             <p className="mt-5 max-w-md text-ink-soft">
               Paste the listing and I&apos;ll send back realistic rent, cash
