@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroReveal } from "@/components/animation/reveal";
 import { ClientReviews } from "@/components/client-reviews";
 import { DealCalculator } from "@/components/deal-calculator";
 import { DealCheckForm } from "@/components/deal-check-form";
@@ -69,51 +68,49 @@ export default function Home() {
 function Hero() {
   return (
     <section>
-      <Container className="flex flex-wrap items-center gap-14 pb-20 pt-14 sm:pt-20 lg:pb-24">
-        <HeroReveal className="min-w-0 flex-[1_1_480px]">
-          <h1 className="mt-5 text-[40px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-[56px] lg:text-[64px]">
-            Jonathan Munan, Calgary real estate agent
-          </h1>
-          <p className="mt-6 max-w-[520px] text-lg leading-relaxed text-ink-soft">
-            CIR Realty. Investment property, selling, buying and property
-            management.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#deal-finder" className="btn-primary">
-              Get deals that fit your numbers
-            </a>
-            <a href="#deal-check" className="btn-secondary">
-              Send me a listing to check
-            </a>
-          </div>
-          <div className="mt-8 flex items-center gap-3.5">
+      <Container className="flex flex-wrap items-center gap-14 pb-16 pt-12 sm:pt-16 lg:pb-20">
+        <div className="min-w-0 flex-[1_1_480px]">
+          <div className="flex items-center gap-5">
             <Image
               src="/headshot-square.jpg"
-              alt=""
-              width={48}
-              height={48}
-              className="h-12 w-12 rounded-full border border-ink object-cover"
+              alt="Jonathan Munan"
+              width={96}
+              height={96}
+              priority
+              className="h-20 w-20 shrink-0 rounded-full border border-ink object-cover sm:h-24 sm:w-24"
             />
-            <div className="text-sm leading-5">
-              <p className="font-medium">Jonathan Munan · Real estate agent, CIR Realty</p>
-              <a
-                href={siteConfig.googleReviewsHref}
-                target="_blank"
-                rel="noreferrer"
-                className="text-ink-soft hover:text-ink"
-              >
-                <span className="font-mono text-ink">5.0</span> on Google
-              </a>
+            <div className="min-w-0">
+              <h1 className="text-[34px] font-medium leading-[1.05] tracking-[-0.02em] sm:text-[52px]">
+                Jonathan Munan
+              </h1>
+              <p className="mt-1 text-lg leading-snug text-ink-soft sm:text-xl">
+                Real estate agent with CIR Realty in Calgary
+              </p>
             </div>
           </div>
-        </HeroReveal>
-
-        <HeroReveal delay={0.1} className="min-w-0 flex-[1_1_440px]">
-          <MarketTable
-            title="Calgary benchmark prices"
-            linkLabel="What this means for investors"
-          />
-        </HeroReveal>
+          <p className="mt-8 max-w-[520px] text-lg leading-relaxed text-ink-soft">
+            Investment property, selling, buying and property management.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#deal-finder" className="btn-primary">
+              Find investment properties
+            </a>
+            <a href={siteConfig.phoneHref} className="btn-secondary">
+              Call or text {siteConfig.phone}
+            </a>
+          </div>
+          <a
+            href={siteConfig.googleReviewsHref}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-block text-sm text-ink-soft hover:text-ink"
+          >
+            <span className="font-mono text-ink">5.0</span> on Google
+          </a>
+        </div>
+        <div className="min-w-0 flex-[1_1_440px]">
+          <MarketTable linkLabel="What this means for investors" />
+        </div>
       </Container>
     </section>
   );
@@ -256,25 +253,29 @@ function OtherServicesSection() {
 function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-heading" className="scroll-mt-32 border-t border-rule">
-      <Container className="flex flex-wrap items-start gap-14 py-20 sm:py-24">
-        <Image
-          src="/headshot-portrait.jpg"
-          alt="Jonathan Munan"
-          width={942}
-          height={1000}
-          sizes="(max-width: 640px) 100vw, 320px"
-          className="w-full max-w-[320px] border border-ink object-cover"
-        />
-        <div className="min-w-0 flex-[1_1_480px]">
-          <h2 id="about-heading" className="mt-4 text-[28px] font-medium leading-snug tracking-tight sm:text-[38px]">
-            About me
-          </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">
-            I&apos;m a real estate agent with CIR Realty in Calgary. I&apos;m
-            licensed in residential, commercial and property management, and
-            I own a few rentals myself, so I look at every property by what it
-            costs to hold and what it earns. You&apos;re welcome to disagree
-            with me.
+      <Container className="flex flex-wrap items-start gap-x-14 gap-y-6 py-20 sm:py-24">
+        <h2 id="about-heading" className="min-w-0 flex-[1_1_260px] text-3xl font-medium tracking-tight sm:text-[38px]">
+          About me
+        </h2>
+        <div className="min-w-0 flex-[2_1_520px] space-y-5 text-[17px] leading-relaxed text-ink-soft">
+          <p>
+            I&apos;m a Calgary real estate agent with CIR Realty. I work with
+            buyers, sellers, investors and landlords, and I also manage
+            rentals. I own a few rentals myself, so I&apos;m usually dealing
+            with a lot of the same things my clients are.
+          </p>
+          <p>
+            I worked in investments before I got into real estate, so I tend
+            to start with the numbers. I&apos;ll tell you what I think a place
+            is worth, what it might cost you over time and whether I&apos;d buy
+            it. You&apos;re welcome to disagree with me. Plenty of good
+            decisions don&apos;t come down to math.
+          </p>
+          <p>
+            I try to be easy to work with. I&apos;ll tell you what I know, and
+            I won&apos;t pressure you. If you&apos;re starting to think about a
+            move, I&apos;m happy to chat with no commitment, even if you&apos;re
+            a year or two away.
           </p>
         </div>
       </Container>
