@@ -10,7 +10,7 @@ const html = `<!DOCTYPE html>
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
   html, body { height: 100%; margin: 0; }
   body {
@@ -19,8 +19,7 @@ const html = `<!DOCTYPE html>
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   }
   h1 {
-    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400;
-    font-size: clamp(3rem, 10vw, 5.5rem); margin: 0 0 28px; letter-spacing: 0.01em;
+    font-weight: 600; font-size: clamp(2.5rem, 8vw, 4rem); margin: 0 0 24px; letter-spacing: -0.02em;
   }
   p { margin: 6px 0; font-size: 0.95rem; letter-spacing: 0.04em; }
   a { color: #57534e; text-decoration: none; }
